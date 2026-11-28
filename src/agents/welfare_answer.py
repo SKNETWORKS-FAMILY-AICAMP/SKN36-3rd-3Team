@@ -11,7 +11,9 @@ from src.generation.prompts import SYSTEM_PROMPT
 from .region_context import selected_region, region_guidance
 from .safety import distress_guidance
 from .welfare_retrieval import select_context_docs
-from .welfare_retrieval_v3 import answer_group_label, is_v3_result, v3_answer_guidance, v3_region_fields
+from .welfare_retrieval_v3 import (
+    GRAPH_UNAVAILABLE_NOTICE, answer_group_label, graph_notice_needed, is_v3_result, v3_answer_guidance, v3_region_fields,
+)
 
 
 def source_from_doc(doc: dict[str, Any]) -> dict[str, Any] | None:
@@ -115,6 +117,8 @@ def make_answer_node(
                 # 안내서 자료의 지역 키 'national' 도 '전국 공통'으로 읽히므로 답변 LLM 에는 넘기지 않는다.
                 piece["region"] = [] if doc.get("evidence_group") == "national" else (doc.get("region_keys") or [])
                 piece["region_status"] = (doc.get("metadata") or {}).get("scope_status")
+                if doc.get("official"):
+                    piece["official"] = doc["official"]   # 같은 버전 장부(Neo4j)의 공개 값
 
         # 6. Neo4j 정책 관계 정보
         # 신청 자격이 검증된 사실로 취급하지 않는다.
@@ -271,9 +275,15 @@ def make_answer_node(
             if (source := source_from_doc(doc)) is not None
         ]
 
+        answer = answer.strip()
+        if graph_notice_needed(result, context_docs):
+            # 부분 응답(2026-11-28 사용자 결정): 장부를 못 봤거나 답변에 쓴 정책이 장부에서 빠졌으면
+            # LLM 문구에 맡기지 않고 항상 덧붙인다.
+            answer = answer + "\n\n" + GRAPH_UNAVAILABLE_NOTICE
+
         # 14. 최종 답변 반환
         return {
-            "answer": answer.strip(),
+            "answer": answer,
             "answer_status": "success",
             "sources": sources,
         }

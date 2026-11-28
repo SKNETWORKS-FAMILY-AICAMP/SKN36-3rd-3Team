@@ -33,3 +33,5 @@ class ChatResponse(BaseModel):
     choices: list[Any] = Field(default_factory=list)
     # 4차(v3): 시도에 등록됐지만 적용 지역이 확인되지 않은 정책. 답변 근거가 아닌 별도 목록.
     region_unverified: list[dict[str, Any]] = Field(default_factory=list)
+    # 4차(v3): 신청 정보 장부(Neo4j) 사용 여부. ok / incomplete / unavailable(부분 응답) / disabled, 3차는 None.
+    graph_status: str | None = None

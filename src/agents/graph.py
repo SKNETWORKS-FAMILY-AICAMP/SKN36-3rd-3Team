@@ -50,6 +50,8 @@ from .welfare_retrieval_v3 import (
     wrap_intent_for_region_answers,
     public_unverified,
     make_grouped_retrieval_node,
+    make_graph_enrich_node,
+    graph_status,
     route_after_grouped_retrieval,
     region_clarify_node,
 )
@@ -65,12 +67,15 @@ def build_graph(
     mode: str = "hybrid",
     grouped_search: Callable[..., dict[str, Any]] | None = None,
     region_keys: Callable[[], list[str]] | None = None,
+    graph_lookup: Any = None,
 ):
     """Safety, Intent, Retrieval, Evidence, Answer 노드를 연결한다.
 
     검색 방식은 그래프를 만들 때 한 번 정한다 (요청 도중에 바뀌지 않는다).
     - 기본(legacy_v1): 3차 하이브리드 검색. 기존 동작 그대로.
     - RAG_RETRIEVAL_MODE=v3: 4차 묶음별 검색. grouped_search 를 직접 주면 그것을 쓴다(테스트용).
+      검색 뒤 근거 판정 전에 Neo4j 장부 값을 붙인다. graph_lookup 을 주지 않으면 실제 실행에서는 앱 설정(NEO4J_*)으로
+      조회하고, grouped_search 를 직접 준 시험 실행에서는 장부를 쓰지 않는다.
     """
 
     try:
@@ -102,6 +107,9 @@ def build_graph(
         from src.retrieval.config import load_settings
         v3_settings = load_settings()
         v3_region_keys = region_keys or default_region_keys(v3_settings)
+        if graph_lookup is None:
+            from src.retrieval.graph_v3 import GraphLookup, load_graph_settings
+            graph_lookup = GraphLookup(load_graph_settings(v3_settings.data_version))
 
     # 2. 답변 생성 LLM 준비
     if llm_call is None:
@@ -151,6 +159,11 @@ def build_graph(
         graph.add_node(
             "region_clarify",
             region_clarify_node,
+        )
+        # 검색 후보에 같은 버전 장부(Neo4j)의 신청 안내·담당 부서·출처를 붙인다. 실패하면 부분 응답.
+        graph.add_node(
+            "graph_enrich",
+            make_graph_enrich_node(graph_lookup),
         )
     else:
         graph.add_node(
@@ -234,9 +247,13 @@ def build_graph(
             "welfare_retrieval",
             route_after_grouped_retrieval,
             {
-                "evidence_check": "evidence_check",
+                "evidence_check": "graph_enrich",
                 "region_clarify": "region_clarify",
             },
+        )
+        graph.add_edge(
+            "graph_enrich",
+            "evidence_check",
         )
         graph.add_edge(
             "region_clarify",
@@ -333,7 +350,8 @@ def ask_welfare(
 
         def invoke_with_public_fields(state: dict[str, Any]) -> dict[str, Any]:
             out = _default_graph(mock).invoke({**state, "region": region})
-            return {**out, "region_unverified": public_unverified(out)}
+            return {**out, "region_unverified": public_unverified(out),
+                    "graph_status": graph_status(out.get("retrieval_result"))}
 
         return run_chat_session(
             question,
@@ -358,6 +376,8 @@ def ask_welfare(
     "session_id": session_id,
     "choices": result.get("choices", []),
     "region_unverified": public_unverified(result),
+    # 4차: 신청 정보 장부(Neo4j) 사용 여부. unavailable 이면 부분 응답.
+    "graph_status": graph_status(result.get("retrieval_result")),
 }
 
 

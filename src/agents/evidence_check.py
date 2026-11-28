@@ -11,7 +11,7 @@ from src.generation.llm import call_llm
 from .region_context import selected_region, region_guidance
 from .welfare_retrieval import select_context_docs
 from .welfare_retrieval_v3 import (
-    RELEVANCE_RULES, apply_relevance, is_v3_result, numbered_evidence, parse_relevance, relevance_failed,
+    RELEVANCE_RULES, apply_relevance, is_v3_result, numbered_evidence, parse_relevance, quote_source, relevance_failed,
     relevance_uncertain, v3_region_fields,
 )
 
@@ -88,7 +88,8 @@ def _judge_v3(state: WelfareState, result: dict, docs: list, judge: Callable[[st
     }
     try:
         raw = judge(EVIDENCE_PROMPT_V3, json.dumps(payload, ensure_ascii=False))
-        verdict, reason, relevant, details = parse_relevance(_parse_json(raw), [d["text"] for d in documents])
+        # 인용 확인은 청크 본문 + 같은 버전 장부의 신청 안내·담당 부서 (장부에만 있는 신청 방법도 근거로 인정)
+        verdict, reason, relevant, details = parse_relevance(_parse_json(raw), [quote_source(d) for d in documents])
     except Exception:
         return {
             "evidence_verdict": "uncertain",

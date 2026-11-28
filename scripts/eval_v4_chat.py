@@ -53,6 +53,7 @@ def main() -> None:
     ap.add_argument("--qids", nargs="+", required=True)
     ap.add_argument("--max-calls", type=int, default=60)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--graph-env-prefix", help="장부(Neo4j) 조회를 켤 때 접속 정보 환경 변수 앞부분 (예: NEO4J_V3). 없으면 장부를 쓰지 않음")
     ap.add_argument("files", type=Path, nargs="+")
     args = ap.parse_args()
     if args.out.exists():
@@ -107,7 +108,13 @@ def main() -> None:
     def search(question, selection, **kwargs):
         return grouped_search.search_grouped(question, selection, settings=settings, exact=True, **kwargs)
 
-    graph = graph_module.build_graph(grouped_search=search, llm_call=llm_call,
+    graph_lookup = None
+    if args.graph_env_prefix:
+        # 장부(Neo4j) 조회를 켠다. 예: NEO4J_V3 → .env 의 NEO4J_V3_URI 등 (전환 전 v3 전용 Neo4j 시험)
+        import os
+        from src.retrieval.graph_v3 import GraphLookup, load_graph_settings
+        graph_lookup = GraphLookup(load_graph_settings(data_version, os.environ, prefix=args.graph_env_prefix))
+    graph = graph_module.build_graph(grouped_search=search, llm_call=llm_call, graph_lookup=graph_lookup,
                                      region_keys=lambda: grouped_search.known_region_keys(settings))
 
     per_question = []
@@ -132,6 +139,8 @@ def main() -> None:
             "evidence_verdict": out.get("evidence_verdict"), "relevance": result.get("relevance"),
             "sources": sources, "kept_titles": kept_titles, "answer": out.get("answer"),
             "llm_stages": [c["stage"] for c in current],
+            "graph": result.get("graph"),
+            "official_docs": sum(1 for d in out.get("retrieved_docs") or [] if d.get("official")),
         }
         if q["eval_type"] == "retrieval":
             gold = set(exp.get("local_policy_ids") or [])

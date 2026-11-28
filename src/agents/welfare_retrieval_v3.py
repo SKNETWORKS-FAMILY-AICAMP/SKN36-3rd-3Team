@@ -6,7 +6,8 @@ RAG_RETRIEVAL_MODE=v3 일 때만 그래프에 들어간다. 3차(legacy_v1)·moc
 - 화면에서 고른 지역을 검색 전에 Qdrant 필터로 쓴다 (3차는 검색 뒤에 걸렀다).
 - 답변 근거(documents)는 지역 정책 + 전국 자료다. 전국을 직접 골랐을 때는 전국 자료 + 지역별 참고 후보다.
 - 적용 지역이 확정되지 않은 자료(unverified)는 근거에 넣지 않고, LLM 에도 넘기지 않는다. 화면·API 용 별도 목록으로만 둔다.
-- Neo4j 는 같은 데이터 버전을 적재하기 전이라 쓰지 않는다 (벡터 검색만).
+- 검색 뒤, 근거 판정 전에 Neo4j(같은 데이터 버전의 장부)에서 신청 안내·담당 부서·출처·안내서 위치를 붙인다 (graph_enrich).
+  Neo4j 를 쓸 수 없으면 붙이지 않고 부분 응답으로 처리한다 (2026-11-28 사용자 결정).
 - 3차의 식사 질문 전용 재검색(fallback_search_query)은 넣지 않았다. 먼저 측정한 뒤 필요하면 추가한다.
 """
 from __future__ import annotations
@@ -255,7 +256,8 @@ def _empty_result(question: str) -> dict[str, Any]:
         "question": question, "mode": V3_RESULT_MODE, "documents": [], "graph_results": [], "graph_only_results": [],
         "guideline_results": [], "graph_expansion_results": [], "unverified_candidates": [], "has_evidence": False,
         "verification_level": "vector_only_v3",
-        "warnings": ["정책 관계 정보(Neo4j)는 같은 데이터 버전 적재 전이라 사용하지 않았습니다."],
+        # 장부(Neo4j) 사용 여부는 graph_enrich 가 retrieval_result["graph"] 에 남기고, 답변 지침이 상태별로 안내한다.
+        "warnings": [],
     }
 
 
@@ -280,6 +282,81 @@ def route_after_grouped_retrieval(state: WelfareState) -> str:
     return "region_clarify" if result.get("region_error") else "evidence_check"
 
 
+def _doc_graph_id(doc: dict[str, Any]) -> tuple[str | None, str | None]:
+    """문서를 Neo4j 에서 찾을 ID. 정책은 정책 ID, 안내서는 절(section) ID."""
+    if doc.get("record_type") == "policy":
+        return "policy", doc.get("parent_id")
+    if doc.get("record_type") == "guideline":
+        return "section", (doc.get("metadata") or {}).get("section_id") or doc.get("parent_id")
+    return None, None
+
+
+def make_graph_enrich_node(lookup: Any = None):
+    """검색된 문서에 같은 데이터 버전의 장부 값(official)을 붙인다. 근거 판정 전에 둔다.
+
+    lookup 은 lookup(policy_ids, section_ids) -> {"policies", "sections", "missing"} 를 가진 객체(GraphLookup).
+    None 이면 쓰지 않는다(시험·장부 없는 실행). 조회 실패는 GraphUnavailable 로 받아 부분 응답으로 처리한다:
+    문서는 그대로 두고 retrieval_result["graph"]["status"] = "unavailable" 만 남긴다. 다른 버전 값은 조회 단계에서 막힌다.
+    """
+    from src.retrieval.graph_v3 import GraphUnavailable
+
+    def node(state: WelfareState) -> WelfareState:
+        docs = state.get("retrieved_docs") or []
+        result = dict(state.get("retrieval_result") or {})
+        if not docs:
+            return {}
+        if lookup is None:
+            result["graph"] = {"status": "disabled"}
+            return {"retrieval_result": result}
+        ids = [_doc_graph_id(d) for d in docs]
+        try:
+            found = lookup.lookup([i for k, i in ids if k == "policy"], [i for k, i in ids if k == "section"])
+        except GraphUnavailable as exc:
+            result["graph"] = {"status": "unavailable", "reason": str(exc)[:200]}
+            return {"retrieval_result": result}
+        enriched = []
+        for doc, (kind, gid) in zip(docs, ids):
+            facts = (found["policies"] if kind == "policy" else found["sections"] if kind == "section" else {}).get(gid)
+            enriched.append({**doc, "official": facts} if facts else doc)
+        result["documents"] = enriched
+        result["graph"] = {"status": "incomplete" if found["missing"] else "ok", "missing": list(found["missing"])}
+        return {"retrieved_docs": enriched, "retrieval_result": result}
+
+    return node
+
+
+# 근거 판정에서 인용으로 인정하는 장부 값 (공개 승인 필드 중 신청·담당 부서). 연락처·URL 같은 값은 인용 근거로 쓰지 않는다.
+QUOTABLE_OFFICIAL = ("application_text", "application_method", "application_basis", "department")
+
+
+def quote_source(document: dict[str, Any]) -> str:
+    """판정 인용을 확인할 글: 청크 본문 + 같은 버전 장부의 신청 안내·담당 부서. 장부에만 있는 신청 방법도 근거로 인정한다."""
+    official = document.get("official") or {}
+    extra = [str(official[k]) for k in QUOTABLE_OFFICIAL if official.get(k)]
+    return "\n".join([str(document.get("text") or "")] + extra)
+
+
+def graph_notice_needed(result: dict[str, Any] | None, used_docs: list[dict[str, Any]]) -> bool:
+    """답변 끝에 '장부를 확인하지 못했다' 안내가 필요한가: 장부를 못 썼거나, 답변에 쓴 문서 중 장부에서 빠진 것이 있을 때."""
+    status = graph_status(result)
+    if status == "unavailable":
+        return True
+    if status == "incomplete":
+        missing = set(((result or {}).get("graph") or {}).get("missing") or [])
+        return any(_doc_graph_id(d)[1] in missing for d in used_docs)
+    return False
+
+
+def graph_status(result: dict[str, Any] | None) -> str | None:
+    """이번 요청에서 장부(Neo4j)를 썼는지. ok / incomplete / unavailable / disabled, 4차가 아니면 None."""
+    if not is_v3_result(result):
+        return None
+    return ((result or {}).get("graph") or {}).get("status")
+
+
+GRAPH_UNAVAILABLE_NOTICE = "※ 지금은 신청 정보 장부를 확인하지 못했어요. 신청 방법과 문의처는 주민센터나 담당 기관에 꼭 확인해 주세요."
+
+
 def region_clarify_node(state: WelfareState) -> WelfareState:
     """지역을 풀 수 없을 때: 검색하지 않고 지역을 다시 고르게 한다."""
     error = (state.get("retrieval_result") or {}).get("region_error") or {}
@@ -302,7 +379,8 @@ RELEVANCE_RULES = """
 - relevant 는 그 문서가 사용자의 요구(예: 식사, 보일러 수리, 안부 확인)에 직접 답하는 내용을 담고 있을 때만 true 입니다.
   같은 지역의 정책이라는 이유만으로 true 로 하지 마세요 (예: 식사 지원 질문에 아이돌봄·난임 의료비 정책은 false).
 - relevant 가 true 이면 why 에 그 문서가 질문의 어떤 요구에 답하는지 적고, quote 에 그 근거가 되는 문장을 문서 text 에서
-  글자 그대로 복사해 넣으세요 (10~60자). 문서에 그런 문장이 없으면 relevant 는 false 입니다.
+  글자 그대로 복사해 넣으세요 (10~60자). 문서에 official(공식 장부의 신청 방법·담당 부서)이 있으면 그 값에서 복사해도 됩니다.
+  text 와 official 어디에도 그런 문장이 없으면 relevant 는 false 입니다.
 - 주제가 맞는 정책은 사용자의 신청 자격이 불명확하더라도 relevant 를 true 로 두세요. 자격 확정과 관련성은 다릅니다.
   지원 대상에 나이·대상 제한이 있으면(예: 만 40~64세) why 에 그 제한을 함께 적으세요.
 - national 문서가 사용자의 요구에 해당하는 전국 제도(예: 식사 질문에 결식 우려 노인 무료급식, 안부 질문에 독거노인 돌봄)를
@@ -345,6 +423,8 @@ def numbered_evidence(docs: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "text": str(doc.get("text") or "")[:1800],
             "record_type": doc.get("record_type"),
             "parent_id": doc.get("parent_id"),
+            # 같은 데이터 버전 장부의 신청 안내·담당 부서 (있을 때만). 관련성은 text 로 판단하고, 인용도 text 에서만 한다.
+            **({"official": doc["official"]} if doc.get("official") else {}),
         }
         for i, doc in enumerate(docs, 1)
     ]
@@ -555,6 +635,19 @@ def v3_answer_guidance(result: dict[str, Any]) -> str:
             "그 지역에 정책이 없다고 단정하지 마세요. 이것은 그 지역의 자체 사업 이야기입니다. guidebook 문서의 제도는 위 방식대로 구분하세요. "
             "건강보험 틀니·임플란트처럼 나라가 정한 급여·보험 제도는 그 지역에서도 같은 기준이므로 '이 지역에서 시행하는지 확인하라'고 하지 말고, "
             "지자체가 자체적으로 하는 사업만 시행 여부를 확인하도록 안내하세요. 자세한 상담은 주민센터에 문의해 보도록 권하세요."
+        )
+    status = graph_status(result)
+    if status in ("ok", "incomplete"):
+        lines.append(
+            "documents 의 official 은 같은 데이터 버전의 공식 장부 값입니다(신청 방법·신청 방식·신청 필요 여부·담당 부서·문의처, 안내서의 책 이름·쪽). "
+            "신청 방법·담당 부서·문의처는 official 값을 그대로 쓰세요. official 에 문의처(contact)가 없으면 전화번호를 지어내거나 본문에서 추측하지 말고 "
+            "담당 부서나 주민센터에 확인하도록 안내하세요. application_required 가 false 이면 '별도 신청 없이 대상자에게 지원'이라고 안내할 수 있지만, "
+            "값이 없으면 신청이 필요한지 단정하지 마세요."
+        )
+    elif status == "unavailable":
+        lines.append(
+            "이번에는 신청 정보 장부를 확인하지 못했습니다. 문서 본문에 적힌 내용만 안내하고, 본문에 없는 신청 방법·문의처는 지어내지 말고 "
+            "주민센터나 담당 기관에 확인하도록 안내하세요."
         )
     return "\n".join(lines)
 
