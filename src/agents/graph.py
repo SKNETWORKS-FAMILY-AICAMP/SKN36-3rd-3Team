@@ -315,8 +315,13 @@ def ask_welfare(
     mock: bool = False,
     memory_enabled: bool | None = None,
     region: dict[str, Any] | None = None,
+    conversation_region: Any = None,
 ) -> dict:
-    """FastAPI에서 호출하는 노인복지 챗봇 함수."""
+    """FastAPI에서 호출하는 노인복지 챗봇 함수.
+
+    conversation_region: 화면이 보관했다가 돌려보낸 '대화별 확정 지역' 기록 (src/retrieval/conversation_region.py).
+    대화 기억을 켠 경로에서만 쓰고, 응답에 처리(conversation_region_action)와 새 기록을 돌려준다.
+    """
 
     # 입력 검증
     if not isinstance(question, str) or not question.strip():
@@ -349,9 +354,21 @@ def ask_welfare(
         from src.memory.session_manager import run_chat_session
 
         def invoke_with_public_fields(state: dict[str, Any]) -> dict[str, Any]:
-            out = _default_graph(mock).invoke({**state, "region": region})
+            from src.retrieval import conversation_region as CR
+            from src.retrieval import region_rules as R
+
+            try:
+                screen = R.selection_from_request(region)
+            except R.RegionError:
+                screen = None   # 화면 지역을 풀 수 없으면 검색 단계가 지역 확인으로 끝낸다. 기록은 건드리지 않는다.
+            conv = (CR.read_client_state(conversation_region, request_session_id=session_id, screen=screen)
+                    if screen is not None else None)
+            out = _default_graph(mock).invoke({**state, "region": region, "conversation_region": conv})
+            action, record = (CR.finish(conv, out.get("retrieval_result"), session_id=state["session_id"], screen=screen)
+                              if conv is not None else ("keep", None))
             return {**out, "region_unverified": public_unverified(out),
-                    "graph_status": graph_status(out.get("retrieval_result"))}
+                    "graph_status": graph_status(out.get("retrieval_result")),
+                    "conversation_region_action": action, "conversation_region": record}
 
         return run_chat_session(
             question,

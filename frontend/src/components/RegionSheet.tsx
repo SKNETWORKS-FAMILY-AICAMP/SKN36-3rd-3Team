@@ -1,8 +1,9 @@
 /**
- * 지역 선택 창. 1단계 시도 → 2단계 시군구. 시도는 데이터가 있는 서울·경기·전남만 보입니다.
+ * 지역 선택 창. 1단계 시도 → 2단계 시군구. 목록은 서버(GET /api/regions)가 줍니다:
+ * 4차 서버는 데이터에 있는 16개 시도·시군구, 3차 서버는 지금까지의 서울·경기·전남.
  * - 선택 가능한 시도 및 시군구를 표시합니다.
  * - 시도를 바꾸면 시군구 선택은 초기화됩니다.
- * - "전국 공통만 보기"로 지역 없이도 질문할 수 있습니다.
+ * - "지역을 고르지 않고 찾기"로 지역 없이도 질문할 수 있습니다. (4차 서버는 전국 자료와 지역별 참고 후보를 함께 보여 줌)
  */
 import { useEffect, useState } from 'react'
 import { getRegions, isAbortError } from '../api'
@@ -67,14 +68,19 @@ export default function RegionSheet({ open, onClose, onSelect }: Props) {
       {load.status === 'ready' && !sido && (
         <>
           <BigButton variant="secondary" onClick={() => pick({ kind: 'nationwide' })}>
-            🇰🇷 전국 공통 정책만 보기
+            🇰🇷 지역을 고르지 않고 찾기
           </BigButton>
-          <p className="mb-2 mt-4 text-sm text-muted">지금은 {load.data.serviceScope.join(' · ')} 지역만 고를 수 있어요.</p>
+          <p className="mb-2 mt-4 text-sm text-muted">
+            {load.data.serviceScope.length >= 10
+              ? `전국 ${load.data.serviceScope.length}개 시·도 중에서 사시는 곳을 골라 주세요.`
+              : `지금은 ${load.data.serviceScope.join(' · ')} 지역만 고를 수 있어요.`}
+          </p>
           <ul className="grid grid-cols-2 gap-2">
             {load.data.regions.map((r) => (
               <li key={r.sidoName}>
                 <button type="button" onClick={() => setSido(r)} className={`${gridButton} flex min-h-14 flex-col items-start justify-center`}>
-                  <span className="text-base font-bold">{r.sidoName}</span>
+                  <span className="text-base font-bold break-keep">{r.sidoName}</span>
+                  {r.note && <span className="text-sm text-muted">{r.note}</span>}
                 </button>
               </li>
             ))}

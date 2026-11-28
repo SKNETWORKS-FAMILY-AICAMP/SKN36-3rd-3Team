@@ -1,5 +1,5 @@
 /** FastAPI HTTP adapter. No mock answers or invented policy details. */
-import type { AnswerStatus, AskResult, ChatReply, ChatSource, FollowUp, GuidelineItem, PolicyDetail, RegionsData, RegionSelection, SafetyStatus, ScopeNotice } from '../types/view'
+import type { AnswerStatus, AskResult, ChatReply, ChatSource, ConversationRegionRecord, ConversationRegionUpdate, FollowUp, GuidelineItem, PolicyDetail, RegionsData, RegionSelection, SafetyStatus, ScopeNotice } from '../types/view'
 import { ApiError, QUESTION_MAX_LENGTH } from '../types/view'
 import { REGIONS } from './fixtures'
 
@@ -90,8 +90,24 @@ function toFollowUp(result: JsonObj, answerStatus: string | null): FollowUp | nu
   return { question, choices }
 }
 
+/** 서버가 준 대화별 지역 처리를 읽습니다. 모양이 이상하면 무시합니다(보관한 기록을 건드리지 않음) */
+function toConversationRegion(result: JsonObj, sessionId: string | null): ConversationRegionUpdate | null {
+  const action = str(result.conversation_region_action)
+  if (action !== 'keep' && action !== 'set' && action !== 'clear') return null
+  if (action === 'keep') return { action, record: null }
+  const record = obj(result.conversation_region)
+  if (!record || !sessionId || record.session_id !== sessionId || JSON.stringify(record).length > 600) return null
+  return { action, record: record as ConversationRegionRecord }
+}
+
 export async function chat(
-  input: { question: string; sessionId: string | null; region?: RegionSelection | null },
+  input: {
+    question: string
+    sessionId: string | null
+    region?: RegionSelection | null
+    /** 같은 대화에서 앞서 받은 대화별 지역 기록 (그대로 돌려보냄) */
+    conversationRegion?: ConversationRegionRecord | null
+  },
   options: RequestOptions = {},
 ): Promise<ChatReply> {
   const question = input.question.trim()
@@ -106,6 +122,7 @@ export async function chat(
       region: input.region?.kind === 'region'
         ? { kind: 'region', sido_name: input.region.sidoName, sigungu_name: input.region.sigunguName }
         : { kind: 'nationwide' },
+      conversation_region: input.sessionId ? input.conversationRegion ?? null : null,
     }),
     signal: options.signal,
   }))
@@ -124,6 +141,7 @@ export async function chat(
     safetyStatus: validSafety.includes(safetyStatus || '') ? safetyStatus as SafetyStatus : 'normal',
     sources: Array.isArray(result.sources) ? result.sources.map(toSource).filter((s): s is ChatSource => s !== null) : [],
     followUp: toFollowUp(result, answerStatus),
+    conversationRegion: toConversationRegion(result, str(result.session_id)),
   }
 }
 
@@ -168,13 +186,40 @@ export async function ask(
   }
 }
 
-/** Static region chooser (NOT a server policy-coverage assertion). */
+let regionsCache: RegionsData | null = null
+
+/**
+ * 지역 선택 목록. 서버(GET /api/regions)가 4차(v3)면 데이터에 실제로 있는 시도·시군구를,
+ * 3차면 regions=null 을 주므로 지금까지의 고정 목록(서울·경기·전남)을 쓴다. 성공한 결과만 기억한다.
+ */
 export async function getRegions(options: RequestOptions = {}): Promise<RegionsData> {
   if (options.signal?.aborted) throw new DOMException('요청이 취소되었습니다.', 'AbortError')
-  return {
-    serviceScope: REGIONS.serviceScope,
-    regions: REGIONS.regions.map((r) => ({ ...r, status: 'preparing' })),
+  if (regionsCache) return regionsCache
+  const raw = obj(await requestJson('/api/regions', { method: 'GET', signal: options.signal }))
+  const bad = () => new ApiError('invalid_response', '지역 목록 형식이 올바르지 않아요.', true)
+  if (!raw) throw bad()
+  let data: RegionsData
+  if (raw.mode === 'legacy_v1' && raw.regions === null) {
+    // 3차 서버: 지금까지의 고정 목록
+    data = { serviceScope: REGIONS.serviceScope, regions: REGIONS.regions.map((r) => ({ ...r, status: 'preparing' })) }
+  } else if (raw.mode === 'v3' && Array.isArray(raw.regions) && raw.regions.length > 0) {
+    // 4차 서버: 형식이 하나라도 어긋나면 목록 전체를 믿지 않는다 (조용히 버리거나 빈 칸으로 바꾸지 않음)
+    const seen = new Set<string>()
+    const regions = raw.regions.map((item) => {
+      const r = obj(item)
+      const sidoName = r ? str(r.sido_name) : null
+      if (!r || !sidoName || seen.has(sidoName) || !Array.isArray(r.sigungu)) throw bad()
+      if (!r.sigungu.every((s) => typeof s === 'string' && s.length > 0) || new Set(r.sigungu).size !== r.sigungu.length) throw bad()
+      if (r.note !== undefined && r.note !== null && typeof r.note !== 'string') throw bad()
+      seen.add(sidoName)
+      return { sidoName, status: 'active' as const, sigungu: r.sigungu as string[], note: str(r.note) }
+    })
+    data = { serviceScope: regions.map((r) => r.sidoName), regions }
+  } else {
+    throw bad()
   }
+  regionsCache = data
+  return data
 }
 
 /** No policy-detail endpoint yet; never show mock policies as real data. */

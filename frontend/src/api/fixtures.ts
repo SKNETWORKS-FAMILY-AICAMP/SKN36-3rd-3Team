@@ -381,9 +381,23 @@ export const REGIONS: RegionsData = {
   ],
 }
 
-/** 선택 창에 있는 시도인지 (위치 찾기 결과·저장된 지역이 범위 밖이면 false) */
+/** 3차 고정 목록에 있는 시도인지 (가짜 모드·3차 서버용). 실제 범위 판단은 getRegions() 결과로 한다 */
 export function isServiceSido(sidoName: string): boolean {
   return REGIONS.serviceScope.includes(sidoName)
+}
+
+/**
+ * 저장된 지역을 버릴지 판단할 때 쓰는, 알려진 시도 이름 전체.
+ * 4차 데이터의 16개 시도(백엔드 src/retrieval/region_rules.py 의 SIDO_NAMES 와 같아야 함) + 3차 화면 이름(전라남도).
+ * 서버가 실제로 받는지는 서버가 다시 확인한다.
+ */
+export const KNOWN_SIDO_NAMES: readonly string[] = [
+  '서울특별시', '부산광역시', '대구광역시', '인천광역시', '대전광역시', '울산광역시', '세종특별자치시', '경기도', '강원특별자치도',
+  '충청북도', '충청남도', '전북특별자치도', '전남광주통합특별시', '경상북도', '경상남도', '제주특별자치도', '전라남도',
+]
+
+export function isKnownSido(sidoName: string): boolean {
+  return KNOWN_SIDO_NAMES.includes(sidoName)
 }
 
 /** 예시 정책의 배지 계산 (실제로는 서버가 내려 줍니다) */

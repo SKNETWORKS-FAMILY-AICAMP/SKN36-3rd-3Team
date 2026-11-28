@@ -9,7 +9,11 @@
  *   (기록 조회 API가 생기면 복원 — docs/claude-backend-questions-request.md b)
  * - 읽기·쓰기는 전부 try/catch: 사생활 보호 모드 등에서 저장소가 막혀 있어도 화면은 동작해야 합니다.
  */
+import type { ConversationRegionRecord } from '../types/view'
+
 const KEY = 'welfare.chat.sessionId'
+/** 대화별 확정 지역 기록 (서버가 준 그대로). 대화 식별자와 같은 곳에 두어 함께 사라지게 합니다 */
+const REGION_KEY = 'welfare.chat.conversationRegion'
 
 export function loadSessionId(): string | null {
   try {
@@ -31,7 +35,31 @@ export function saveSessionId(sessionId: string): void {
 export function clearSessionId(): void {
   try {
     window.sessionStorage.removeItem(KEY)
+    window.sessionStorage.removeItem(REGION_KEY)
   } catch {
     /* 무시 */
+  }
+}
+
+/** 그 대화의 기록만 돌려줍니다. 다른 대화의 기록이거나 모양이 이상하면 null (서버가 상황에 따라 지역을 다시 물음) */
+export function loadConversationRegion(sessionId: string | null): ConversationRegionRecord | null {
+  if (!sessionId) return null
+  try {
+    const raw = window.sessionStorage.getItem(REGION_KEY)
+    if (!raw || raw.length > 600) return null
+    const value: unknown = JSON.parse(raw)
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+    const record = value as ConversationRegionRecord
+    return record.session_id === sessionId ? record : null
+  } catch {
+    return null
+  }
+}
+
+export function saveConversationRegion(record: ConversationRegionRecord): void {
+  try {
+    window.sessionStorage.setItem(REGION_KEY, JSON.stringify(record))
+  } catch {
+    /* 저장이 막혀 있으면 이번 화면에서만 기억 */
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 import re
 from typing import Any, Callable
 
+from src.retrieval.conversation_region import decided_region
+
 from .state import WelfareState
 from .welfare_retrieval import build_search_question
 
@@ -81,6 +83,11 @@ def make_grouped_retrieval_node(
                 result = _empty_result(state["question"])
                 result["region_error"] = {"kind": "region_conflict", "message": resolution.message,
                                           "choices": list(resolution.choices)}
+                if state.get("conversation_region") is not None:
+                    # 되묻는 동안 기록은 그대로 둔다. 기록을 잃어 다시 묻는 경우는 '고른 지역 없음'으로 정리한다.
+                    stored, _ = _stored_region(state["conversation_region"], region_index())
+                    keep = None if resolution.lost else decided_region(stored, screen) if stored else None
+                    result["conversation_region"] = {"region": keep, "lost": resolution.lost}
                 return {"retrieved_docs": [], "graph_results": [], "retrieval_result": result}
             selection = resolution.selection
 
@@ -118,6 +125,9 @@ def make_grouped_retrieval_node(
             "diagnostics": {"returned": dict(out["info"].get("returned") or {}), "dropped": dict(out["info"].get("dropped") or {}),
                             "short": list(out["info"].get("short") or [])},
         })
+        if state.get("conversation_region") is not None:
+            # 이번 차례에 쓴 지역이 화면과 다르면 이 대화의 확정 지역으로 남긴다 (같으면 지움).
+            result["conversation_region"] = {"region": decided_region(selection, screen), "lost": False}
         out_state = {"retrieved_docs": docs, "graph_results": [], "retrieval_result": result}
         if original_question or rewritten:
             out_state["search_query"] = search_question   # 근거 판정도 같은 질문·지역 기준으로 보게 한다
@@ -192,7 +202,20 @@ def _resolve_from_text(state: WelfareState, selection: Any, index: Any) -> tuple
     text_of = lambda t: str(t.get("content") or t.get("text") or "")  # noqa: E731
     last = history[-1] if history else {}
     answering = last.get("role") == "assistant" and CLARIFY_MARK in text_of(last)
-    confirmed = confirmed_from_history(selection, history, index)
+    conv = state.get("conversation_region")
+    if conv is None:
+        # 대화별 지역 기록을 쓰지 않는 호출(시험·평가 스크립트): 예전처럼 대화 글에서 고른 지역을 찾는다.
+        confirmed = confirmed_from_history(selection, history, index)
+    else:
+        # 대화별 지역 기록이 기준이다. 대화 글에서 옛 지역을 되살리지 않는다.
+        confirmed, usable = _stored_region(conv, index)
+        if not usable and not answering:
+            # 이어지는 대화인데 기록을 확인하지 못했다(없음·형식 오류·데이터에 없는 지역). 이번 질문에 지역을 직접 말하지 않았으면
+            # 화면 지역으로 조용히 돌아가지 않고 다시 묻는다. 대화 글에 예전에 고른 지역이 보이면 선택지로 보여 준다.
+            probe = resolve(selection, state["question"], index)
+            if probe.kind != "ask" and not probe.mentioned:
+                lost = confirmed_from_history(selection, history, index)
+                return _ask_lost_region(selection, lost if lost != selection else None), None
     base = confirmed or selection
     res = resolve(base, state["question"], index, answering_region_question=answering)
     if res.refused:
@@ -206,7 +229,8 @@ def _resolve_from_text(state: WelfareState, selection: Any, index: Any) -> tuple
     if res.kind == "keep" and not res.mentioned:
         if confirmed is not None and confirmed != selection:
             res = Resolution("confirmed", confirmed)
-        else:
+        elif conv is None:
+            # 예전 방식에서만: 최근 사용자 말 속 지역으로 좁힌다. 기록을 쓰는 경로에서는 좁힌 지역이 이미 기록에 남아 있다.
             for turn in reversed(history[-6:]):
                 if turn.get("role") != "user":
                     continue
@@ -218,6 +242,43 @@ def _resolve_from_text(state: WelfareState, selection: Any, index: Any) -> tuple
     elif res.kind == "keep" and confirmed is not None and confirmed != selection:
         res = Resolution("confirmed", confirmed, mentioned=res.mentioned, compared=res.compared)
     return res, original
+
+
+def _stored_region(conv: Any, index: Any) -> tuple[Any, bool]:
+    """대화별 지역 기록에서 확정 지역을 꺼낸다. 돌려주는 값: (확정 지역 또는 None, 기록을 믿을 수 있는지).
+
+    - 확인된 '고른 지역 없음' 기록 → (None, True)
+    - 확인 못 한 기록, 데이터에 없는 지역 → (None, False): 다시 물어야 한다
+    """
+    from src.retrieval import region_rules as R
+
+    if conv.get("status") != "known":
+        return None, False
+    region = conv.get("region")
+    if not region:
+        return None, True
+    sido, sigungu = region
+    if sigungu and (sido, sigungu) not in index.all_regions:
+        return None, False
+    try:
+        return R.select_region(sido, sigungu), True
+    except R.RegionError:
+        return None, False
+
+
+def _ask_lost_region(screen: Any, lost: Any) -> Any:
+    """대화별 지역 기록을 확인하지 못했을 때 다시 묻는 말. 예전에 고른 지역이 대화 글에 보이면 선택지로 준다."""
+    from src.retrieval.region_mentions import CLARIFY_MARK, Resolution
+
+    label = lambda s: " ".join(x for x in (s.sido, s.sigungu) if x)  # noqa: E731
+    choices = ([f"{label(lost)} 기준"] if lost is not None else []) + ([f"{label(screen)} 기준"] if screen.sido else [])
+    head = (f"앞에서 고르신 지역({label(lost)}) 기록을 확인하지 못했어요." if lost is not None
+            else "이 대화에서 쓰던 지역 기록을 확인하지 못했어요.")
+    message = f"{head} 엉뚱한 지역을 안내하지 않도록 다시 여쭤볼게요. {CLARIFY_MARK}"
+    if len(choices) < 2:
+        message += " 다른 지역이면 시·군·구 이름을 말씀해 주세요."
+    text = message + ("\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(choices, 1)) if choices else "")
+    return Resolution("ask", screen, message=text, choices=choices, lost=True)
 
 
 def _align_region_words(question: str, screen: Any, chosen: Any, index: Any) -> str:

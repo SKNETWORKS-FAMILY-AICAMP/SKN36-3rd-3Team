@@ -1,8 +1,8 @@
 /** Frontend API boundary. Components import ONLY from this module. */
-import { chat as httpChat } from './http'
-import { chat as mockChat } from './mock'
+import { chat as httpChat, getRegions as httpGetRegions } from './http'
+import { chat as mockChat, getRegions as mockGetRegions } from './mock'
 
-export { ask, getPolicy, getRegions } from './http'
+export { ask, getPolicy } from './http'
 export { locateRegion } from './location'
 export type { RequestOptions } from './http'
 
@@ -14,6 +14,9 @@ export type { RequestOptions } from './http'
 const useMockChat = import.meta.env.DEV && import.meta.env.VITE_USE_MOCK === 'true'
 
 export const chat: typeof httpChat = useMockChat ? (input, options) => mockChat(input, options) : httpChat
+
+/** 지역 목록도 가짜 모드에서는 고정 목록(서버 없이 화면 확인용), 그 밖에는 서버 목록 */
+export const getRegions: typeof httpGetRegions = useMockChat ? (options) => mockGetRegions(options) : httpGetRegions
 
 export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError'

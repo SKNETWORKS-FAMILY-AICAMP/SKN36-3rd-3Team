@@ -16,6 +16,8 @@ class WelfareState(TypedDict, total=False):
     session_id: str | None
     history: list[dict[str, str]]
     region: dict[str, Any] | None
+    # 4차: 대화별 확정 지역 기록 (src/retrieval/conversation_region.py). 없으면 대화 글에서 찾는 예전 방식.
+    conversation_region: dict[str, Any] | None
 
     safety_status: SafetyStatus
     safety_reason: str
