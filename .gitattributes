@@ -17,3 +17,6 @@ scripts/eval_v4_relevance.py -text
 scripts/eval_v4_chat.py -text
 
 scripts/eval_intent_followups.py -text
+
+# Preserve N1 source and experiment hashes across checkouts.
+data/graph_n1/** -text

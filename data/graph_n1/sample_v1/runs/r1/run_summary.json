@@ -1,0 +1,32 @@
+{
+ "extraction_version": "n1-extract-0.1",
+ "model": "gpt-4.1-mini",
+ "prompt_hash": "d75763c0d25b",
+ "run_id": "r1",
+ "settings": {
+  "model": "gpt-4.1-mini",
+  "temperature": 0,
+  "timeout_seconds": 60,
+  "max_retries": 0,
+  "response_format": "json_object"
+ },
+ "inputs": {
+  "policies": 30,
+  "sample_sha256": "85eb5431c86393eb181508f5a3f84f32c6795866fd8244b2714051066f86af35",
+  "gold_sha256": "c6db398d9b2368d42f69e8ef33c93ef40f92afc8a0b72637ceb863e46e494e2e",
+  "data_version": "nationwide_2026_11_26_6efc3b7671b3"
+ },
+ "planned_calls": 30,
+ "completed_calls": 30,
+ "failures": [],
+ "input_tokens": 54656,
+ "output_tokens": 21813,
+ "cost_usd": 0.0568,
+ "estimate_before_run": {
+  "calls": 30,
+  "input_tokens": 54926,
+  "output_tokens_est": 16731,
+  "cost_usd_est": 0.0487,
+  "model": "gpt-4.1-mini"
+ }
+}
