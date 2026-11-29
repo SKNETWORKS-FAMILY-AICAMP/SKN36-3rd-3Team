@@ -54,7 +54,7 @@ export default function BottomSheet({ open, title, onClose, children }: Props) {
         // 창 바깥(뒷배경)을 누르면 닫기
         if (e.target === e.currentTarget) dialogRef.current?.close()
       }}
-      className="fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-[30rem] translate-x-0 rounded-t-3xl bg-bg p-0 open:flex open:flex-col [margin-inline:auto]"
+      className="fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-[30rem] translate-x-0 overflow-hidden rounded-t-3xl bg-bg p-0 open:flex open:flex-col [margin-inline:auto]"
       style={{ maxHeight: '85svh' }}
     >
       {/* 제목 띠: 홈의 '지역 선택' 띠와 같은 연두색 + 진한 초록 구분선 */}
@@ -74,7 +74,7 @@ export default function BottomSheet({ open, title, onClose, children }: Props) {
         </button>
         </div>
       </div>
-      <div className="overflow-y-auto px-5 pb-6 pt-4 [scrollbar-color:var(--color-primary)_transparent] [scrollbar-width:thin]">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6 pt-4 [scrollbar-color:var(--color-primary)_transparent] [scrollbar-width:thin]">{children}</div>
     </dialog>
   )
 }
