@@ -549,6 +549,53 @@ class EvidenceNodeTests(unittest.TestCase):
             out = make_evidence_node(llm_call=p, fallback_call=u)(self.state())
         self.assertEqual((len(u.evidence_calls), out["retrieval_result"]["relevance"]["skipped"]), (0, "time_budget"))
 
+    def test_upper_judge_when_a_relevant_local_policy_is_dropped_by_the_quote_check(self):
+        # 2026-11-29 2차 새 문항 G003: 배우자 수당(지역 정책)이 인용에 말을 덧붙여 빠지고 본인용 수당만 남아 오안내.
+        class Sequence(FakeLLM):
+            def __init__(self, answers):
+                super().__init__(None)
+                self.answers = list(answers)
+
+            def __call__(self, system_text, user_text):
+                self.judgement = self.answers.pop(0)
+                return super().__call__(system_text, user_text)
+
+        def bad_quote(no, relevant=(1, 4)):
+            # 관련 있다고 고른 문서 중 no 번의 인용만 원문에 없는 말로 바꾼다
+            class Bad(FakeLLM):
+                def __call__(self, system_text, user_text):
+                    texts = [d["text"] for d in json.loads(user_text)["documents"]]
+                    out = expand(judged("sufficient", list(relevant)), texts)
+                    out["documents"][no - 1]["quote"] = "원문에 전혀 없는 지어낸 문장입니다 열 글자 넘게"
+                    self.evidence_calls.append((system_text, json.loads(user_text)))
+                    return json.dumps(out, ensure_ascii=False)
+            return Bad(None)
+
+        # 지역 문서(1번) 인용이 떨어짐 -> 상위 판정 1회, 그 결과만 씀
+        p, u = bad_quote(1), Sequence([judged("sufficient", [1, 4])])
+        out = make_evidence_node(llm_call=p, fallback_call=u, judge_model="mini", fallback_model="big")(self.state())
+        rel = out["retrieval_result"]["relevance"]
+        self.assertEqual((len(p.evidence_calls), len(u.evidence_calls)), (1, 1))
+        self.assertEqual(rel["fallback"], {"reason": "local_quote_dropped", "result": "judged", "model": "big"})
+        self.assertEqual((rel["judge_model"], rel["quote_mismatch"]), ("big", 0))
+        self.assertIn("식사배달::1", [d["chunk_id"] for d in out["retrieved_docs"]])
+        # 상위 판정이 형식 오류면 기본 판정 결과를 그대로 씀 (섞지 않음, 이유 기록)
+        p, u = bad_quote(1), Sequence(["JSON 아님"])
+        out = make_evidence_node(llm_call=p, fallback_call=u, judge_model="mini", fallback_model="big")(self.state())
+        rel = out["retrieval_result"]["relevance"]
+        self.assertEqual((out["evidence_verdict"], rel["judge_model"], rel["fallback"]["result"]), ("sufficient", "mini", "failed"))
+        self.assertEqual([d["chunk_id"] for d in out["retrieved_docs"]], ["sec-급식::1"])   # 떨어진 지역 문서는 그대로 빠짐
+        # 전국 문서(4번)만 떨어지면 상위 판정을 부르지 않음 (비용)
+        p, u = bad_quote(4), Sequence([])
+        out = make_evidence_node(llm_call=p, fallback_call=u)(self.state())
+        self.assertEqual((len(u.evidence_calls), out["retrieval_result"]["relevance"].get("fallback")), (0, None))
+        # 시간 예산이 모자라면 건너뛰고 기록
+        p, u = bad_quote(1), Sequence([judged("sufficient", [1, 4])])
+        with patch.dict(os.environ, {"JUDGE_TIME_BUDGET_SECONDS": "45", "LLM_TIMEOUT_SECONDS": "30"}),                 patch("src.agents.evidence_check.time.monotonic", side_effect=[0.0, 20.0]):
+            out = make_evidence_node(llm_call=p, fallback_call=u)(self.state())
+        self.assertEqual((len(u.evidence_calls), out["retrieval_result"]["relevance"]["fallback"]["result"]),
+                         (0, "skipped_time_budget"))
+
     def test_upper_judge_model_setting(self):
         from src.generation import llm as L
         with patch.dict(os.environ, {"JUDGE_FALLBACK_MODEL": "none"}), patch("dotenv.load_dotenv"):
@@ -717,6 +764,12 @@ class GraphTests(unittest.TestCase):
         _, llm, _ = self.invoke(judged("sufficient", [1, 4]))
         self.assertIn("옛 제도 기록(연혁)", llm.answer_prompts[0])
         self.assertIn("비용을 지원해 준다고 바꿔 말하지 마세요", llm.answer_prompts[0])
+
+    def test_answer_is_told_to_keep_who_the_benefit_is_for(self):
+        # G003: 본인용 수당을 돌아가신 분의 배우자가 받을 수 있는 것처럼 안내함. 답변 입력에 대상자 규칙이 들어가야 한다.
+        _, llm, _ = self.invoke(judged("sufficient", [1, 4]))
+        self.assertIn("본인·배우자·유족·자녀처럼 정해져 있으면 그 대상을 그대로 말하세요", llm.answer_prompts[0])
+        self.assertIn("그 금액을 그 사람의 혜택처럼 안내하지 마세요", llm.answer_prompts[0])
 
     def test_guidebook_program_is_not_called_the_regions_own_when_no_local_policy(self):
         # 옹진군 질문에 전국 무릎 수술 지원을 '옹진군에서도 … 있습니다'라고 안내함 (F002)

@@ -143,6 +143,24 @@ def _judge_v3(state: WelfareState, result: dict, docs: list, judge: Callable[[st
             failure = "content_error"
             break
     judged_by = "primary"
+    upper_note: dict[str, Any] | None = None
+    if parsed is not None and fallback is not None and _local_quote_dropped(parsed, context):
+        # 기본 판정이 '관련 있다'고 고른 지역 정책이 인용 검사에서만 떨어졌다(2026-11-29 2차 새 문항 G003: 배우자 수당이 빠지고
+        # 본인용 수당만 남아 오안내). 시간 예산 안에서 상위 모델에 같은 입력으로 한 번 더 판정하고, 실패하면 기본 판정을 그대로 쓴다.
+        if not _judge_time_left(started):
+            upper_note = {"reason": "local_quote_dropped", "result": "skipped_time_budget", "model": fallback_name}
+        else:
+            try:
+                raw = fallback(EVIDENCE_PROMPT_V3, user_text)
+            except Exception as exc:
+                upper_note = {"reason": "local_quote_dropped", "result": "llm_error", "model": fallback_name,
+                              "error": llm_failure("evidence_check_fallback", exc)}
+            else:
+                try:
+                    parsed, judged_by, failure = parse_relevance(_parse_json(raw), texts), "fallback", "local_quote_dropped"
+                except Exception as exc:
+                    attempts.append(_attempt("fallback", exc, raw))
+                    upper_note = {"reason": "local_quote_dropped", "result": "failed", "model": fallback_name}
     if parsed is None:
         if fallback is not None and not skipped and not _judge_time_left(started):
             skipped = "time_budget"
@@ -178,6 +196,8 @@ def _judge_v3(state: WelfareState, result: dict, docs: list, judge: Callable[[st
         record["retried"] = attempts
     if judged_by == "fallback":
         record["fallback"] = {"reason": failure, "result": "judged", "model": fallback_name}
+    elif upper_note:
+        record["fallback"] = upper_note
     if verdict == "uncertain":
         # 판단하기 어렵다는 답은 '관련 정책 없음'이 아니다. 근거를 건드리지 않고 그대로 남긴다.
         updated = relevance_uncertain(result)
@@ -191,6 +211,13 @@ def _judge_v3(state: WelfareState, result: dict, docs: list, judge: Callable[[st
         "retrieved_docs": kept,
         "retrieval_result": updated,
     }
+
+
+def _local_quote_dropped(parsed: tuple, context: list) -> bool:
+    """기본 판정이 관련 있다고 고른 지역(local) 문서가 인용 검사 때문에만 떨어졌는가."""
+    details = parsed[3]
+    return any(d.get("dropped") == "quote_not_in_document" and 0 < n <= len(context)
+               and (context[n - 1] or {}).get("evidence_group") == "local" for n, d in details.items())
 
 
 def _attempt(attempt: Any, exc: Exception, raw: Any) -> dict:
