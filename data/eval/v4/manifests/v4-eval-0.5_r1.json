@@ -1,0 +1,79 @@
+{
+  "name": "v4-eval-0.5",
+  "revision": 1,
+  "frozen_at": "2026-11-29",
+  "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+  "checker_sha256": "0322400f09ce7b692d47886b7f3a0429c18f501f96645b7bf008dfcc322bef9d",
+  "files": [
+    {
+      "file": "life_questions_draft.jsonl",
+      "sha256": "f88485ce8aad8ab218588eee109c20a8544b5bf764b50a683bda548333ed19be",
+      "questions": 51,
+      "label_status": {
+        "draft": 28,
+        "user_checked": 23
+      },
+      "split": {
+        "tune": 33,
+        "holdout": 18
+      }
+    },
+    {
+      "file": "life_variants_draft.jsonl",
+      "sha256": "6dbb244d0ad55eac5ea4199c139371021b6f6475ad013c27f0ec36361bd09124",
+      "questions": 25,
+      "label_status": {
+        "user_checked": 25
+      },
+      "split": {
+        "tune": 25
+      }
+    },
+    {
+      "file": "final_questions_draft.jsonl",
+      "sha256": "0c3385e49756a1c520ffc0fc53a8fa68904f4680601e255362b8a13df1892513",
+      "questions": 20,
+      "label_status": {
+        "user_checked": 20
+      },
+      "split": {
+        "final": 20
+      }
+    },
+    {
+      "file": "final2_questions_draft.jsonl",
+      "sha256": "47e10b143956c098229d27abc9b4080a015a1d1592d0aabee851e75d412641bc",
+      "questions": 16,
+      "label_status": {
+        "user_checked": 16
+      },
+      "split": {
+        "final2": 16
+      }
+    },
+    {
+      "file": "safety_questions_draft.jsonl",
+      "sha256": "a611013e233e89bebdf9dc516d93f429d642392c1ddae2df0329aa9389872904",
+      "questions": 30,
+      "label_status": {
+        "user_checked": 30
+      }
+    },
+    {
+      "file": "regression_r3_122.jsonl",
+      "sha256": "bbc7fe243f04c604b8fac90ea96537de431bff250c47083cf39ca837746ad787",
+      "questions": 122,
+      "label_status": {
+        "draft": 122
+      },
+      "split": {
+        "regression": 122
+      }
+    },
+    {
+      "file": "personas.json",
+      "sha256": "47267cabfa9e41354952f11427dde118d7cb218e0abc4334df51fc745539da6f"
+    }
+  ],
+  "note": "공식 평가에는 user_checked 이면서 확인 당시 내용 지문이 일치하는 문항만 넣는다. 안전 문항은 전문가 검토를 거친 것이 아니다."
+}

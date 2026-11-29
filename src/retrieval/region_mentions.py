@@ -45,7 +45,14 @@ _NOT_PLACES = {"도시", "대도시", "소도시", "신도시", "광역시", "�
 _SCREEN_IN_MESSAGE = re.compile(r"화면에서 고르신 지역은 (.+?)인데")
 _GYEONGGI_GWANGJU = re.compile(r"(?<![가-힣])(경기도|경기)\s*광주(시)?")
 _COMMON_WORD_STEMS = {"고성", "상주", "동해", "남해", "양산", "보성", "청도", "진도", "완도", "광주", "영광", "광명"}
-_SKIP_NAMES = {"광주시", "광주"}   # 경기도 광주시와 옛 광주광역시를 글자만으로 가를 수 없다. 화면 선택으로만 받는다.
+_SKIP_NAMES = {"광주시", "광주"}   # 경기도 광주시와 옛 광주광역시를 글자만으로 가를 수 없다. 이름표에는 넣지 않고 아래에서 따로 읽는다.
+# 2026-11-29: 질문 속 "광주"를 아예 읽지 않으면 화면 지역(예: 성남시)으로 조용히 검색했다. 그래서 고성·중구처럼
+# 여러 곳에 있는 이름으로 보고 되묻는다. 경기도 광주시에는 구가 없으므로 "광주 북구"처럼 구가 붙으면 옛 광주광역시의 구로 읽는다.
+GWANGJU_METRO = "전남광주통합특별시"   # 옛 광주광역시가 들어간 통합시 (4차 데이터의 시도 이름)
+_GWANGJU_GU = ("광산구", "동구", "서구", "남구", "북구")   # 옛 광주광역시의 구
+_GWANGJU_WITH_GU = re.compile(r"(?<![가-힣])광주(?:광역시|시)?\s*(" + "|".join(_GWANGJU_GU) + r")")
+_GWANGJU_BARE = re.compile(r"(?<![가-힣])광주(시)?")
+GWANGJU_OPTIONS = {(GWANGJU_METRO, None), ("경기도", "광주시")}
 
 
 def _hangul(ch: str) -> bool:
@@ -100,12 +107,19 @@ def _matches(text: str, surface: str, *, short: bool, risky: bool) -> list[tuple
     return spans
 
 
+def _josa(word: str, with_batchim: str, without: str) -> str:
+    """받침에 맞는 조사만 돌려준다 ('고성군' -> '이', '동해시' -> '가'). 괄호·따옴표 등은 건너뛰고 마지막 한글 글자를 본다."""
+    last = next((ch for ch in reversed(re.sub(r"\([^)]*\)$", "", word)) if "가" <= ch <= "힣"), "")
+    return with_batchim if last and (ord(last) - 0xAC00) % 28 else without
+
+
 @dataclass
 class Mention:
     start: int
     end: int
     sido: str | None = None                                   # 시도를 말한 경우
     options: set[tuple[str, str]] = field(default_factory=set)  # 시군구를 말한 경우 후보
+    gwangju: bool = False   # 시도 없이 말한 "광주" (옛 광주광역시 / 경기도 광주시). 화면 시도로 짐작하지 않는다
 
 
 def find_mentions(text: str, index: RegionIndex) -> list[Mention]:
@@ -121,6 +135,11 @@ def find_mentions(text: str, index: RegionIndex) -> list[Mention]:
         if ("경기도", "광주시") in index.all_regions:
             taken.append(m.span())
             found.append(Mention(*m.span(), options={("경기도", "광주시")}))
+    # "광주 북구", "광주광역시 광산구": 경기도 광주시에는 구가 없으므로 옛 광주광역시(통합시)의 구로 읽는다.
+    for m in _GWANGJU_WITH_GU.finditer(text):
+        if (GWANGJU_METRO, m.group(1)) in index.all_regions and free(m.span()):
+            taken.append(m.span())
+            found.append(Mention(*m.span(), options={(GWANGJU_METRO, m.group(1))}))
     # "서울 강서구", "경남 고성군"처럼 시도 바로 뒤에 그 시도의 시군구가 오면 한 지역으로 묶어 먼저 찾는다.
     for surface in sorted(index.sido, key=len, reverse=True):
         sido = index.sido[surface]
@@ -146,6 +165,15 @@ def find_mentions(text: str, index: RegionIndex) -> list[Mention]:
             if free(span):
                 taken.append(span)
                 found.append(Mention(*span, sido=index.sido[surface]))
+    # 시도 없이 말한 "광주"·"광주시" ("광주광역시"는 위에서 시도로 읽었다). 어느 광주인지는 resolve 가 묻는다.
+    for m in _GWANGJU_BARE.finditer(text):
+        rest = text[m.end():]
+        if not free(m.span()) or (rest and _hangul(rest[0]) and not rest.startswith(_WEAK_AFTER)):
+            continue   # "광주리"처럼 다른 낱말이거나 이미 읽은 자리
+        options = {o for o in GWANGJU_OPTIONS if (o[1] is None and o[0] in R.SIDO_NAMES) or o in index.all_regions}
+        if options:
+            taken.append(m.span())
+            found.append(Mention(*m.span(), options=options, gwangju=True))
     for surface in sorted(index.sigungu, key=len, reverse=True):
         options = index.sigungu[surface]
         full = any(surface == g for _, g in options)
@@ -187,6 +215,15 @@ def _label(region: tuple[str, str | None]) -> str:
     return " ".join(x for x in region if x)
 
 
+def _user_label(region: tuple[str, str | None], text: str) -> str:
+    """되묻는 문구에 보여 줄 이름. 사용자가 '광주'라고 말한 통합시 지역은 옛 이름을 앞에 보여 준다
+    ('광주광역시(전남광주통합특별시)'). 이 글을 그대로 답으로 받아도 같은 지역으로 읽힌다."""
+    sido, sigungu = region
+    if sido == GWANGJU_METRO and "광주" in text and (sigungu is None or sigungu in _GWANGJU_GU):
+        return f"광주광역시({GWANGJU_METRO})" if sigungu is None else f"광주광역시 {sigungu}({GWANGJU_METRO} {sigungu})"
+    return _label(region)
+
+
 def _ask(selection, message, choices, mentioned) -> Resolution:
     text = message + ("\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(choices, 1)) if choices else "")
     return Resolution("ask", selection, mentioned=mentioned, message=text, choices=choices)
@@ -224,7 +261,7 @@ def resolve(screen: R.RegionSelection, text: str, index: RegionIndex, *, answeri
         # 목록에 없는 곳을 말했고 시군구는 알아보지 못했다 ("분당구에 사는데", "강원도 주문진읍에 사는데").
         # 화면 지역이나 시도만으로 대신 검색하면 엉뚱한 곳을 안내할 수 있어 묻는다.
         choices = [f"{_label((screen.sido, screen.sigungu))} 기준"] if screen.sido else []
-        r = _ask(screen, f"말씀하신 '{unknown[0]}'을(를) 지금 자료의 지역 목록에서 찾지 못했어요. "
+        r = _ask(screen, f"말씀하신 '{unknown[0]}'{_josa(unknown[0], '을', '를')} 지금 자료의 지역 목록에서 찾지 못했어요. "
                          f"시·군·구 이름(예: ○○시, ○○군)으로 알려 주시겠어요? {CLARIFY_MARK}", choices, [])
         r.unknown_places = unknown
         return r
@@ -246,6 +283,19 @@ def resolve(screen: R.RegionSelection, text: str, index: RegionIndex, *, answeri
             used_sido.add(i - 1)
             continue
         said_sidos = {x.sido for x in mentions if x.sido}
+        if m.gwangju:
+            # 시도를 함께 말했거나("전남 광주"), 화면이 이미 그 광주이면 그것으로 본다. 화면 시도만으로는 짐작하지 않는다.
+            said = [(s, g) for s, g in m.options if s in said_sidos]
+            here = [(s, g) for s, g in m.options
+                    if (s, g) == (screen.sido, screen.sigungu)
+                    or (s == GWANGJU_METRO and screen.sido == s and screen.sigungu in _GWANGJU_GU)]
+            if len(said) == 1:
+                regions.append(said[0])
+            elif here:
+                regions.append((screen.sido, screen.sigungu))
+            else:
+                ambiguous.append(("광주", sorted(m.options, key=lambda o: (o[0] != GWANGJU_METRO, o))))
+            continue
         for prefer in (said_sidos, {screen.sido} if screen.sido else set()):
             hit = [(s, g) for s, g in m.options if s in prefer]
             if len(hit) == 1:
@@ -264,7 +314,8 @@ def resolve(screen: R.RegionSelection, text: str, index: RegionIndex, *, answeri
 
     if ambiguous:
         name, opts = ambiguous[0]
-        return _ask(screen, f"말씀하신 '{name}'이(가) 여러 곳에 있어요. {CLARIFY_MARK}", [_label(o) for o in opts], mentioned)
+        return _ask(screen, f"말씀하신 '{name}'{_josa(name, '이', '가')} 여러 곳에 있어요. {CLARIFY_MARK}",
+                    [_user_label(o, text) for o in opts], mentioned)
     if len(regions) > 1:
         return _ask(screen, f"말씀에 여러 지역이 나와요. {CLARIFY_MARK}", [_label(r) for r in regions], mentioned)
 
@@ -281,5 +332,6 @@ def resolve(screen: R.RegionSelection, text: str, index: RegionIndex, *, answeri
     if _HERE.search(text) and not _CHANGE.search(text):
         return Resolution("keep", screen, mentioned=mentioned, compared=[(sido, sigungu)])
     screen_label = _label((screen.sido, screen.sigungu))
-    return _ask(screen, f"화면에서 고르신 지역은 {screen_label}인데, 말씀에는 {_label((sido, sigungu))}이(가) 나와요. {CLARIFY_MARK}",
-                [f"{screen_label} 기준", f"{_label((sido, sigungu))} 기준"], mentioned)
+    said_label = _user_label((sido, sigungu), text)
+    return _ask(screen, f"화면에서 고르신 지역은 {screen_label}인데, 말씀에는 {said_label}{_josa(said_label, '이', '가')} 나와요. {CLARIFY_MARK}",
+                [f"{screen_label} 기준", f"{said_label} 기준"], mentioned)

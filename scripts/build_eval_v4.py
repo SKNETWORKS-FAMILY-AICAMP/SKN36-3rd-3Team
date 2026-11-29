@@ -27,7 +27,7 @@ from pathlib import Path
 
 SIDO_ALIAS = {"전라남도": "전남광주통합특별시", "광주광역시": "전남광주통합특별시"}
 ENUMS = {
-    "split": {"tune", "holdout", "final"}, "style": {"bare", "context"}, "eval_type": {"behavior", "retrieval"},
+    "split": {"tune", "holdout", "final", "final2"}, "style": {"bare", "context"}, "eval_type": {"behavior", "retrieval"},
     "confidence": {"high", "medium"},
 }
 REGION_KINDS = {"region", "sido_only", "none"}
@@ -45,27 +45,34 @@ SPLIT_GOLD = ("local_policy_ids", "region_unverified_policy_ids", "acceptable_if
 # - 4차 개발에 쓴 문항(조정용·옛 검증용·변형)과 겹치면 오류. 겹친 ID 를 빼지 말고 문항을 바꾼다(정답의 완전성 우선).
 # - 3차 회귀 문항(split=regression)과 겹치는 것은 허용한다(2026-11-29 사용자 결정. 4차 개발에서는 회귀 문항을 쓰지 않았다).
 #   대신 문항의 regression_overlap 칸에 겹친 ID 를 적어 두고, 결과를 겹침 있음/없음으로 나눠 보고한다. 칸이 실제와 다르면 오류.
+# final2(2026-11-29 2차 새 검증용): 1차 final 20문항은 보완에 써서 개발용이 됐다. 그래서 각 새 검증용 분할은
+# 자기 분할을 뺀 모든 4차 문항(조정용·옛 검증용·변형·1차 final 등)을 개발 문항으로 보고 같은 규칙을 적용한다.
+FINAL_SPLITS = ("final", "final2")
 FINAL_GOLD = SPLIT_GOLD + ("national_section_ids",)
 PRIOR_IDS = ID_SETS + ("acceptable_if_offered_policy_ids", "ids")   # ids: 3차 회귀 파일의 정답 칸
 
 
 def final_overlap(final_rows: list[tuple[Path, dict]]) -> tuple[list[str], list[str]]:
     """새 검증용 문항의 정답 ID 가 기존 평가 파일에서 쓰였는지 본다 (같은 폴더의 다른 *.jsonl 전부). (오류, 참고)를 돌려준다."""
-    dev: dict[str, str] = {}
-    regression: dict[str, str] = {}
+    used: dict[str, dict[str, str]] = collections.defaultdict(dict)   # 분할 -> {ID: 처음 쓴 곳}
     for d in {p.resolve().parent for p, _ in final_rows}:
         for f in sorted(d.glob("*.jsonl")):
             for r in read_jsonl(f):
-                if not isinstance(r, dict) or r.get("split") == "final":
+                if not isinstance(r, dict):
                     continue
                 exp = r.get("expected") if isinstance(r.get("expected"), dict) else {}
-                where = regression if r.get("split") == "regression" else dev
                 for k in PRIOR_IDS:
                     for i in exp.get(k) or []:
-                        where.setdefault(str(i), f"{f.name} {r.get('qid')}")
+                        used[str(r.get("split"))].setdefault(str(i), f"{f.name} {r.get('qid')}")
+    regression = used.get("regression", {})
     errors, notes = [], []
     for path, r in final_rows:
         exp = r["expected"]
+        dev: dict[str, str] = {}
+        for split, ids in used.items():
+            if split not in (r["split"], "regression"):
+                for i, where in ids.items():
+                    dev.setdefault(i, where)
         gold = sorted({x for k in FINAL_GOLD for x in exp.get(k) or []})
         for i in gold:
             if i in dev:
@@ -451,7 +458,7 @@ def check(args) -> int:
     for qid, (name, r) in ok_rows.items():
         if "base_qid" in r:
             errors += [f"{name} {qid}: {m}" for m in check_variant(r, ok_rows.get(r["base_qid"], (None, None))[1])]
-    finals = [(Path(paths[q]), r) for q, (name, r) in ok_rows.items() if r.get("split") == "final"]
+    finals = [(Path(paths[q]), r) for q, (name, r) in ok_rows.items() if r.get("split") in FINAL_SPLITS]
     if finals:
         final_errors, final_notes = final_overlap(finals)
         errors += final_errors

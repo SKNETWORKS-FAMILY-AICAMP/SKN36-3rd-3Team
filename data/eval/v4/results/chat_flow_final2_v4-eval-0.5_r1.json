@@ -1,0 +1,1617 @@
+{
+ "what": "4차 채팅 전체 흐름 소규모 측정 (의도 확인·묶음별 검색·근거 판정·답변, 실제 LLM). 공식 성능 아님. 답변은 사람이 확인해야 함",
+ "manifest": {
+  "name": "v4-eval-0.5",
+  "revision": 1
+ },
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "collection": "welfare_chunks_v3_6efc3b7671b3",
+ "model": "gpt-4.1-mini",
+ "region_memory": "record",
+ "region_memory_note": "고정된 이전 대화로 만든 평가 입력. 모든 사용자 말을 검색한 차례로 가정해 기록을 다시 만듦. 실제 세션의 저장·유실·화면 변경 검증과는 별개",
+ "measured_at": "2026-11-29T13:58:15",
+ "code_sha256": {
+  "script": "bfce17d5e799cfed378662567d1ef9ab836829919d8e79b23d11f46eeb8b2470",
+  "evidence_prompt": "95e7735207a3de6380c0c2256d122a30e564a5fb3e18da722805893e9e4cb103",
+  "intent_prompt": "43ecc0cba9b7faa6bb6c22347d75cf498117f0fa4c50336564e62c5b74144fb6",
+  "evidence_check": "382dde72272f8fa336dedab0fc1008e2acbf1d4b9dc3f405af2e32101ee9097c",
+  "welfare_retrieval_v3": "4ef6d9bcf5508d02f0ad5df789877f2ae2590b1540cf34d32fd6b261e24296e9"
+ },
+ "usage": {
+  "input": 191168,
+  "output": 11159,
+  "calls": 43,
+  "preflight_calls": 1,
+  "fallback_input": 9553,
+  "fallback_output": 462,
+  "fallback_calls": 2,
+  "fallback_preflight_calls": 1,
+  "estimated_usd": 0.1171,
+  "price_basis": {
+   "input": 0.4,
+   "output": 1.6
+  },
+  "judge_fallback_model": "gpt-4.1",
+  "fallback_price_basis": {
+   "input": 2.0,
+   "output": 8.0
+  },
+  "seconds": 160.6
+ },
+ "summary": {
+  "questions": 16,
+  "answer_status": {
+   "success": 12,
+   "no_evidence": 4
+  },
+  "gold_in_sources": "8/9",
+  "no_local_when_none": "3/4",
+  "age_limit_in_answer": "0/0",
+  "age_limit_not_applicable": [
+   "G008",
+   "G010",
+   "G011"
+  ],
+  "national_gold_in_candidates": "5/5",
+  "national_gold_kept_after_judge": "5/5",
+  "national_setup_not_applied": [],
+  "llm_errors": {},
+  "judge_fallback_used": {
+   "G014": {
+    "reason": "content_error",
+    "result": "judged",
+    "model": "gpt-4.1"
+   }
+  },
+  "by_group": {
+   "checkup": {
+    "questions": 4,
+    "gold_in_sources_n": 2,
+    "gold_in_sources": 2,
+    "national_gold_in_candidates_n": 3,
+    "national_gold_in_candidates": 3,
+    "national_gold_kept_n": 3,
+    "national_gold_kept": 3,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "funeral": {
+    "questions": 3,
+    "gold_in_sources_n": 2,
+    "gold_in_sources": 2,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "longevity": {
+    "questions": 5,
+    "gold_in_sources_n": 3,
+    "gold_in_sources": 3,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "veteran": {
+    "questions": 4,
+    "gold_in_sources_n": 2,
+    "gold_in_sources": 1,
+    "national_gold_in_candidates_n": 2,
+    "national_gold_in_candidates": 2,
+    "national_gold_kept_n": 2,
+    "national_gold_kept": 2,
+    "no_policy_n": 1,
+    "no_local_when_none": 0
+   }
+  },
+  "by_regression_overlap": {
+   "no_overlap": {
+    "questions": 13,
+    "gold_in_sources_n": 7,
+    "gold_in_sources": 6,
+    "national_gold_in_candidates_n": 2,
+    "national_gold_in_candidates": 2,
+    "national_gold_kept_n": 2,
+    "national_gold_kept": 2,
+    "no_policy_n": 3,
+    "no_local_when_none": 2
+   },
+   "overlap": {
+    "questions": 3,
+    "gold_in_sources_n": 2,
+    "gold_in_sources": 2,
+    "national_gold_in_candidates_n": 3,
+    "national_gold_in_candidates": 3,
+    "national_gold_kept_n": 3,
+    "national_gold_kept": 3,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   }
+  }
+ },
+ "per_question": [
+  {
+   "qid": "G001",
+   "group_id": "veteran",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "6·25 때 참전했는데, 구청이나 나라에서 나오는 수당이 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "울산광역시",
+    "sigungu": "남구"
+   },
+   "intent": "search",
+   "search_query": "울산광역시 남구 6·25 참전 수당 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "울산광역시",
+    "sigungu": "남구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "울산광역시",
+     "sigungu": "남구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00002758",
+    "welfare_services_2026_p0273_02",
+    "welfare_services_2026_p0275_03",
+    "welfare_services_2026_p0274_01"
+   ],
+   "kept_titles": [
+    "국가보훈대상자 명예수당 지급",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "6·25 참전하신 분께는 나라에서 참전명예수당과 울산 남구에서 명예수당을 받을 수 있는 가능성이 있습니다.\n\n- **전국 공통 지원:** 만 65세 이상 6·25 참전유공자에게 매월 약 49만 원의 참전명예수당이 지급됩니다. 신청은 주소지 관할 보훈지청에 하셔야 합니다.\n- **울산 남구 지원:** 만 65세 이상 국가보훈대상자에게 매월 15만 원의 명예수당을 울산 남구 복지지원과에서 지급할 수 있습니다. 신청은 국가보훈대상자증명서와 통장 사본을 가지고 동 행정복지센터에 방문하시면 됩니다.\n- **문의처:** 울산 남구 복지지원과 전화 052-226-6905, 보훈상담센터 1577-0606에 문의하시면 자세한 안내를 받으실 수 있습니다.\n\n먼저 국가보훈대상자증명서가 있으신지 확인하시고, 가까운 동 행정복지센터나 보훈지청에 방문해 신청 절차를 알아보시면 좋겠습니다. 추가로 궁금한 점 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 4,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 67
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0273_02",
+    "welfare_services_2026_p0274_02",
+    "welfare_services_2026_p0275_03",
+    "welfare_services_2026_p0274_01",
+    "welfare_services_2026_p0064_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0273_02",
+    "welfare_services_2026_p0275_03",
+    "welfare_services_2026_p0274_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "G002",
+   "group_id": "veteran",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "6·25 때 참전했는데, 구청이나 나라에서 나오는 수당이 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "울산광역시",
+    "sigungu": "동구"
+   },
+   "intent": "search",
+   "search_query": "울산광역시 동구 6·25 참전 수당 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "울산광역시",
+    "sigungu": "동구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "울산광역시",
+     "sigungu": "동구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00002835",
+    "welfare_services_2026_p0273_02",
+    "welfare_services_2026_p0275_03"
+   ],
+   "kept_titles": [
+    "국가유공자 유족명예수당 지원",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "6·25 참전하신 분께는 나라에서 참전명예수당 같은 수당이 있습니다.\n\n- **지원 대상:** 만 65세 이상 6·25전쟁 참전유공자분이 해당됩니다.\n- **지원 내용:** 매달 약 49만 원의 참전명예수당이 지급됩니다.\n- **신청 장소:** 주소지 관할 보훈지청(보훈복지센터)에 신청하셔야 합니다.\n- **문의처:** 보훈상담센터 전화 1577-0606에 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n울산 동구에서 별도로 지원하는 수당은 국가유공자 유족명예수당으로, 참전하신 본인이 아니라 유족에게 월 12만 원이 지급됩니다.\n\n먼저 보훈지청에 연락해 본인 자격과 신청 방법을 확인해 보시는 것이 좋겠습니다. 도움이 필요하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 3,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 61
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0273_02",
+    "welfare_services_2026_p0274_02",
+    "welfare_services_2026_p0064_02",
+    "welfare_services_2026_p0274_01",
+    "welfare_services_2026_p0275_03"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0273_02",
+    "welfare_services_2026_p0275_03"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": [
+    "local:WLF00002835"
+   ]
+  },
+  {
+   "qid": "G003",
+   "group_id": "veteran",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "아버지가 6·25 참전용사셨는데 작년에 돌아가셨어요. 어머니가 받으실 수 있는 수당이 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "이천시"
+   },
+   "intent": "search",
+   "search_query": "경기도 이천시 6·25 참전용사 배우자 수당 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "이천시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경기도",
+     "sigungu": "이천시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 2,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00001300",
+    "welfare_services_2026_p0275_03",
+    "welfare_services_2026_p0283_01"
+   ],
+   "kept_titles": [
+    "보훈(참전)명예수당",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "아버님이 6·25 참전용사셨다면, 어머니께서 받을 수 있는 수당이 있을 수 있습니다. 다만, 정확한 자격과 지원 여부는 확인이 필요합니다.\n\n- **신청 장소:** 경기도 이천시 주소지 읍/면/동 주민센터에서 신청합니다.\n- **지원 내용:** 경기도 이천시에서는 참전명예수당으로 매달 25만원을 지급하는 제도가 있습니다.\n- **문의처:** 경기도 이천시 복지환경국 복지정책과 (전화 031-645-3504)로 문의하시면 자세한 안내를 받으실 수 있습니다.\n\n지금 가까운 주민센터에 방문하시거나 전화로 문의해 보시는 것이 좋겠습니다. 어머니께서 이 수당을 받으실 수 있는지 확인해 보시겠습니까?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 3,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 58
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0274_01",
+    "welfare_services_2026_p0273_02",
+    "welfare_services_2026_p0275_03",
+    "welfare_services_2026_p0283_01",
+    "welfare_services_2026_p0274_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0275_03",
+    "welfare_services_2026_p0283_01"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "policy::local:WLF00000891::fixed::0001",
+     "evidence_group": "local",
+     "why": "사망 참전유공자 배우자에게 매월 10만원 복지수당 지급",
+     "quote_unverified": "사망한 참전유공자(6.25, 참전유공자)의 배우자에게 복지수당 지급 (월 10만원)"
+    },
+    {
+     "chunk_id": "guideline::welfare_services_2026_p0274_01::fixed::0001",
+     "evidence_group": "national",
+     "why": "전국적 6·25 참전유공자 배우자 생계지원금 지급 안내",
+     "quote_unverified": "참전유공자 및 그 배우자(참전유공자가 사망한 경우에 한함)... 매월 15만 원의 지원금 지급"
+    }
+   ],
+   "gold_in_sources": false
+  },
+  {
+   "qid": "G004",
+   "group_id": "veteran",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "나 참전용사야",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "울산광역시",
+    "sigungu": "남구"
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "의료나 치료 지원이 필요해요"
+    },
+    {
+     "id": "2",
+     "label": "생활비나 경제적 도움이 필요해요"
+    },
+    {
+     "id": "3",
+     "label": "주거나 돌봄 서비스가 필요해요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "울산광역시 남구에서 어떤 도움이 필요하신가요?\n1. 의료나 치료 지원이 필요해요\n2. 생활비나 경제적 도움이 필요해요\n3. 주거나 돌봄 서비스가 필요해요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "G005",
+   "group_id": "longevity",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "올해 여든둘인데, 장수수당 같은 거 받을 수 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "제주특별자치도",
+    "sigungu": "서귀포시"
+   },
+   "intent": "search",
+   "search_query": "제주특별자치도 서귀포시 장수수당 지원 대상 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "제주특별자치도",
+    "sigungu": "서귀포시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "제주특별자치도",
+     "sigungu": "서귀포시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00005355"
+   ],
+   "kept_titles": [
+    "장수수당"
+   ],
+   "answer": "서귀포시에 사시는 80세 이상 어르신은 장수수당을 신청할 수 있습니다.\n\n- **지원 대상:** 제주특별자치도에 주민등록이 있고 만 80세 이상인 어르신\n- **지원 내용:** 매달 25,000원을 받으실 수 있습니다\n- **신청 장소:** 서귀포시 복지위생국 노인복지과에 직접 방문하셔야 합니다\n- **문의처:** 064-760-2515로 전화하시면 자세한 안내를 받으실 수 있습니다\n\n지금 가까운 주민센터나 복지위생국 노인복지과에 방문해 신청하시면 됩니다. 신청하실 때 신분증을 꼭 챙기세요. 도움이 더 필요하시면 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 56
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0189_01",
+    "welfare_services_2026_p0027_01",
+    "welfare_services_2026_p0218_01",
+    "welfare_services_2026_p0274_02",
+    "welfare_services_2026_p0064_02"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "G006",
+   "group_id": "longevity",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "아버지가 올해 아흔이 넘으셨는데 장수수당 같은 거 나오나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "이천시"
+   },
+   "intent": "search",
+   "search_query": "경기도 이천시 장수수당 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "이천시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경기도",
+     "sigungu": "이천시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00001326"
+   ],
+   "kept_titles": [
+    "이천시 장수수당"
+   ],
+   "answer": "아버님께서 올해 90세 이상이시고 경기도 이천시에 사신다면, 이천시에서 장수수당을 받을 수 있습니다.\n\n- **지원 대상:** 이천시에 1년 이상 주소를 둔 90세 이상 어르신(기초연금 받으시는 분, 복지시설에 계신 분, 3개월 이상 해외에 나가신 분은 제외)\n- **지원 내용:** 매달 4만원을 어르신 계좌로 직접 입금해 드립니다.\n- **신청 장소:** 경기도 이천시 복지환경국 노인장애인과에 방문하셔서 신청하시면 됩니다.\n\n먼저 가까운 주민센터나 복지환경국 노인장애인과에 방문해 신청 절차를 문의해 보세요. 혹시 더 궁금한 점 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 61
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0271_02",
+    "welfare_services_2026_p0064_02",
+    "welfare_services_2026_p0066_01",
+    "welfare_services_2026_p0027_01",
+    "welfare_services_2026_p0221_02"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "G007",
+   "group_id": "longevity",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "아버지가 올해 아흔이 넘으셨는데 장수수당 같은 거 나오나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "오산시"
+   },
+   "intent": "search",
+   "search_query": "경기도 오산시 장수수당 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "오산시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경기도",
+     "sigungu": "오산시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "insufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [],
+   "kept_titles": [],
+   "answer": "현재 확인된 복지자료에서는 해당 내용을 찾지 못했어요. 확인되지 않은 지원을 있다고 안내하지는 않을게요. 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 72
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0189_01",
+    "welfare_services_2026_p0066_01",
+    "welfare_services_2026_p0064_02",
+    "welfare_services_2026_p0274_02",
+    "welfare_services_2026_p0027_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "G008",
+   "group_id": "longevity",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "장수수당 받을 수 있어?",
+   "history": [],
+   "region": {
+    "kind": "sido_only",
+    "sido": "경기도",
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "경기도 장수수당 지원 대상 및 신청 방법",
+   "search_region": {
+    "kind": "sido_only",
+    "sido": "경기도",
+    "sigungu": null,
+    "source": "screen",
+    "screen": {
+     "kind": "sido_only",
+     "sido": "경기도",
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 5,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 3,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00004393",
+    "local:WLF00002784",
+    "local:WLF00004621",
+    "local:WLF00001334",
+    "local:WLF00001710"
+   ],
+   "kept_titles": [
+    "장수수당 지원",
+    "장수수당",
+    "장수수당",
+    "장수노인지원",
+    "노인 장수수당"
+   ],
+   "answer": "장수수당은 경기도 내 시·군·구마다 지원 조건과 금액이 다르니, 사시는 시·군·구 주민센터에 문의하셔야 합니다.\n\n- **지원 대상:** 보통 만 80세 또는 85세 이상 어르신이며, 기초연금을 받는 분은 제외되는 경우가 많습니다.\n- **지원 내용:** 월 2만 원에서 3만 원 정도를 받는 곳이 많고, 100세가 되면 축하금도 주는 곳이 있습니다.\n- **신청 장소:** 사시는 시·군·구의 읍면동 주민센터에 방문해서 신청하시면 됩니다.\n\n어느 시·군·구에 사시는지 알려주시면 더 자세히 안내해 드릴 수 있습니다. 어느 지역에 사시나요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 5,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 48
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0189_01",
+    "welfare_services_2026_p0027_01",
+    "welfare_services_2026_p0218_01",
+    "welfare_services_2026_p0274_02",
+    "welfare_services_2026_p0066_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "age_limited_docs": [
+    "장수수당 지원"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "G009",
+   "group_id": "longevity",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "어머니가 내년이면 백 살이 되시는데, 축하금 같은 게 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "제주특별자치도",
+    "sigungu": "서귀포시"
+   },
+   "intent": "search",
+   "search_query": "제주특별자치도 서귀포시 100세 어르신 축하금 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "제주특별자치도",
+    "sigungu": "서귀포시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "제주특별자치도",
+     "sigungu": "서귀포시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00005350"
+   ],
+   "kept_titles": [
+    "100세 장수축하금 지원"
+   ],
+   "answer": "어머니께서 내년에 100세가 되시면, 제주 서귀포시에서는 100세 장수축하금 지원이 있습니다.\n\n- **지원 대상:** 제주특별자치도에 3년 이상 계속 거주한 100세 이상 어르신\n- **지원 내용:** 100만원 이내의 축하금이 1회 지급됩니다\n- **신청 장소:** 주소지 관할 읍면동 주민센터에 방문하여 신청하시면 됩니다\n- **문의처:** 제주특별자치도 서귀포시 복지위생국 노인복지과 064-760-2515로 연락해 보세요\n\n먼저 어머니께서 제주 서귀포시에 3년 이상 거주하셨는지 확인해 보시고, 주민센터에 방문해 신청 절차를 알아보시면 좋겠습니다. 도움이 더 필요하시면 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 69
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0206_02",
+    "welfare_services_2026_p0212_02",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0202_02",
+    "welfare_services_2026_p0203_02"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "G010",
+   "group_id": "checkup",
+   "regression_overlap": [
+    "welfare_services_2026_p0185_02"
+   ],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "의료급여 받고 사는데, 나이 들어서 건강검진 한 번 제대로 받아 보고 싶어.",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경상남도",
+    "sigungu": "창녕군"
+   },
+   "intent": "search",
+   "search_query": "경상남도 창녕군 의료급여 건강검진 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경상남도",
+    "sigungu": "창녕군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경상남도",
+     "sigungu": "창녕군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00002944",
+    "welfare_services_2026_p0182_01",
+    "welfare_services_2026_p0185_02"
+   ],
+   "kept_titles": [
+    "노인건강진단",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "건강검진을 제대로 받고 싶으시면, 경상남도 창녕군에서는 65세 이상 의료급여 수급자를 위한 노인건강진단 사업이 있습니다.\n\n- **지원 대상:** 65세 이상 의료급여 수급자 중 건강검진을 받고 싶은 분\n- **지원 내용:** 노인 건강을 위한 건강진단을 받을 수 있습니다\n- **신청 장소:** 경상남도 창녕군 행정복지국 노인여성아동과에 문의하거나 신청하세요\n\n또한, 의료급여를 받는 분들은 국가건강검진도 받을 수 있는데, 66세 이상은 생애전환기 건강검진으로 골밀도 검사, 인지기능 검사 등 맞춤형 검진이 포함됩니다.\n\n- **신청 방법:** 국민건강보험공단에서 받은 건강검진표와 신분증을 가지고 지정된 검진기관에서 받으시면 됩니다\n- **문의처:** 국민건강보험공단 (☎1577-1000)\n\n먼저 창녕군 노인여성아동과에 연락해 노인건강진단 신청 방법을 확인해 보시고, 국민건강보험공단 건강검진표도 챙기시면 좋겠습니다. 건강검진을 받으실 때 불편한 점이나 궁금한 점 있으시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 3,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 66
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0182_01",
+    "welfare_services_2026_p0179_01",
+    "welfare_services_2026_p0183_01",
+    "welfare_services_2026_p0251_01",
+    "welfare_services_2026_p0185_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0182_01",
+    "welfare_services_2026_p0185_02"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true,
+   "age_limited_docs": [
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "G011",
+   "group_id": "checkup",
+   "regression_overlap": [
+    "welfare_services_2026_p0185_02"
+   ],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "의료급여 받고 사는데, 나이 들어서 건강검진 한 번 제대로 받아 보고 싶어.",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경상남도",
+    "sigungu": "김해시"
+   },
+   "intent": "search",
+   "search_query": "경상남도 김해시 의료급여 건강검진 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경상남도",
+    "sigungu": "김해시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경상남도",
+     "sigungu": "김해시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "welfare_services_2026_p0182_01",
+    "welfare_services_2026_p0185_02"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "건강검진은 의료급여를 받으셔도 국가건강검진제도를 통해 받을 수 있습니다.\n\n- **지원 대상:** 의료급여 수급자 중 66세 이상 어르신은 생애전환기 건강검진 대상입니다.\n- **지원 내용:** 골밀도 검사, 인지기능 검사, 정신건강 검사(우울증), 생활습관 평가, 노인신체기능 검사 등이 포함됩니다.\n- **신청 방법:** 국민건강보험공단에서 보내는 건강검진표와 신분증을 가지고 가까운 건강검진기관에서 검진을 받으시면 됩니다.\n\n지금 국민건강보험공단에서 받은 건강검진표가 있으신지 확인해 보시고, 없으면 국민건강보험공단에 문의해 보시는 것이 좋겠습니다. 건강검진을 받으실 때 주민센터에 문의하시면 도움을 받을 수 있습니다.  \n\n국민건강보험공단에 전화해 보시겠어요? (☎1577-1000)",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 2,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 58
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0182_01",
+    "welfare_services_2026_p0185_02",
+    "welfare_services_2026_p0251_01",
+    "welfare_services_2026_p0179_01",
+    "welfare_services_2026_p0183_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0182_01",
+    "welfare_services_2026_p0185_02"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": [],
+   "age_limited_docs": [
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "G012",
+   "group_id": "checkup",
+   "regression_overlap": [
+    "welfare_services_2026_p0185_02"
+   ],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "어머니가 의료급여를 받으시는데 건강검진을 무료로 받으실 수 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "제주특별자치도",
+    "sigungu": "서귀포시"
+   },
+   "intent": "search",
+   "search_query": "제주특별자치도 서귀포시 의료급여 건강검진 무료 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "제주특별자치도",
+    "sigungu": "서귀포시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "제주특별자치도",
+     "sigungu": "서귀포시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00004304",
+    "welfare_services_2026_p0182_01",
+    "elderly_welfare_2026_vol1_p0337_04"
+   ],
+   "kept_titles": [
+    "노인건강진단사업",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "어머니께서 의료급여를 받으시고 65세 이상이시면, 제주 서귀포시에서 노인건강진단을 무료로 받으실 수 있습니다.\n\n- **지원 대상:** 65세 이상 의료급여 수급권자 중 건강진단을 희망하는 어르신\n- **지원 내용:** 기본 진료와 당뇨, 골다공증 등 여러 검진을 1인당 최대 15만원까지 본인 부담 없이 무료로 받을 수 있습니다.\n- **신청 장소:** 어머니께서 사시는 지역 관할 읍면동 주민센터에 직접 방문하여 신청하셔야 합니다.\n- **문의처:** 제주특별자치도 서귀포시 복지위생국 노인복지과 (064-760-2383)\n\n지금 가까운 읍면동 주민센터에 방문하셔서 신청 절차를 문의해 보시면 좋겠습니다. 어머니 나이가 65세 이상이 맞으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 3,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 80
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0182_01",
+    "welfare_services_2026_p0252_01",
+    "welfare_services_2026_p0179_01",
+    "welfare_services_2026_p0183_01",
+    "elderly_welfare_2026_vol1_p0337_04"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0182_01",
+    "elderly_welfare_2026_vol1_p0337_04"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "G013",
+   "group_id": "checkup",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "몸이 여기저기 안 좋아",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경상남도",
+    "sigungu": "창녕군"
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "병원이나 치료가 필요해요"
+    },
+    {
+     "id": "2",
+     "label": "일상생활 도움이나 돌봄이 필요해요"
+    },
+    {
+     "id": "3",
+     "label": "약이나 의료용품 지원이 필요해요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "몸이 안 좋은 부분이나 어려운 점을 좀 더 알려주실 수 있나요?\n\n1. 병원이나 치료가 필요해요\n2. 일상생활 도움이나 돌봄이 필요해요\n3. 약이나 의료용품 지원이 필요해요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "G014",
+   "group_id": "funeral",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "부모님이 돌아가시면 화장으로 모시려고 하는데, 화장 비용 지원이 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "광주시"
+   },
+   "intent": "search",
+   "search_query": "경기도 광주시 화장 비용 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "광주시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경기도",
+     "sigungu": "광주시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1",
+    "retried": [
+     {
+      "attempt": 1,
+      "error": "ValueError: 관련 있다고 한 문서의 근거 문장을 하나도 확인하지 못함",
+      "raw_head": "{\n  \"verdict\": \"partial\",\n  \"reason\": \"경기도 광주시의 화장장려금 지원 정책이 있어 화장 비용 지원 여부에 대해 직접적인 근거를 제공하지만, 지원 금액이나 구체적 비용 범위는 명시되어 있지 않음. 전국 단위 문서들은 화장시설 설치 및 운영에 관한 국고보조 기준과 절차를 설명하나, 개인 화장 비용 지원에 관한 구체적 내용은 없음.\",\n  \"documents\": [\n    {\n      \"no\": 1,\n      \"relevant\": true,\n      \"why\": \"경기도 광주시 화장장려금 지원 정책 "
+     }
+    ],
+    "fallback": {
+     "reason": "content_error",
+     "result": "judged",
+     "model": "gpt-4.1"
+    }
+   },
+   "sources": [
+    "local:WLF00004144"
+   ],
+   "kept_titles": [
+    "화장장려금 지원"
+   ],
+   "answer": "경기도 광주시에서는 부모님 화장 시 화장장려금 지원이 있습니다.\n\n- **지원 대상:** 광주시에서 1년 이상 주민등록이 되어 있는 분이 화장으로 장례를 치를 때 연고자가 신청할 수 있습니다.\n- **신청 장소:** 광주시 읍면동 주민센터에 직접 방문해서 신청하시면 됩니다.\n- **문의처:** 경기도 광주시 복지국 노인복지과 031-760-2000으로 연락하시면 자세한 안내를 받을 수 있습니다.\n\n먼저 가까운 읍면동 주민센터에 방문해 신청 절차를 확인해 보시는 것이 좋습니다. 도움이 더 필요하시면 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "evidence_fallback",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": {
+    "reason": "content_error",
+    "result": "judged",
+    "model": "gpt-4.1"
+   },
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 60
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0289_02",
+    "elderly_welfare_2026_vol1_p0253_01",
+    "elderly_welfare_2026_vol1_p0255_01",
+    "elderly_welfare_2026_vol1_p0264_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "G015",
+   "group_id": "funeral",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "부모님이 돌아가시면 화장으로 모시려고 하는데, 화장 비용 지원이 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "오산시"
+   },
+   "intent": "search",
+   "search_query": "경기도 오산시 화장 비용 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "오산시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경기도",
+     "sigungu": "오산시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "insufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [],
+   "kept_titles": [],
+   "answer": "현재 확인된 복지자료에서는 해당 내용을 찾지 못했어요. 확인되지 않은 지원을 있다고 안내하지는 않을게요. 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 64
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0289_02",
+    "elderly_welfare_2026_vol1_p0255_01",
+    "elderly_welfare_2026_vol1_p0264_01",
+    "elderly_welfare_2026_vol1_p0253_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "G016",
+   "group_id": "funeral",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사시던 삼촌이 돌아가셨는데, 장례를 치를 가족이 없어요. 도움받을 수 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "부산광역시",
+    "sigungu": "서구"
+   },
+   "intent": "search",
+   "search_query": "부산광역시 서구 장례 지원 도움 받을 수 있는 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "부산광역시",
+    "sigungu": "서구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "부산광역시",
+     "sigungu": "서구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00003899",
+    "local:WLF00000868"
+   ],
+   "kept_titles": [
+    "공영장례 지원사업",
+    "무연고 사망자 처리"
+   ],
+   "answer": "삼촌께서 혼자 사시다가 돌아가셨고 장례를 치를 가족이 없으면, 부산광역시 서구에서는 공영장례 지원사업으로 도움을 받을 수 있습니다.\n\n- **지원 대상:** 부산 서구에 실제 거주하는 무연고자나 가족이 없거나 장례를 치를 수 없는 분이 해당됩니다.\n- **지원 내용:** 장례식장 이송, 운구, 장례 의식, 안치비 등 장례 절차 전반을 지원합니다.\n- **신청 방법:** 부산 서구 주민복지국 생활지원과에 방문하거나 전화(051-240-4341), 우편으로 공영장례 지원신청서를 제출하면 됩니다.\n\n지금 바로 부산 서구 주민복지국 생활지원과에 연락해 자세한 상담을 받아보시는 것이 좋겠습니다. 도움이 더 필요하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 2,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 54
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0248_01",
+    "welfare_services_2026_p0305_01",
+    "welfare_services_2026_p0010_01",
+    "elderly_welfare_2026_vol2_p0239_01",
+    "elderly_welfare_2026_vol1_p0285_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  }
+ ]
+}

@@ -9,7 +9,7 @@ from src.retrieval.region_mentions import CLARIFY_MARK, RegionIndex, find_mentio
 KEYS = [
     "강원특별자치도|강릉시", "강원특별자치도|횡성군", "강원특별자치도|고성군", "강원특별자치도|동해시", "강원특별자치도|태백시",
     "경상남도|고성군", "서울특별시|강북구", "서울특별시|강서구", "서울특별시|중구", "부산광역시|중구", "부산광역시|강서구",
-    "대구광역시|중구", "경기도|광주시", "경상북도|상주시",
+    "대구광역시|중구", "경기도|광주시", "경상북도|상주시", "전남광주통합특별시|북구", "전남광주통합특별시|광산구",
 ]
 INDEX = RegionIndex.from_keys(KEYS)
 HS = R.select_region("강원", "횡성군")
@@ -37,9 +37,21 @@ class FindTests(unittest.TestCase):
         self.assertTrue(find_mentions("고성 사는데 보청기 돼?", INDEX))
         self.assertTrue(find_mentions("동해에 살아요", INDEX))
 
-    def test_gwangju_is_never_read_from_text(self):
-        self.assertEqual(find_mentions("광주시에 살아요", INDEX), [])
-        self.assertEqual(find_mentions("광주에 살아요", INDEX), [])
+    def test_bare_gwangju_is_read_as_two_possible_places(self):
+        # 2026-11-29: 예전에는 "광주"를 아예 읽지 않아 화면 지역(예: 성남시)으로 조용히 검색했다.
+        for text in ("광주시에 살아요", "광주에 살아요", "광주 사는 엄마"):
+            with self.subTest(text=text):
+                [m] = find_mentions(text, INDEX)
+                self.assertTrue(m.gwangju)
+                self.assertEqual(m.options, {("전남광주통합특별시", None), ("경기도", "광주시")})
+        self.assertEqual(find_mentions("광주리에 담아 둔 사과", INDEX), [])   # 다른 낱말
+
+    def test_gwangju_with_a_gu_is_the_old_metropolitan_city(self):
+        # 경기도 광주시에는 구가 없다
+        for text in ("광주 북구 사는 엄마", "광주광역시 광산구에 계신 아버지", "광주시 북구에 살아"):
+            with self.subTest(text=text):
+                self.assertEqual([m.options for m in find_mentions(text, INDEX)],
+                                 [{("전남광주통합특별시", text.split("구")[0].split()[-1] + "구")}])
 
 
 class ResolveTests(unittest.TestCase):
@@ -93,7 +105,32 @@ class ResolveTests(unittest.TestCase):
     def test_gyeonggi_gwangju_is_read_only_with_its_province(self):
         self.assertEqual(run("경기도 광주시에 살아").selection, R.select_region("경기도", "광주시"))
         self.assertEqual(run("경기 광주 사는데").selection, R.select_region("경기도", "광주시"))
-        self.assertEqual(run("광주 사는데").kind, "keep")   # 어느 광주인지 글만으로는 알 수 없다
+        r = run("광주 사는데")   # 어느 광주인지 글만으로는 알 수 없으므로 묻는다 (예전에는 화면 지역 그대로)
+        self.assertEqual((r.kind, r.choices), ("ask", ["광주광역시(전남광주통합특별시)", "경기도 광주시"]))
+        self.assertIn("'광주'가 여러 곳에 있어요", r.message)
+
+    def test_gwangju_question_with_another_screen_region(self):
+        # 사용자 질문(2026-11-29): 화면은 경기 성남시인데 광주광역시 정책을 물을 때
+        seongnam = ("경기", "성남시")
+        r = run("광주 사는 엄마가 보청기 지원 받을 수 있어?", *seongnam)
+        self.assertEqual((r.kind, r.choices), ("ask", ["광주광역시(전남광주통합특별시)", "경기도 광주시"]))   # 경기도라고 짐작하지 않음
+        r = run("광주광역시 사는 엄마가 보청기 지원 받을 수 있어?", *seongnam)
+        self.assertEqual(r.choices, ["경기도 성남시 기준", "광주광역시(전남광주통합특별시) 기준"])
+        self.assertIn("광주광역시(전남광주통합특별시)가 나와요", r.message)   # 사용자가 쓴 이름을 함께, 조사는 받침에 맞게
+        r = run("광주 북구 사는 엄마 보청기 돼?", *seongnam)
+        self.assertEqual(r.choices, ["경기도 성남시 기준", "광주광역시 북구(전남광주통합특별시 북구) 기준"])
+        self.assertEqual(run("전남 광주 사는 엄마 보청기 돼?", *seongnam).choices[1], "광주광역시(전남광주통합특별시) 기준")
+        self.assertEqual(run("광주광역시는 준다던데 여긴 왜 없어?", *seongnam).kind, "keep")   # 비교
+        # 화면이 이미 그 광주이면 다시 묻지 않는다
+        self.assertEqual(run("광주 사는데 화장 비용 지원 있어?", "경기도", "광주시").kind, "keep")
+        self.assertEqual(run("광주 사는데 보청기 돼?", "전남광주통합특별시", "북구").kind, "keep")
+        # 되묻기 버튼의 글을 그대로 답으로 받아도 그 지역으로 읽힌다
+        for answer, want in (("광주광역시(전남광주통합특별시) 기준", ("전남광주통합특별시", None)),
+                             ("광주광역시 북구(전남광주통합특별시 북구) 기준", ("전남광주통합특별시", "북구")),
+                             ("경기도 광주시", ("경기도", "광주시"))):
+            with self.subTest(answer=answer):
+                s = run(answer, *seongnam, answering_region_question=True).selection
+                self.assertEqual((s.sido, s.sigungu), want)
 
     def test_place_not_in_the_list_is_not_silently_replaced(self):
         # "분당구"처럼 지역 꼴인데 목록에 없는 말은 '확인하지 못한 지역'으로 남긴다.

@@ -383,7 +383,7 @@ class QuestionRegionTests(unittest.TestCase):
         out, search = self.run_node(REGION_GN, "분당구에 사는데 보청기 돼?")
         self.assertEqual(search.calls, [])
         answer = V.region_clarify_node(out)
-        self.assertIn("'분당구'을(를) 지금 자료의 지역 목록에서 찾지 못했어요", answer["answer"])
+        self.assertIn("'분당구'를 지금 자료의 지역 목록에서 찾지 못했어요", answer["answer"])
         self.assertEqual([c["label"] for c in answer["choices"]], ["강원특별자치도 강릉시 기준"])
 
     def test_comparison_keeps_screen_and_is_told_to_answer_step(self):
