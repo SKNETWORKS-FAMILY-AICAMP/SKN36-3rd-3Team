@@ -201,7 +201,7 @@ export default function Home() {
 
   return (
     <>
-      <Header title="어르신 복지 안내" />
+      <Header title="실버talk" brand />
       <main className="px-[1.125rem] pb-10 pt-5">
         <h2 className="text-[1.75rem] font-bold leading-tight">어떤 복지가 궁금하세요?</h2>
         <p className="mt-2 text-lg leading-relaxed text-muted">조건을 말씀하시면 받을 수 있는 복지를 찾아드려요.</p>
