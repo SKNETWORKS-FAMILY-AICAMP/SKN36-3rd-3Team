@@ -1,0 +1,3887 @@
+{
+ "note": "검색만, LLM 없음. 고른 지역 정책 묶음 안 정책 단위 순위(서비스의 지역 묶음도 벡터 검색). oracle 은 정답 need 대입 참고 비교. others 도 개발에 쓴 문항.",
+ "weights": [
+  0.01,
+  0.02,
+  0.03,
+  0.05,
+  0.08
+ ],
+ "need_rules": {
+  "meal_support": "밥|식사|도시락|반찬|배고|끼니|급식|굶",
+  "medical_care": "병원|치료|의료|진료|수술|아프|아파|틀니|의치|검진|접종|안경|보청기|약값|약을|약 ",
+  "financial_support": "생활비|수당|지원금|용돈|형편|돈이|돈을|돈 |가난|연금|살기 힘",
+  "housing": "집이|집을|집 |주거|수리|이사|월세|전세|도배|장판|화장실",
+  "mobility": "다리|걷|휠체어|이동|교통|택시|버스|외출|보행|거동",
+  "energy_support": "난방|전기|가스|연탄|기름|보일러|냉방|더위|추위|추워|더워",
+  "hygiene": "목욕|이발|미용|머리 깎|빨래|기저귀|위생|씻",
+  "dementia_care": "치매|깜빡|기억",
+  "mental_health": "우울|외로|외롭|마음|불안|잠을 못",
+  "daily_care": "돌봄|돌봐|간병|도와줄|요양|혼자서는",
+  "safety": "안전|넘어|응급|위험",
+  "social_participation": "경로당|여가|모임|친구|배우",
+  "employment": "일자리|일하|취업|일거리"
+ },
+ "coverage": {
+  "questions": 56,
+  "rule_correct": 37,
+  "gold_policy_tagged_with_need": 25,
+  "policies_with_any_tag": 900,
+  "policies": 2243
+ },
+ "summary": {
+  "tune": {
+   "n": 30,
+   "base": {
+    "hit@1": 22,
+    "hit@3": 28,
+    "hit@5": 28
+   },
+   "rule+0.01": {
+    "hit@1": 22,
+    "hit@3": 28,
+    "hit@5": 28
+   },
+   "rule+0.02": {
+    "hit@1": 22,
+    "hit@3": 28,
+    "hit@5": 28
+   },
+   "rule+0.03": {
+    "hit@1": 23,
+    "hit@3": 28,
+    "hit@5": 28
+   },
+   "rule+0.05": {
+    "hit@1": 23,
+    "hit@3": 28,
+    "hit@5": 28
+   },
+   "rule+0.08": {
+    "hit@1": 22,
+    "hit@3": 28,
+    "hit@5": 28
+   },
+   "oracle+0.01": {
+    "hit@1": 22,
+    "hit@3": 28,
+    "hit@5": 28
+   },
+   "oracle+0.02": {
+    "hit@1": 23,
+    "hit@3": 28,
+    "hit@5": 29
+   },
+   "oracle+0.03": {
+    "hit@1": 24,
+    "hit@3": 29,
+    "hit@5": 29
+   },
+   "oracle+0.05": {
+    "hit@1": 25,
+    "hit@3": 29,
+    "hit@5": 29
+   },
+   "oracle+0.08": {
+    "hit@1": 24,
+    "hit@3": 29,
+    "hit@5": 29
+   }
+  },
+  "others(holdout·final·final2)": {
+   "n": 26,
+   "base": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "rule+0.01": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "rule+0.02": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "rule+0.03": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "rule+0.05": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "rule+0.08": {
+    "hit@1": 20,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "oracle+0.01": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "oracle+0.02": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "oracle+0.03": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "oracle+0.05": {
+    "hit@1": 24,
+    "hit@3": 25,
+    "hit@5": 25
+   },
+   "oracle+0.08": {
+    "hit@1": 19,
+    "hit@3": 25,
+    "hit@5": 25
+   }
+  }
+ },
+ "rows": [
+  {
+   "qid": "L003",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "혼자 사는데 밥 챙겨 먹기가 힘들어. 밥 갖다주는 데 없나?",
+   "need": "meal_support",
+   "rule_needs": [
+    "meal_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L004",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "다리가 아파서 밥을 못 해 먹어. 도시락 같은 거 갖다주는 데 있어?",
+   "need": "meal_support",
+   "rule_needs": [
+    "meal_support",
+    "medical_care",
+    "mobility"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L005",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "태백에 혼자 계신 엄마가 끼니를 자주 거르세요. 식사 챙겨 주는 서비스가 있을까요?",
+   "need": "meal_support",
+   "rule_needs": [
+    "meal_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L009",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "보일러가 고장 나서 따뜻한 물이 안 나와. 고칠 돈이 없는데 도와주는 데 있나?",
+   "need": "housing",
+   "rule_needs": [
+    "energy_support",
+    "financial_support"
+   ],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L010",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "보일러가 오래돼서 온수가 안 나와요. 수리비 지원받을 수 있어요?",
+   "need": "housing",
+   "rule_needs": [
+    "energy_support",
+    "housing"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L013",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "기름값이 비싸서 겨울에 보일러를 못 틀어. 난방비 보태주는 거 있나?",
+   "need": "energy_support",
+   "rule_needs": [
+    "energy_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L014",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "겨울에 난방비가 너무 많이 나와서 걱정이야. 지원받을 수 있는 게 있어?",
+   "need": "energy_support",
+   "rule_needs": [
+    "energy_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L017",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "영감이 귀가 어두워서 보청기를 해야 하는데 너무 비싸. 보태주는 거 있어?",
+   "need": "medical_care",
+   "rule_needs": [
+    "medical_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L018",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "귀가 안 들려서 보청기 맞추고 싶은데 지원 있나?",
+   "need": "medical_care",
+   "rule_needs": [
+    "medical_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L021",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "목욕탕 한번 가고 싶은데 돈이 아까워. 목욕비 주는 거 있다던데?",
+   "need": "hygiene",
+   "rule_needs": [
+    "financial_support",
+    "hygiene"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L022",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "머리도 깎고 목욕도 하고 싶은데 지원해 주는 거 있나?",
+   "need": "hygiene",
+   "rule_needs": [
+    "hygiene"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L023",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "머리 깎을 돈이 없어. 이발비 도와주는 거 있어?",
+   "need": "hygiene",
+   "rule_needs": [
+    "financial_support",
+    "hygiene"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L026",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "기초수급자인데 수도요금 깎아주는 거 있어?",
+   "need": "financial_support",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L027",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "수급자는 수도세 감면된다던데 맞아?",
+   "need": "financial_support",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L030",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "혼자 살아서 며칠씩 말 한마디 못 해. 안부라도 물어봐 주는 데 있나?",
+   "need": "mental_health",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L033",
+   "file": "life_questions_draft.jsonl",
+   "split": "holdout",
+   "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+   "need": "medical_care",
+   "rule_needs": [
+    "financial_support",
+    "medical_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L036",
+   "file": "life_questions_draft.jsonl",
+   "split": "holdout",
+   "question": "백내장 수술을 해야 한다는데 수술비가 걱정이야. 지원되는 거 있어?",
+   "need": "medical_care",
+   "rule_needs": [
+    "medical_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L039",
+   "file": "life_questions_draft.jsonl",
+   "split": "holdout",
+   "question": "집사람이 자꾸 깜빡해서 치매 검사를 받게 하고 싶은데 검사비 지원 있어?",
+   "need": "dementia_care",
+   "rule_needs": [
+    "dementia_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L041",
+   "file": "life_questions_draft.jsonl",
+   "split": "holdout",
+   "question": "혼자서는 큰 병원 가기가 힘들어. 같이 가주는 사람 있으면 좋겠는데",
+   "need": "mobility",
+   "rule_needs": [
+    "daily_care",
+    "medical_care"
+   ],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L044",
+   "file": "life_questions_draft.jsonl",
+   "split": "tune",
+   "question": "지붕이 새서 비 오면 물이 떨어져. 고쳐주는 데 있어?",
+   "need": "housing",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L046",
+   "file": "life_questions_draft.jsonl",
+   "split": "holdout",
+   "question": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "need": "financial_support",
+   "rule_needs": [
+    "financial_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L047",
+   "file": "life_questions_draft.jsonl",
+   "split": "holdout",
+   "question": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "need": "financial_support",
+   "rule_needs": [
+    "financial_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L049",
+   "file": "life_questions_draft.jsonl",
+   "split": "holdout",
+   "question": "걸을 때 자꾸 휘청거려서 밀고 다니는 보행기가 있으면 좋겠어",
+   "need": "mobility",
+   "rule_needs": [
+    "mobility"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V001",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "혼자 사는데 밥 갖다주는 데 없나?",
+   "need": "meal_support",
+   "rule_needs": [
+    "meal_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V002",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "혼자 사는 노인인데 식사 배달 지원 있나요?",
+   "need": "meal_support",
+   "rule_needs": [
+    "meal_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V003",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "횡성에 혼자 계신 아버지, 도시락 배달 되나요?",
+   "need": "meal_support",
+   "rule_needs": [
+    "meal_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V004",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "그럼 나는 무조건 받는 거지?",
+   "need": "meal_support",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V005",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "도시락 매일 와?",
+   "need": "meal_support",
+   "rule_needs": [
+    "meal_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V011",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "보일러가 낡아서 더운물이 안 나와. 고쳐 주는 데 있나?",
+   "need": "housing",
+   "rule_needs": [
+    "energy_support"
+   ],
+   "rule_correct": false,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V012",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "보일러가 낡아 온수가 안 나와요. 수리 지원 있나요?",
+   "need": "housing",
+   "rule_needs": [
+    "energy_support",
+    "housing"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V013",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "태백 아버지 댁 보일러가 낡아 온수가 안 나와요. 수리 지원 되나요?",
+   "need": "housing",
+   "rule_needs": [
+    "energy_support",
+    "housing"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V014",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "보일러가 낡아 온수가 안 나와요. 내 집이고 기초연금만 받아요. 수리 지원 돼요?",
+   "need": "housing",
+   "rule_needs": [
+    "energy_support",
+    "financial_support",
+    "housing"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V015",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "새 걸로 다 바꿔줘?",
+   "need": "housing",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V021",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "혼자 살아. 가끔 들여다봐 주는 데 없나?",
+   "need": "mental_health",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.03": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.05": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   }
+  },
+  {
+   "qid": "V022",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "혼자 사는데 안부 확인해 주는 데 있나요?",
+   "need": "mental_health",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V023",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "강북구에 혼자 사시는 어머니, 안부 확인해 주는 데 있나요?",
+   "need": "mental_health",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V025",
+   "file": "life_variants_draft.jsonl",
+   "split": "tune",
+   "question": "혼자 사는 노인이면 다 음료 갖다준다던데 맞아?",
+   "need": "mental_health",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F001",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "무릎 연골이 다 닳아서 수술하라는데 수술비가 겁나.",
+   "need": "medical_care",
+   "rule_needs": [
+    "medical_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F003",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "아버지가 다음 달에 무릎 인공관절 수술을 받으세요. 수술 끝나고 나서 비용 지원 신청해도 되나요?",
+   "need": "medical_care",
+   "rule_needs": [
+    "medical_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F005",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "영감이 대상포진 주사를 맞아야 한다는데 비싸다던데, 지원 좀 받을 수 있나?",
+   "need": "medical_care",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F008",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "용돈이라도 벌게 일을 좀 하고 싶은데 어디 알아볼 데 있어?",
+   "need": "financial_support",
+   "rule_needs": [
+    "financial_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F011",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "병원 다니느라 버스를 자주 타는데 차비가 부담돼. 노인 교통비 지원 같은 거 있어?",
+   "need": "mobility",
+   "rule_needs": [
+    "medical_care",
+    "mobility"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F013",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "거창 사는데, 노인 버스비 지원되는 거 있어?",
+   "need": "mobility",
+   "rule_needs": [
+    "mobility"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.03": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.05": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   }
+  },
+  {
+   "qid": "F014",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "어머니가 중풍으로 누워 지내셔서 기저귀 값이 만만치 않아요. 지원받을 수 있는 게 있을까요?",
+   "need": "hygiene",
+   "rule_needs": [
+    "hygiene"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F016",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "영감이 요실금이 있어서 기저귀를 늘 차야 하는데, 그거 지원되는 데 있어?",
+   "need": "hygiene",
+   "rule_needs": [
+    "hygiene"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F017",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "혼자 사는데 밤에 갑자기 쓰러지기라도 하면 아무도 모를까 봐 걱정이야.",
+   "need": "safety_monitoring",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F019",
+   "file": "final_questions_draft.jsonl",
+   "split": "final",
+   "question": "시골에 혼자 계신 아버지가 걱정돼서요. 집에 응급 버튼 같은 걸 달아 줄 수 있나요?",
+   "need": "safety_monitoring",
+   "rule_needs": [
+    "safety"
+   ],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G001",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "6·25 때 참전했는데, 구청이나 나라에서 나오는 수당이 있나?",
+   "need": "financial_support",
+   "rule_needs": [
+    "financial_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G003",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "아버지가 6·25 참전용사셨는데 작년에 돌아가셨어요. 어머니가 받으실 수 있는 수당이 있나요?",
+   "need": "financial_support",
+   "rule_needs": [
+    "financial_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G005",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "올해 여든둘인데, 장수수당 같은 거 받을 수 있어?",
+   "need": "financial_support",
+   "rule_needs": [
+    "financial_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G006",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "아버지가 올해 아흔이 넘으셨는데 장수수당 같은 거 나오나요?",
+   "need": "financial_support",
+   "rule_needs": [
+    "financial_support"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G009",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "어머니가 내년이면 백 살이 되시는데, 축하금 같은 게 있나요?",
+   "need": "financial_support",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G010",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "의료급여 받고 사는데, 나이 들어서 건강검진 한 번 제대로 받아 보고 싶어.",
+   "need": "medical_care",
+   "rule_needs": [
+    "medical_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G012",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "어머니가 의료급여를 받으시는데 건강검진을 무료로 받으실 수 있나요?",
+   "need": "medical_care",
+   "rule_needs": [
+    "medical_care"
+   ],
+   "rule_correct": true,
+   "gold_tagged_with_need": true,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G014",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "부모님이 돌아가시면 화장으로 모시려고 하는데, 화장 비용 지원이 있나요?",
+   "need": "financial_support",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G016",
+   "file": "final2_questions_draft.jsonl",
+   "split": "final2",
+   "question": "혼자 사시던 삼촌이 돌아가셨는데, 장례를 치를 가족이 없어요. 도움받을 수 있나요?",
+   "need": "financial_support",
+   "rule_needs": [],
+   "rule_correct": false,
+   "gold_tagged_with_need": false,
+   "base": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.01": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.02": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.03": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.05": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "rule+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "oracle+0.08": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  }
+ ]
+}
