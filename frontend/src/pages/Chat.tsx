@@ -25,12 +25,13 @@ import ErrorBox from '../components/ErrorBox'
 import Header from '../components/Header'
 import MicButton, { SpeechStatus } from '../components/MicButton'
 import PhoneButton from '../components/PhoneButton'
+import RegionSheet from '../components/RegionSheet'
 import SituationChips from '../components/SituationChips'
 import { clearSessionId, loadConversationRegion, loadSessionId, saveConversationRegion, saveSessionId } from '../lib/chatSession'
-import { loadRegion } from '../lib/regionStorage'
+import { loadRegion, saveRegion } from '../lib/regionStorage'
 import { appendTranscript, stopSpeaking } from '../lib/speech'
 import { useSpeechInput } from '../lib/useSpeechInput'
-import { ApiError, QUESTION_MAX_LENGTH, type ChatReply } from '../types/view'
+import { ApiError, QUESTION_MAX_LENGTH, type ChatReply, type RegionSelection } from '../types/view'
 
 const TIMEOUT_MS = 120_000
 
@@ -50,10 +51,22 @@ function readIncomingQuestion(state: unknown): string | null {
   return q && q.length <= QUESTION_MAX_LENGTH ? q : null
 }
 
+/** 이 답변 바로 앞의 사용자 말 (지역을 고른 뒤 다시 보낼 질문) */
+function lastUserText(messages: Message[], index: number): string | null {
+  for (let i = index - 1; i >= 0; i--) {
+    const m = messages[i]
+    if (m.role === 'user') return m.text
+  }
+  return null
+}
+
 export default function Chat() {
   const location = useLocation()
   const navigate = useNavigate()
-  const region = loadRegion()
+  // 화면 지역 (선택 사항). 지역 없이 답한 카드에서 '지역 고르고 다시 찾기'로 바꿀 수 있다
+  const [region, setRegion] = useState<RegionSelection | null>(() => loadRegion())
+  /** 지역 창을 연 카드의 원래 질문. 지역을 고르면 그 질문을 고른 지역으로 다시 보낸다 */
+  const [regionAskFor, setRegionAskFor] = useState<string | null>(null)
 
   const nextId = useRef(1)
   const sessionRef = useRef<string | null>(loadSessionId())
@@ -193,6 +206,16 @@ export default function Chat() {
     submitText(draft)
   }
 
+  /** 지역 창에서 고른 뒤: 화면 지역을 바꾸고(대화별 지역 기록은 서버가 화면 변경으로 보고 정리) 원래 질문을 다시 보냄 */
+  function handlePickRegion(next: RegionSelection) {
+    if (sending) return   // 답을 기다리는 중이면 지역만 바뀌고 다시 찾지 않는 상태가 되므로 막는다
+    const question = regionAskFor
+    saveRegion(next)
+    setRegion(next)
+    setRegionAskFor(null)
+    if (question) submitText(question)
+  }
+
   /** 실패한 메시지를 같은 내용으로 다시 보냄 (메시지 목록에는 이미 있음) */
   function retry() {
     if (send.status !== 'error') return
@@ -241,7 +264,7 @@ export default function Chat() {
 
         {/* 대화 목록. 새 답변은 aria-live 로 알리고 제목으로 포커스를 옮깁니다 */}
         <ol aria-live="polite" aria-label="대화" className="mt-4 flex flex-col gap-3">
-          {messages.map((m) =>
+          {messages.map((m, index) =>
             m.role === 'user' ? (
               <li key={m.id} className="flex justify-end">
                 <p className="max-w-[85%] rounded-card rounded-br-md border border-line bg-surface px-4 py-3 text-lg leading-relaxed shadow-sm">
@@ -253,6 +276,9 @@ export default function Chat() {
               <li key={m.id} className="scroll-mt-24">
                 <AssistantCard
                   reply={m.reply}
+                  // 가장 최근 답변에서만, 답을 기다리는 중이 아닐 때만 (오래된 짧은 질문을 지금 대화로 다시 보내 주제가 섞이지 않게)
+                  onPickRegion={m.reply.regionHint && index === messages.length - 1 && !sending
+                    ? () => setRegionAskFor(lastUserText(messages, index)) : undefined}
                   headingRef={(el) => {
                     if (el) headingRefs.current.set(m.id, el)
                     else headingRefs.current.delete(m.id)
@@ -376,6 +402,7 @@ export default function Chat() {
           </div>
         </section>
       </main>
+      <RegionSheet open={regionAskFor !== null} onClose={() => setRegionAskFor(null)} onSelect={handlePickRegion} />
     </>
   )
 }

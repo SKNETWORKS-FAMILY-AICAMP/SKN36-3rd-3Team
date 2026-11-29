@@ -117,7 +117,8 @@ export default function Home() {
     : '이 지역은 지금 자료에서'
 
   const trimmed = question.trim()
-  const canSubmit = Boolean(region) && trimmed.length > 0 && trimmed.length <= QUESTION_MAX_LENGTH && !listening
+  // 지역은 선택 사항 (2026-11-29 사용자 요청). 안 고르면 '고르지 않음'(none)으로 보내고, 전국 선택(nationwide)과 구분한다
+  const canSubmit = trimmed.length > 0 && trimmed.length <= QUESTION_MAX_LENGTH && !listening
   const locateBusy = locate.status === 'locating' || locate.status === 'converting'
 
   /** 새 주제로 안내를 시작할 때는 이전 챗 세션을 물려받지 않는다. */
@@ -145,11 +146,6 @@ export default function Home() {
   function startQuickGuide(policyId: string) {
     const initialQuestion = QUICK_GUIDE_QUESTIONS[policyId]
     if (!initialQuestion) return
-    if (!region) {
-      setPendingQuickQuestion(initialQuestion)
-      setSheetOpen(true)
-      return
-    }
     openGuideChat(initialQuestion)
   }
 
@@ -184,11 +180,6 @@ export default function Home() {
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (listening) return
-    if (!region) {
-      setHint('먼저 사시는 지역을 선택해 주세요.')
-      setSheetOpen(true)
-      return
-    }
     if (!trimmed) {
       setHint('궁금한 내용을 적어 주세요.')
       return
@@ -318,7 +309,7 @@ export default function Home() {
           <BigButton type="submit" disabled={!canSubmit} className="mt-3 min-h-16! text-xl">
             🔎 질문하기
           </BigButton>
-          {!region && <p className="mt-2 text-center text-sm text-muted">지역을 선택하면 질문할 수 있어요</p>}
+          {!region && <p className="mt-2 text-center text-sm text-muted">지역을 고르지 않아도 질문할 수 있어요. 고르시면 우리 동네 혜택까지 찾아 드려요.</p>}
         </form>
 
         {/* 이렇게 물어보세요 (피그마 안내 예시 토글 카드) */}

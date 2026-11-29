@@ -52,6 +52,8 @@ from .welfare_retrieval_v3 import (
     make_grouped_retrieval_node,
     make_graph_enrich_node,
     graph_status,
+    REGION_HINT_NOTICE,
+    region_hint_needed,
     route_after_grouped_retrieval,
     region_clarify_node,
 )
@@ -379,9 +381,12 @@ def ask_welfare(
             out = _default_graph(mock).invoke({**state, "region": region, "conversation_region": conv})
             action, record = (CR.finish(conv, out.get("retrieval_result"), session_id=state["session_id"], screen=screen)
                               if conv is not None else ("keep", None))
+            hint = region_hint_needed(out)
+            if hint:
+                out = {**out, "answer": f"{str(out.get('answer') or '').rstrip()}\n\n{REGION_HINT_NOTICE}"}
             return {**out, "region_unverified": public_unverified(out),
                     "graph_status": graph_status(out.get("retrieval_result")),
-                    "conversation_region_action": action, "conversation_region": record}
+                    "conversation_region_action": action, "conversation_region": record, "region_hint": hint}
 
         return run_chat_session(
             question,
@@ -398,8 +403,10 @@ def ask_welfare(
         }
     )
 
+    hint = region_hint_needed(result)
     return {
-    "answer": result["answer"],
+    "answer": f"{result['answer'].rstrip()}\n\n{REGION_HINT_NOTICE}" if hint else result["answer"],
+    "region_hint": hint,
     "sources": result.get("sources", []),
     "safety_status": result.get("safety_status", "normal"),
     "answer_status": result["answer_status"],
