@@ -4,16 +4,32 @@
 from __future__ import annotations
 
 import json
+import os
+import time
 from typing import Any, Callable
 
 from .state import WelfareState
-from src.generation.llm import call_llm
+from src.generation.llm import LLM_UNAVAILABLE_ANSWER, call_llm, llm_failure
 from .region_context import selected_region, region_guidance
 from .welfare_retrieval import select_context_docs
 from .welfare_retrieval_v3 import (
-    RELEVANCE_RULES, apply_relevance, is_v3_result, numbered_evidence, parse_relevance, quote_source, relevance_failed,
-    relevance_uncertain, v3_region_fields,
+    RELEVANCE_RULES, V3_CONTEXT_LIMIT, RelevanceFormatError, apply_relevance, is_v3_result, numbered_evidence, parse_relevance,
+    quote_source, relevance_failed, relevance_uncertain, v3_region_fields,
 )
+
+JUDGE_ATTEMPTS = 2   # 판정 응답 형식 오류일 때만 한 번 더 묻는다. 문항당 LLM 호출은 최대 5회(의도·판정 2·상위 판정·답변)
+
+
+def _judge_time_left(started: float) -> bool:
+    """판정 단계 시간 예산(JUDGE_TIME_BUDGET_SECONDS, 기본 45초) 안에서 호출을 한 번 더 할 수 있는가.
+
+    호출 1번의 최악 시간(제한 시간 x (통신 재시도 + 1), 기본 30초)이 남아 있을 때만 다시 묻거나 상위 판정을 부른다.
+    화면이 120초에 요청을 끊으므로 LLM 단계(의도 30 + 판정 45 + 답변 30 = 최악 약 105초)를 그보다 짧게 둔다.
+    검색·장부 조회 시간은 따로 더해진다.
+    """
+    from src.generation.llm import llm_call_worst_seconds
+    budget = float(os.getenv("JUDGE_TIME_BUDGET_SECONDS", "45"))
+    return budget - (time.monotonic() - started) >= llm_call_worst_seconds()
 
 
 EVIDENCE_PROMPT = """
@@ -67,13 +83,21 @@ def _parse_json(raw: str) -> dict:
 EVIDENCE_PROMPT_V3 = EVIDENCE_PROMPT.split("반드시 JSON 객체만 반환하세요.")[0].rstrip() + RELEVANCE_RULES
 
 
-def _judge_v3(state: WelfareState, result: dict, docs: list, judge: Callable[[str, str], str]) -> dict[str, Any]:
+def _judge_v3(state: WelfareState, result: dict, docs: list, judge: Callable[[str, str], str],
+              fallback: Callable[[str, str], str] | None = None,
+              models: tuple[str | None, str | None] = (None, None)) -> dict[str, Any]:
     """4차: LLM 호출 한 번으로 근거가 충분한지와, 문서 하나하나가 질문과 관련 있는지를 함께 받는다.
 
     관련 없다고 나온 문서는 답변 근거에서 완전히 뺀다. 판정이 실패하면 '관련 정책 없음'이 아니라
     '판정 불가'로 남기고 답변을 만들지 않는다.
+
+    fallback(상위 판정 모델, 2026-11-29 사용자 결정 C): 기본 판정이 형식 오류 재질문까지 실패했거나 내용 문제
+    (인용 전부 불일치·판정 모순)로 답을 만들 수 없을 때만, 같은 입력으로 한 번 더 판정한다. 그 결과만 쓰고 두 판정을
+    섞지 않는다. 기본 판정의 호출 자체가 실패(키·한도·연결)하면 상위 모델로 우회하지 않는다.
+    models: (기본 판정 모델 이름, 상위 판정 모델 이름). 판정 기록(judge_model, fallback.model)에 남긴다.
     """
-    context = select_context_docs(docs, limit=8)
+    primary_name, fallback_name = models
+    context = select_context_docs(docs, limit=V3_CONTEXT_LIMIT)
     if not context:
         return {"evidence_verdict": "insufficient", "evidence_reason": "사용 가능한 문서 본문이 없습니다."}
     region_name, region_text = v3_region_fields(
@@ -86,20 +110,81 @@ def _judge_v3(state: WelfareState, result: dict, docs: list, judge: Callable[[st
         "search_query": state.get("search_query") or state["question"],
         "documents": documents,
     }
-    try:
-        raw = judge(EVIDENCE_PROMPT_V3, json.dumps(payload, ensure_ascii=False))
-        # 인용 확인은 청크 본문 + 같은 버전 장부의 신청 안내·담당 부서 (장부에만 있는 신청 방법도 근거로 인정)
-        verdict, reason, relevant, details = parse_relevance(_parse_json(raw), [quote_source(d) for d in documents])
-    except Exception:
-        return {
-            "evidence_verdict": "uncertain",
-            "evidence_reason": "근거 검증에 실패했습니다.",
-            "retrieval_result": relevance_failed(result),
-        }
+    user_text = json.dumps(payload, ensure_ascii=False)
+    # 인용 확인은 청크 본문 + 같은 버전 장부의 신청 안내·담당 부서 (장부에만 있는 신청 방법도 근거로 인정)
+    texts = [quote_source(d) for d in documents]
+    attempts: list[dict] = []
+    parsed, failure, skipped = None, None, None
+    started = time.monotonic()
+    for attempt in range(1, JUDGE_ATTEMPTS + 1):
+        if attempt > 1 and not _judge_time_left(started):
+            skipped = "time_budget"   # 시간 예산이 모자라 다시 묻지 않음
+            break
+        try:
+            raw = judge(EVIDENCE_PROMPT_V3, user_text)
+        except Exception as exc:
+            # 호출 자체가 실패하면(재시도 중이라도) '판단하기 어려움'으로 되묻지 않고 서비스 문제로 알린다.
+            return {
+                "evidence_verdict": "error",
+                "evidence_reason": "근거 검증 LLM 호출에 실패했습니다.",
+                "retrieval_result": relevance_failed(result, "llm_error", attempts),
+                "llm_error": llm_failure("evidence_check", exc),
+            }
+        try:
+            parsed = parse_relevance(_parse_json(raw), texts)
+            break
+        except (json.JSONDecodeError, RelevanceFormatError) as exc:
+            # 응답 형식 오류만 같은 입력으로 한 번 더 묻는다 (2026-11-29 새 검증 문항 F017: 형식 오류로 답을 못 함).
+            attempts.append(_attempt(attempt, exc, raw))
+            failure = "format_error"
+        except Exception as exc:
+            # 인용 불일치·판정 모순 같은 내용 문제는 같은 모델에 다시 묻지 않는다.
+            attempts.append(_attempt(attempt, exc, raw))
+            failure = "content_error"
+            break
+    judged_by = "primary"
+    if parsed is None:
+        if fallback is not None and not skipped and not _judge_time_left(started):
+            skipped = "time_budget"
+        if fallback is None or skipped:
+            out = _judge_failed(result, failure, attempts)
+            if skipped:
+                out["retrieval_result"]["relevance"]["skipped"] = skipped
+            return out
+        try:
+            raw = fallback(EVIDENCE_PROMPT_V3, user_text)
+        except Exception as exc:
+            # 상위 모델을 못 쓰면 기본 판정의 실패로 끝낸다 (기본 판정은 응답했으므로 서비스 오류로 바꾸지 않는다).
+            # 장애는 기록에 남겨 평가의 LLM 오류 집계에 들어가게 한다.
+            out = _judge_failed(result, failure, attempts)
+            out["retrieval_result"]["relevance"]["fallback"] = {
+                "reason": failure, "result": "llm_error", "model": fallback_name,
+                "error": llm_failure("evidence_check_fallback", exc)}
+            return out
+        try:
+            parsed = parse_relevance(_parse_json(raw), texts)
+        except Exception as exc:
+            attempts.append(_attempt("fallback", exc, raw))
+            out = _judge_failed(result, failure, attempts)
+            out["retrieval_result"]["relevance"]["fallback"] = {"reason": failure, "result": "failed", "model": fallback_name}
+            return out
+        judged_by = "fallback"
+    verdict, reason, relevant, details = parsed
+    record: dict[str, Any] = {}
+    final_model = fallback_name if judged_by == "fallback" else primary_name
+    if final_model:   # 최종 판정을 낸 모델 (이름을 알 때만)
+        record["judge_model"] = final_model
+    if attempts:   # 기본 판정이 형식·내용 문제로 실패했던 기록 (다시 물어 성공했거나 상위 모델이 판정함)
+        record["retried"] = attempts
+    if judged_by == "fallback":
+        record["fallback"] = {"reason": failure, "result": "judged", "model": fallback_name}
     if verdict == "uncertain":
         # 판단하기 어렵다는 답은 '관련 정책 없음'이 아니다. 근거를 건드리지 않고 그대로 남긴다.
-        return {"evidence_verdict": verdict, "evidence_reason": reason, "retrieval_result": relevance_uncertain(result)}
+        updated = relevance_uncertain(result)
+        updated["relevance"] = {**updated["relevance"], **record}
+        return {"evidence_verdict": verdict, "evidence_reason": reason, "retrieval_result": updated}
     kept, updated = apply_relevance(result, context, relevant, details)
+    updated["relevance"] = {**updated["relevance"], **record}
     return {
         "evidence_verdict": verdict,
         "evidence_reason": reason,
@@ -108,11 +193,27 @@ def _judge_v3(state: WelfareState, result: dict, docs: list, judge: Callable[[st
     }
 
 
+def _attempt(attempt: Any, exc: Exception, raw: Any) -> dict:
+    return {"attempt": attempt, "error": f"{type(exc).__name__}: {exc}"[:200], "raw_head": str(raw)[:300]}
+
+
+def _judge_failed(result: dict, reason: str, attempts: list[dict]) -> dict[str, Any]:
+    return {
+        "evidence_verdict": "uncertain",
+        "evidence_reason": "근거 검증에 실패했습니다.",
+        "retrieval_result": relevance_failed(result, reason, attempts),
+    }
+
+
 def make_evidence_node(
     *,
     mock: bool = False,
     llm_call: Callable[[str, str], str] | None = None,
+    fallback_call: Callable[[str, str], str] | None = None,
+    judge_model: str | None = None,
+    fallback_model: str | None = None,
 ):
+    """fallback_call: 4차 판정이 형식·내용 문제로 실패했을 때만 한 번 쓰는 상위 판정 모델. None 이면 쓰지 않는다."""
     judge = llm_call or call_llm
 
     def node(state: WelfareState) -> dict[str, Any]:
@@ -134,7 +235,7 @@ def make_evidence_node(
             }
 
         if is_v3_result(result):
-            return _judge_v3(state, result, docs, judge)
+            return _judge_v3(state, result, docs, judge, fallback_call, (judge_model, fallback_model))
 
         # 실제 Qdrant 검색 문서만 검증
         evidence = []
@@ -175,7 +276,14 @@ def make_evidence_node(
                 EVIDENCE_PROMPT,
                 json.dumps(payload, ensure_ascii=False),
             )
+        except Exception as exc:
+            return {
+                "evidence_verdict": "error",
+                "evidence_reason": "근거 검증 LLM 호출에 실패했습니다.",
+                "llm_error": llm_failure("evidence_check", exc),
+            }
 
+        try:
             parsed = _parse_json(raw)
 
             verdict = parsed.get("verdict")
@@ -214,6 +322,9 @@ def route_after_evidence(state: WelfareState) -> str:
 def insufficient_evidence_node(state: WelfareState) -> dict:
     verdict = state.get("evidence_verdict")
     has_region = bool(selected_region(state.get("region")))
+
+    if verdict == "error":
+        return {"answer": LLM_UNAVAILABLE_ANSWER, "answer_status": "error", "sources": []}
 
     if verdict == "uncertain":
         answer = (

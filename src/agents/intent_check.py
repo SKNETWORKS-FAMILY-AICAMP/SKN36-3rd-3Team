@@ -9,7 +9,7 @@ import re
 import json
 from typing import Any
 
-from src.generation.llm import call_llm
+from src.generation.llm import LLM_UNAVAILABLE_ANSWER, call_llm, llm_failure
 from .region_context import selected_region, region_guidance
 
 
@@ -182,7 +182,17 @@ def classify_intent(
             INTENT_PROMPT,
             json.dumps(payload, ensure_ascii=False),
         ).strip()
+    except Exception as exc:
+        # 호출 자체가 실패(키 무효·연결 오류 등)하면 되묻지 않는다. 사용자는 다시 말해도 소용이 없으므로
+        # 서비스 문제라고 알리고 서버 기록을 남긴다. (응답 형식이 틀린 경우는 아래처럼 되묻기로 둔다.)
+        return {
+            "intent": "llm_error",
+            "search_query": "",
+            "clarification_question": "",
+            "llm_error": llm_failure("intent_check", exc),
+        }
 
+    try:
         # 모델이 ```json 코드블록으로 반환한 경우 처리
         if raw.startswith("```"):
             raw = raw.split("\n", 1)[-1]
@@ -262,6 +272,10 @@ def route_after_intent(state: dict) -> str:
 
 
 def intent_response_node(state: dict) -> dict:
+    if state.get("intent") == "llm_error":
+        # 화면은 error 를 '답을 만들지 못했어요'로 보여 주고, 대화 기록에는 저장하지 않는다.
+        return {"answer": LLM_UNAVAILABLE_ANSWER, "answer_status": "error", "sources": [], "choices": []}
+
     if state.get("intent") == "clarify":
         answer = state.get("clarification_question") or (
             "어떤 도움이 필요하신지 조금 더 말씀해 주시겠어요?"

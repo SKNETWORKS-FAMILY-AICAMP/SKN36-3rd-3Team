@@ -36,5 +36,7 @@ class WelfareState(TypedDict, total=False):
 
     evidence_verdict: str
     evidence_reason: str
+    # LLM 호출 자체가 실패한 단계와 오류 종류 ('intent_check:AuthenticationError'). 응답 형식 오류는 넣지 않는다.
+    llm_error: str
 
     choices: list[dict[str, str]]

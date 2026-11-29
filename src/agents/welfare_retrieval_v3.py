@@ -21,6 +21,9 @@ from .state import WelfareState
 from .welfare_retrieval import build_search_question
 
 V3_RESULT_MODE = "v3_grouped"   # retrieval_result["mode"]. 근거 검사·답변 단계가 이 값으로 같은 요청의 방식을 안다.
+V3_LOCAL_K, V3_NATIONAL_K = 5, 5
+# 근거 판정·답변에 넘기는 문서 수. 지역 5 + 전국 5 가 모두 들어가야 한다(예전 8 이면 전국 뒤쪽이 판정 전에 잘렸다).
+V3_CONTEXT_LIMIT = V3_LOCAL_K + V3_NATIONAL_K
 
 REGION_CLARIFY_ANSWERS = {
     "ambiguous": (
@@ -44,8 +47,8 @@ def make_grouped_retrieval_node(
     *,
     settings: Any = None,
     region_keys: Callable[[], list[str]] | None = None,
-    local_k: int = 5,
-    national_k: int = 3,
+    local_k: int = V3_LOCAL_K,
+    national_k: int = V3_NATIONAL_K,
     unverified_k: int = 3,
 ):
     """묶음별 검색 노드를 만든다. search 를 주지 않으면 실제 search_grouped 를 쓴다.
@@ -84,10 +87,8 @@ def make_grouped_retrieval_node(
                 result["region_error"] = {"kind": "region_conflict", "message": resolution.message,
                                           "choices": list(resolution.choices)}
                 if state.get("conversation_region") is not None:
-                    # 되묻는 동안 기록은 그대로 둔다. 기록을 잃어 다시 묻는 경우는 '고른 지역 없음'으로 정리한다.
-                    stored, _ = _stored_region(state["conversation_region"], region_index())
-                    keep = None if resolution.lost else decided_region(stored, screen) if stored else None
-                    result["conversation_region"] = {"region": keep, "lost": resolution.lost}
+                    result["conversation_region"] = _conversation_decision(
+                        resolution, state["conversation_region"], screen, region_index())
                 return {"retrieved_docs": [], "graph_results": [], "retrieval_result": result}
             selection = resolution.selection
 
@@ -242,6 +243,48 @@ def _resolve_from_text(state: WelfareState, selection: Any, index: Any) -> tuple
     elif res.kind == "keep" and confirmed is not None and confirmed != selection:
         res = Resolution("confirmed", confirmed, mentioned=res.mentioned, compared=res.compared)
     return res, original
+
+
+def _conversation_decision(resolution: Any, conv: Any, screen: Any, index: Any) -> dict[str, Any]:
+    """이번 차례가 끝난 뒤 대화별 기록에 남길 지역.
+
+    - 검색한 차례: 쓴 지역이 화면과 다르면 그 지역(set), 같으면 없음(clear).
+    - 되묻는 차례: 기록을 그대로 둔다. 기록을 잃어 다시 묻는 경우는 '고른 지역 없음'으로 정리한다.
+    """
+    if resolution.kind != "ask":
+        return {"region": decided_region(resolution.selection, screen), "lost": False}
+    if resolution.lost:
+        return {"region": None, "lost": True}
+    stored, _ = _stored_region(conv, index)
+    return {"region": decided_region(stored, screen) if stored else None, "lost": False}
+
+
+def replay_conversation_region(history: list[dict], region: Any, index: Any, session_id: str = "replay") -> dict[str, Any] | None:
+    """미리 정해 둔 이전 대화(평가 문항 등)에서, 실제 서버였다면 남겼을 대화별 지역 기록을 LLM·검색 없이 다시 만든다.
+
+    사용자 말마다 지역 판단만 차례로 돌린다(새 대화에서 시작). 돌려주는 값은 다음 질문에 넘길 그래프 입력 상태.
+    차이: 실제로는 의도 확인이 되묻기로 보낸 차례(검색 안 함)는 기록을 바꾸지 않지만, 여기서는 모든 사용자 말을 검색한 차례로 본다.
+    화면 지역을 풀 수 없으면 None (기록을 쓰지 않는다).
+    """
+    from src.retrieval import conversation_region as CR
+    from src.retrieval import region_rules as R
+
+    try:
+        screen = R.selection_from_request(region)
+    except R.RegionError:
+        return None
+    conv = CR.read_client_state(None, request_session_id=None, screen=screen)
+    turns = [h for h in history or [] if isinstance(h, dict)]
+    for i, turn in enumerate(turns):
+        if turn.get("role") != "user":
+            continue
+        text = str(turn.get("content") or turn.get("text") or "")
+        state = {"question": text, "region": region, "history": turns[:i], "conversation_region": conv}
+        resolution, _ = _resolve_from_text(state, screen, index)
+        decision = _conversation_decision(resolution, conv, screen, index)
+        _, record = CR.finish(conv, {CR.STATE_KEY: decision}, session_id=session_id, screen=screen)
+        conv = CR.read_client_state(record, request_session_id=session_id, screen=screen)
+    return conv
 
 
 def _stored_region(conv: Any, index: Any) -> tuple[Any, bool]:
@@ -446,6 +489,10 @@ RELEVANCE_RULES = """
   지원 대상에 나이·대상 제한이 있으면(예: 만 40~64세) why 에 그 제한을 함께 적으세요.
 - national 문서가 사용자의 요구에 해당하는 전국 제도(예: 식사 질문에 결식 우려 노인 무료급식, 안부 질문에 독거노인 돌봄)를
   설명하면 relevant 를 true 로 두세요. 고른 지역에 관련 정책이 없을 때 이런 전국 자료가 안내의 근거가 됩니다.
+- 안내서(national) 문서 중 연혁(과거에 시행했던 제도 기록), 법적 근거, 기관 설치·운영 기준, 비용 수납 기준처럼
+  이용자에게 주는 지원을 설명하지 않는 글은, 그 문서에 질문에 답하는 이용자 정보(현재의 대상·지원 내용·본인부담·신청 방법)가
+  실제로 적혀 있을 때만 relevant 를 true 로 두세요. 과거에 시행된 제도를 지금의 혜택으로 보지 말고,
+  시설이 이용자에게 비용을 받을 수 있다는 기준을 이용자의 비용 지원으로 거꾸로 읽지 마세요.
 - 사용자가 "여긴 왜 없어?", "우리 동네에도 있어?"처럼 고른 지역에 그런 정책이 있는지를 물을 때,
   local 문서 중 관련 정책이 없더라도 관련 있는 national 문서가 있으면 verdict 는 partial 입니다 (insufficient 가 아님).
   "고른 지역의 정책을 현재 자료에서 찾지 못했다"는 점은 시스템이 따로 안내하므로 insufficient 의 이유가 되지 않습니다.
@@ -503,34 +550,118 @@ def _letters(text: str) -> str:
 QUOTE_ANCHOR = 10   # 문서에서 그대로 찾아야 하는 조각의 최소 글자 수
 
 
-def quote_parts(quote: str, text: str) -> tuple[list[str], list[str]]:
-    """인용을 줄·말줄임표로 나눠, 문서에 그대로 있는 조각과 없는 조각으로 가른다 (짧은 조각은 뺀다)."""
-    body = _letters(text)
-    verified, unverified = [], []
+_TABLE_MARK = re.compile(r"-\s*[행열]\s*\d+(?:\s*[–\-]\s*\d+)?")   # PDF 표를 글로 풀 때 붙은 칸 표시 ("- 행 2", "- 열 1–2")
+_PAREN = re.compile(r"\([^()]{0,60}\)")
+
+
+def _letters_with_pos(text: str, skip: list[tuple[int, int]]) -> tuple[str, list[int]]:
+    """글자(_letters 기준)와 그 글자의 원래 위치. skip 구간(괄호 속)의 글자는 건너뛴다."""
+    letters, pos = [], []
+    for i, ch in enumerate(text):
+        if any(s <= i < e for s, e in skip):
+            continue
+        if "가" <= ch <= "힣" or (ch.isascii() and ch.isalnum()):
+            letters.append(ch)
+            pos.append(i)
+    return "".join(letters), pos
+
+
+def _match_piece(piece: str, text: str) -> tuple[str | None, str]:
+    """인용 조각 하나를 문서에서 찾는다. 돌려주는 값: (맞은 방식, 근거로 남길 글).
+
+    - "exact": 원문 그대로, 또는 PDF 표를 글로 풀 때 붙은 칸 표시('- 행 2', '- 열 3')만 빼면 원문과 같다.
+      안내서 표는 칸 표시가 끼어 있어 칸을 이어 인용하면 어긋났다(2026-11-29 실측). 칸 표시는 내용이 아니다.
+    - "paren_omitted": 원문의 괄호 속을 빼고 인용했다(예: '전자바우처(가구당 평균 367,000원) 지원' → '전자바우처 지원').
+      괄호에는 '(차상위계층에 한함)' 같은 조건이 들어 있을 수 있으므로 정확한 인용으로 치지 않는다. 문서는 관련 후보로 두되,
+      근거로 남길 글은 괄호 조건까지 포함한 원문 구간으로 바꾼다(Codex 검토).
+    - None: 문서에 없다(지어낸 문장, 원문에 없는 낱말을 넣은 인용, 괄호 속을 바꿔 쓴 인용).
+    """
+    want = _letters(piece)
+    if want in _letters(text):
+        return "exact", piece
+    no_marks = _TABLE_MARK.sub(" ", str(text))
+    if want in _letters(no_marks):
+        return "exact", piece
+    letters, pos = _letters_with_pos(no_marks, [m.span() for m in _PAREN.finditer(no_marks)])
+    i = letters.find(want)
+    if i < 0:
+        return None, piece
+    span = no_marks[pos[i]:pos[i + len(want) - 1] + 1]
+    return "paren_omitted", re.sub(r"\s+", " ", span).strip()
+
+
+_CLAUSE_BREAK = re.compile(r"\s[-‑–]\s|\s?:\s|→")   # 한 줄 안의 구절 나눔: ' - ', ':', '→'
+CLAUSE_COVERAGE = 0.7   # 한 줄을 구절로 나눠 확인할 때, 문서에 있는 구절이 그 줄 글자의 70% 이상이어야 한다
+
+
+def _quote_pieces(quote: str, text: str) -> list[tuple[str, str | None, str]]:
+    """인용을 줄·말줄임표로 나눈 조각마다 (조각, 맞은 방식, 근거로 남길 글). 짧은 조각은 뺀다.
+
+    한 줄이 통째로 맞지 않으면 구절(' - ', ':', '→')로 나눠 다시 본다. 판정 LLM 은 '지원 내용: …' 같은 이름표를 붙이거나
+    원문 중간을 말줄임표 없이 건너뛰고 앞뒤를 잇기도 한다(2026-11-29 실측: 맞는 정책인데 인용 확인에서 빠짐).
+    다만 목차 경로·지역 이름·장 머리말처럼 여러 문서에 되풀이되는 구절 하나만 맞는 경우까지 받아들이지 않도록,
+    문서에 있는 구절이 그 줄 글자의 CLAUSE_COVERAGE 이상일 때만 구절별로 인정한다(시험: 다른 문서 오인 94건 → 2건).
+    """
+    out = []
     for raw in _QUOTE_BREAK.split(str(quote)):
         piece = raw.strip()
         if len(_letters(piece)) < MIN_QUOTE:
             continue
-        (verified if _letters(piece) in body else unverified).append(piece)
+        level, saved = _match_piece(piece, text)
+        if level:
+            out.append((piece, level, saved))
+            continue
+        # 짧은 구절도 버리지 않는다: '- 무료'처럼 원문에 없는 짧은 덧붙임이 사라져 정확한 인용으로 통과하지 않게
+        # (맞지 않으면 확인되지 않은 조각으로 남는다). 10글자 기준은 quote_check 가 맞은 조각에만 적용한다.
+        clauses = [c.strip() for c in _CLAUSE_BREAK.split(piece) if _letters(c.strip())]
+        matched = [(c, *_match_piece(c, text)) for c in clauses]
+        covered = sum(len(_letters(c)) for c, lv, _ in matched if lv)
+        if len(clauses) > 1 and covered >= CLAUSE_COVERAGE * len(_letters(piece)):
+            out += matched
+        else:
+            out.append((piece, None, piece))
+    return out
+
+
+def quote_parts(quote: str, text: str) -> tuple[list[str], list[str]]:
+    """인용을 문서에서 확인된 조각(근거로 남길 글)과 확인되지 않은 조각으로 가른다.
+    괄호 속을 빼고 인용한 조각은 괄호 조건까지 포함한 원문 구간으로 바꿔 확인된 쪽에 넣는다."""
+    verified, unverified = [], []
+    for piece, level, saved in _quote_pieces(quote, text):
+        (verified if level else unverified).append(saved if level else piece)
     return verified, unverified
 
 
+def quote_parenthetical_omitted(quote: str, text: str) -> bool:
+    """괄호 속(조건일 수 있음)을 빼고 인용한 조각이 있는가."""
+    return any(level == "paren_omitted" for _, level, _ in _quote_pieces(quote, text))
+
+
 def quote_check(quote: str, text: str) -> str:
-    """근거 문장이 문서에 있는가: "exact"(모든 조각이 문서에 있음) / "partial"(일부 조각만) / "missing".
+    """근거 문장이 문서에 있는가: "exact"(모든 조각이 문서에 그대로) / "paren_omitted"(괄호 속을 빼고 인용한 조각이 있음)
+    / "partial"(일부 조각만 문서에 있음) / "missing".
 
     LLM 은 여러 줄을 이어 붙이거나 "..." 로 줄이고, 가끔 몇 글자를 바꿔 인용한다. 그래서 줄·말줄임표로 나눈 조각마다 본다.
-    10글자 이상인 조각 하나가 문서에 그대로 있으면 그 문서를 보고 판단한 것으로 인정한다. 이때 문서에 없는 조각은
+    10글자 이상인 조각 하나가 문서에서 확인되면 그 문서를 보고 판단한 것으로 인정한다. 이때 문서에 없는 조각은
     검증된 인용으로 남기지 않는다(parse_relevance 가 따로 떼어 기록한다). 그런 조각이 하나도 없으면 missing.
     인용이 있다는 것이 관련성을 보장하지는 않는다. 근거 없는 판단을 걸러 내는 최소한의 확인이다.
     """
-    verified, unverified = quote_parts(quote, text)
-    if not any(len(_letters(p)) >= QUOTE_ANCHOR for p in verified):
+    pieces = _quote_pieces(quote, text)
+    # 10글자 기준은 LLM 이 실제로 인용한 조각으로 잰다 (괄호 조건을 복원해 길어진 원문 구간으로 재면 짧은 인용도 통과한다).
+    if not any(level and len(_letters(piece)) >= QUOTE_ANCHOR for piece, level, _ in pieces):
         return "missing"
-    return "partial" if unverified else "exact"
+    if any(level is None for _, level, _ in pieces):
+        return "partial"
+    return "paren_omitted" if any(level == "paren_omitted" for _, level, _ in pieces) else "exact"
 
 
 def quote_in_document(quote: str, text: str) -> bool:
     return quote_check(quote, text) != "missing"
+
+
+class RelevanceFormatError(ValueError):
+    """판정 응답의 형식 오류 (필수 칸이 없거나 값의 종류가 틀림). 같은 입력으로 한 번 다시 물어볼 수 있다.
+    인용 불일치·판정과 문서별 판단의 모순 같은 내용 문제는 이것이 아니다(다시 묻지 않는다)."""
 
 
 def parse_relevance(parsed: dict[str, Any], texts: list[str]) -> tuple[str, str, list[int], dict[int, dict]]:
@@ -539,24 +670,26 @@ def parse_relevance(parsed: dict[str, Any], texts: list[str]) -> tuple[str, str,
     texts 는 판정에 보낸 문서 본문(번호 순서). 돌려주는 값: verdict, reason, 관련 문서 번호, 문서별 판단(why·quote·버린 까닭).
     관련 있다고 했지만 근거 문장이 그 문서에 없으면 그 문서는 관련 없음으로 바꾸고 기록한다(근거 없는 판단을 믿지 않는다).
     """
+    if not isinstance(parsed, dict):
+        raise RelevanceFormatError("판정 응답이 JSON 객체가 아님")
     verdict = parsed.get("verdict")
     if verdict not in ("sufficient", "partial", "insufficient", "uncertain"):
-        raise ValueError("잘못된 검증 결과")
+        raise RelevanceFormatError("잘못된 검증 결과")
     docs = parsed.get("documents")
     if not isinstance(docs, list) or not all(isinstance(d, dict) for d in docs):
-        raise ValueError("documents 는 문서별 판단의 목록이어야 함")
+        raise RelevanceFormatError("documents 는 문서별 판단의 목록이어야 함")
     numbers = [d.get("no") for d in docs]
     if any(isinstance(n, bool) or not isinstance(n, int) for n in numbers) or sorted(numbers) != list(range(1, len(texts) + 1)):
-        raise ValueError("documents 에 모든 문서 번호가 정확히 한 번씩 있어야 함")
+        raise RelevanceFormatError("documents 에 모든 문서 번호가 정확히 한 번씩 있어야 함")
     details: dict[int, dict] = {}
     for d in docs:
         if not isinstance(d.get("relevant"), bool):
-            raise ValueError("relevant 는 true 또는 false 여야 함")
+            raise RelevanceFormatError("relevant 는 true 또는 false 여야 함")
         why, quote = d.get("why", ""), d.get("quote", "")
         if not isinstance(why, str) or not isinstance(quote, str):
-            raise ValueError("why 와 quote 는 글자여야 함")
+            raise RelevanceFormatError("why 와 quote 는 글자여야 함")
         if d["relevant"] and not why.strip():
-            raise ValueError("관련 있다고 한 문서에 이유(why)가 없음")
+            raise RelevanceFormatError("관련 있다고 한 문서에 이유(why)가 없음")
         item = {"relevant": d["relevant"], "why": why.strip()[:200], "quote": ""}
         if item["relevant"]:
             text = texts[d["no"] - 1]
@@ -564,9 +697,11 @@ def parse_relevance(parsed: dict[str, Any], texts: list[str]) -> tuple[str, str,
                 item.update(relevant=False, dropped="quote_not_in_document", quote_unverified=quote[:200])
             else:
                 verified, unverified = quote_parts(quote, text)
-                item["quote"] = " … ".join(verified)[:300]   # 문서에서 확인된 조각만 인용으로 남긴다
+                item["quote"] = " … ".join(verified)[:300]   # 문서에서 확인된 조각만 (괄호를 뺀 조각은 괄호 조건까지 포함한 원문 구간)
                 if unverified:
                     item.update(note="quote_partly_rephrased", quote_unverified=" … ".join(unverified)[:200])
+                if quote_parenthetical_omitted(quote, text):
+                    item["quote_parenthetical_omitted"] = True   # 판정 LLM 이 괄호 속(조건일 수 있음)을 빼고 인용함
         details[d["no"]] = item
     claimed = [n for n, d in details.items() if d["relevant"] or d.get("dropped")]
     if (verdict in ("sufficient", "partial")) != bool(claimed):
@@ -622,7 +757,8 @@ def apply_relevance(result: dict[str, Any], docs: list[dict[str, Any]], relevant
     updated["has_evidence"] = bool(kept)
     updated["candidates_before_relevance"] = [
         {"chunk_id": d.get("chunk_id"), "evidence_group": d.get("evidence_group"), "kept": (i in relevant),
-         **{k: v for k, v in (details.get(i) or {}).items() if k in ("why", "quote", "quote_unverified", "dropped", "note")}}
+         **{k: v for k, v in (details.get(i) or {}).items()
+            if k in ("why", "quote", "quote_unverified", "dropped", "note", "quote_parenthetical_omitted")}}
         for i, d in enumerate(docs, 1)
     ]
     groups = [d.get("evidence_group") for d in kept]
@@ -634,6 +770,8 @@ def apply_relevance(result: dict[str, Any], docs: list[dict[str, Any]], relevant
         # 관련 있다고 했지만 근거 문장이 문서에 없어 뺀 문서 수 (0 이어야 정상)
         "quote_mismatch": sum(1 for d in details.values() if d.get("dropped")),
         "quote_partly_rephrased": sum(1 for d in details.values() if d.get("note")),
+        # 괄호 속을 빼고 인용해 괄호 조건까지 포함한 원문 구간으로 바꿔 남긴 문서 수
+        "quote_parenthetical_omitted": sum(1 for d in details.values() if d.get("quote_parenthetical_omitted")),
     }
     return kept, updated
 
@@ -670,6 +808,8 @@ def v3_answer_guidance(result: dict[str, Any]) -> str:
         "guidebook 은 정부가 펴낸 안내서(사업 안내·복지서비스 책자)의 내용, reference 는 특정 지역의 정책입니다. "
         "지역 정책과 안내서 내용을 구분해서 설명하세요.",
         NATIONAL_WORDING,
+        "guidebook 문서에 적힌 옛 제도 기록(연혁), 법적 근거, 기관 운영·비용 수납 기준은 지금 사용자가 받을 수 있는 혜택이 아닙니다. "
+        "문서에 현재의 지원 대상과 지원 내용으로 적힌 것만 혜택으로 안내하고, 시설이 비용을 받을 수 있다는 기준을 비용을 지원해 준다고 바꿔 말하지 마세요.",
         "region_status 가 candidate 인 지역 정책은 적용 지역이 후보로 분류된 자료입니다. 그 지역에 살면 받을 수 있다고 확정하지 말고, "
         "적용 지역과 자격은 담당 기관에서 확인하도록 안내하세요.",
         "문서의 지원 대상에 나이·대상 제한이 있으면(예: 만 40~64세 중장년) 그 제한을 반드시 함께 말하고, "
@@ -694,6 +834,7 @@ def v3_answer_guidance(result: dict[str, Any]) -> str:
         lines.append(
             "사용자가 고른 지역에서 이 질문과 관련된 정책은 현재 자료에서 찾지 못했습니다. 이 점을 먼저 알리되, "
             "그 지역에 정책이 없다고 단정하지 마세요. 이것은 그 지역의 자체 사업 이야기입니다. guidebook 문서의 제도는 위 방식대로 구분하세요. "
+            "guidebook 문서의 제도를 '○○군에서도 지원합니다', '○○군에서는 ~ 제도가 있습니다'처럼 그 지역의 사업인 것처럼 말하지 마세요. "
             "건강보험 틀니·임플란트처럼 나라가 정한 급여·보험 제도는 그 지역에서도 같은 기준이므로 '이 지역에서 시행하는지 확인하라'고 하지 말고, "
             "지자체가 자체적으로 하는 사업만 시행 여부를 확인하도록 안내하세요. 자세한 상담은 주민센터에 문의해 보도록 권하세요."
         )
@@ -713,8 +854,12 @@ def v3_answer_guidance(result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def relevance_failed(result: dict[str, Any]) -> dict[str, Any]:
-    """판정 자체가 실패했을 때. '관련 정책 없음'과 구분해 기록한다."""
+def relevance_failed(result: dict[str, Any], reason: str | None = None, attempts: list[dict] | None = None) -> dict[str, Any]:
+    """판정 자체가 실패했을 때. '관련 정책 없음'과 구분해 기록한다. 실패 까닭과 시도 기록이 있으면 함께 남긴다(원인 진단용)."""
     updated = dict(result)
     updated["relevance"] = {"status": "failed"}
+    if reason:
+        updated["relevance"]["reason"] = reason
+    if attempts:
+        updated["relevance"]["attempts"] = attempts
     return updated

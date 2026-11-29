@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from src.agents import welfare_retrieval_v3 as V
+from src.agents.intent_check import classify_intent as ORIGINAL_CLASSIFY
 from src.agents.evidence_check import EVIDENCE_PROMPT, EVIDENCE_PROMPT_V3, make_evidence_node
 from src.retrieval import region_rules as R
 from src.retrieval.config import RetrievalConfigError
@@ -92,6 +93,75 @@ def full(verdict, relevant, **overrides):
     out = expand(judged(verdict, relevant), TEXTS)
     out.update(overrides)
     return out
+
+
+class QuoteCheckTests(unittest.TestCase):
+    """인용 확인: 안내서 표의 칸 표시와 괄호 속 덧붙임 때문에 맞는 문서가 빠지지 않게 (2026-11-29 실측 사례)."""
+
+    TABLE = "- 행 2\n  - 열 3  안부확인 서비스\n  - 열 4  전화, 방문, AI･디지털 안부확인\n- 행 3\n  - 열 3  생활안전 서비스"
+    PAREN = "Ⅰ 내용 에너지 소외계층을 대상으로 전기, 도시가스, 등유 등을 구입할 수 있는 전자바우처(가구당 평균 367,000원) 지원"
+
+    def test_quote_across_table_cells_matches(self):
+        self.assertEqual(V.quote_check("안부확인 서비스 - 전화, 방문, AI･디지털 안부확인", self.TABLE), "exact")
+        self.assertEqual(V.quote_check("열 3 안부확인 서비스 - 열 4 전화, 방문", self.TABLE), "exact")   # 칸 표시까지 그대로 옮겨도 인정
+
+    def test_quote_without_parenthetical_is_kept_but_marked(self):
+        # 괄호 속을 빼고 인용하면 문서는 관련 후보로 두되 '정확한 인용'으로 치지 않는다.
+        self.assertEqual(V.quote_check("등유 등을 구입할 수 있는 전자바우처 지원", self.PAREN), "paren_omitted")
+        self.assertEqual(V.quote_check("전자바우처(가구당 평균 367,000원) 지원", self.PAREN), "exact")
+        verified, _ = V.quote_parts("등유 등을 구입할 수 있는 전자바우처 지원", self.PAREN)
+        self.assertEqual(verified, ["등유 등을 구입할 수 있는 전자바우처(가구당 평균 367,000원) 지원"])   # 근거에는 괄호까지
+
+    def test_short_quote_does_not_pass_by_restoring_the_parenthetical(self):
+        # Codex 재현: 실제 인용은 5글자인데 괄호 조건을 복원해 길어진 원문으로 10글자 기준을 넘으면 안 된다.
+        text = "어르신(기초생활수급자 및 차상위계층에 한함)에게 식사를 배달합니다"
+        self.assertEqual(V.quote_check("어르신에게", text), "missing")
+        self.assertEqual(V.quote_check("어르신에게 식사를 배달합니다", text), "paren_omitted")
+
+    def test_labelled_or_stitched_quote_is_checked_by_clauses(self):
+        # 실측(L014): 판정 LLM 이 '지원 내용:' 이름표를 붙이고 원문 중간을 건너뛰어 앞뒤를 이었다.
+        text = ("지원 내용: - 수급자(일반재가) 및 차상위 : 1,500가구 년1회 20만원→ (변경) 국민기초생활보장 수급자 및 차상위계층 확인, "
+                "냉·난방 취약가구 : 1,000가구 년 2회 총 30만원\n신청 방법: 읍면동 추천 · 신청 → 부서 검증 후 대상자 선정.")
+        quote = "지원 내용: 국민기초생활보장 수급자 및 차상위계층 확인, 냉·난방 취약가구 : 1,000가구 년 2회 총 30만원"
+        self.assertEqual(V.quote_check(quote, text), "exact")
+        verified, _ = V.quote_parts(quote, text)
+        self.assertIn("국민기초생활보장 수급자 및 차상위계층 확인, 냉·난방 취약가구", verified)   # 구절마다 따로 남아 이어 붙인 티가 남음
+
+    def test_one_shared_boilerplate_clause_is_not_enough(self):
+        # 목차 경로·장 머리말 같은 공통 구절 하나만 맞고 나머지가 다른 문서의 말이면 확인하지 않는다.
+        text = "목차: 09 보훈대상자 지원 > 본인이나 가족이 보훈대상자일 때\n보훈 의료 지원 내용입니다."
+        quote = "09 보훈대상자 지원 > 본인이나 가족이 보훈대상자일 때 - 노인 무료 틀니 시술비 전액 지원 및 사후관리"
+        self.assertEqual(V.quote_check(quote, text), "missing")
+
+    def test_short_added_clause_is_kept_as_unverified(self):
+        # Codex 재현: 원문에 없는 짧은 덧붙임('- 무료')이 버려져 정확한 인용으로 통과하면 안 된다.
+        text = "지원 내용: 거동이 불편한 어르신에게 식사 배달 서비스를 지원합니다\n신청 방법: 주민센터 방문"
+        quote = "지원 내용: 거동이 불편한 어르신에게 식사 배달 서비스를 지원합니다 - 무료"
+        self.assertEqual(V.quote_check(quote, text), "partial")
+        _, unverified = V.quote_parts(quote, text)
+        self.assertIn("무료", unverified)
+
+    def test_omitted_conditions_are_restored_in_the_saved_quote(self):
+        # Codex 재현: 나이·소득·제외 조건이 괄호에 있을 때 조건을 뺀 인용이 근거로 남으면 안 된다.
+        cases = [
+            ("식사 배달은 어르신(차상위계층에 한함)에게 주 2회 제공합니다", "식사 배달은 어르신에게 주 2회 제공합니다", "(차상위계층에 한함)"),
+            ("보청기 구입비를 어르신(만 65세 이상)께 최대 50만원 지원", "보청기 구입비를 어르신께 최대 50만원 지원", "(만 65세 이상)"),
+            ("난방비를 저소득 가구(중위소득 50% 이하)에 지원합니다", "난방비를 저소득 가구에 지원합니다", "(중위소득 50% 이하)"),
+            ("도시락을 홀로 사는 어르신(시설 입소자 제외)에게 배달", "도시락을 홀로 사는 어르신에게 배달", "(시설 입소자 제외)"),
+        ]
+        for text, quote, condition in cases:
+            with self.subTest(condition=condition):
+                parsed = {"verdict": "sufficient", "reason": "r",
+                          "documents": [{"no": 1, "relevant": True, "why": "요구에 답함", "quote": quote}]}
+                _, _, relevant, details = V.parse_relevance(parsed, [text])
+                self.assertEqual(relevant, [1])                                   # 문서는 관련 후보로 남는다
+                self.assertIn(condition, details[1]["quote"])                    # 근거에는 괄호 조건이 들어간다
+                self.assertTrue(details[1]["quote_parenthetical_omitted"])       # 생략했다는 기록
+
+    def test_made_up_or_added_words_still_fail(self):
+        self.assertEqual(V.quote_check("안부확인 서비스 - 매일 도시락을 무료로 배달", self.TABLE), "missing")
+        self.assertEqual(V.quote_check("안부확인 서비스 - 전화, 방문, 무료 간병 지원", self.TABLE), "missing")
+        self.assertEqual(V.quote_check("전자바우처(가구당 평균 500,000원) 지원", self.PAREN), "missing")   # 괄호 속을 바꿔 쓰면 안 됨
 
 
 class RelevanceParsingTests(unittest.TestCase):
@@ -362,7 +432,8 @@ class EvidenceNodeTests(unittest.TestCase):
         result = out["retrieval_result"]
         self.assertEqual([d["chunk_id"] for d in result["documents"]], ["식사배달::1", "sec-급식::1"])
         self.assertEqual(result["relevance"], {"status": "judged", "kept": {"local": 1, "national": 1, "reference": 0},
-                                               "local_policy_found": True, "quote_mismatch": 0, "quote_partly_rephrased": 0})
+                                               "local_policy_found": True, "quote_mismatch": 0, "quote_partly_rephrased": 0,
+                                               "quote_parenthetical_omitted": 0})
         self.assertEqual(sum(c["kept"] for c in result["candidates_before_relevance"]), 2)
         self.assertEqual(result["candidates_before_relevance"][0]["why"], "요구에 답함")
         sent = llm.evidence_calls[0][1]["documents"]
@@ -376,13 +447,144 @@ class EvidenceNodeTests(unittest.TestCase):
         self.assertEqual({d["evidence_group"] for d in out["retrieved_docs"]}, {"national"})
 
     def test_failed_judgement_is_not_reported_as_no_policy(self):
-        for judgement in ("JSON 이 아님", judged("sufficient", []), judged("sufficient", [9]), RuntimeError("LLM down")):
+        # 호출 자체가 실패하면 'error'(서비스 오류 안내), 응답 형식이 틀리면 'uncertain'. 둘 다 '관련 정책 없음'은 아니다.
+        # 형식 오류(JSON 아님)만 한 번 더 묻고, 내용 문제(판정 모순)는 다시 묻지 않는다. 실패 까닭을 남긴다.
+        cases = [("JSON 이 아님", "uncertain", "format_error", 2), (judged("sufficient", []), "uncertain", "content_error", 1),
+                 (judged("sufficient", [9]), "uncertain", "content_error", 1), (RuntimeError("LLM down"), "error", "llm_error", 1)]
+        for judgement, verdict, reason, calls in cases:
             with self.subTest(judgement=str(judgement)[:20]):
-                state = self.state()
-                out = make_evidence_node(llm_call=FakeLLM(judgement))(state)
-                self.assertEqual(out["evidence_verdict"], "uncertain")
-                self.assertEqual(out["retrieval_result"]["relevance"], {"status": "failed"})
+                state, llm = self.state(), FakeLLM(judgement)
+                with self.assertNoLogs("src.generation.llm", level="ERROR") if verdict == "uncertain" else \
+                        self.assertLogs("src.generation.llm", level="ERROR"):
+                    out = make_evidence_node(llm_call=llm)(state)
+                self.assertEqual(out["evidence_verdict"], verdict)
+                rel = out["retrieval_result"]["relevance"]
+                self.assertEqual((rel["status"], rel["reason"]), ("failed", reason))
+                self.assertEqual(len(llm.evidence_calls), calls)
+                self.assertEqual(len(rel.get("attempts") or []), calls if reason != "llm_error" else 0)
                 self.assertNotIn("retrieved_docs", out)   # 근거를 건드리지 않고, 답변은 만들지 않는다
+
+    def test_upper_judge_is_used_only_when_the_primary_judgement_fails(self):
+        # 2026-11-29 사용자 결정 C: 기본 판정이 형식·내용 문제로 실패했을 때만 상위 모델에 같은 입력으로 한 번 더 묻는다.
+        class Sequence(FakeLLM):
+            def __init__(self, answers):
+                super().__init__(None)
+                self.answers = list(answers)
+
+            def __call__(self, system_text, user_text):
+                self.judgement = self.answers.pop(0)
+                return super().__call__(system_text, user_text)
+
+        def run(primary, upper):
+            p, u = Sequence(primary), Sequence(upper)
+            out = make_evidence_node(llm_call=p, fallback_call=u, judge_model="mini", fallback_model="big")(self.state())
+            return out, p, u
+
+        # 형식 오류 2번 -> 상위 판정이 판정함 (같은 입력, 그 결과만 씀)
+        out, p, u = run(["JSON 아님", "JSON 아님"], [judged("sufficient", [1])])
+        self.assertEqual((out["evidence_verdict"], len(p.evidence_calls), len(u.evidence_calls)), ("sufficient", 2, 1))
+        self.assertEqual(p.evidence_calls[0][1], u.evidence_calls[0][1])
+        rel = out["retrieval_result"]["relevance"]
+        self.assertEqual(rel["fallback"], {"reason": "format_error", "result": "judged", "model": "big"})
+        self.assertEqual(rel["judge_model"], "big")   # 최종 판정을 낸 모델
+        self.assertEqual(len(rel["retried"]), 2)
+        self.assertEqual([d["chunk_id"] for d in out["retrieved_docs"]], ["식사배달::1"])
+        # 내용 문제(판정 모순)는 기본 모델에 다시 묻지 않고 상위 판정으로
+        out, p, u = run([judged("sufficient", [])], [judged("partial", [4])])
+        self.assertEqual((out["evidence_verdict"], len(p.evidence_calls), len(u.evidence_calls)), ("partial", 1, 1))
+        self.assertEqual(out["retrieval_result"]["relevance"]["fallback"]["reason"], "content_error")
+        # 기본 판정이 성공하면 상위 판정을 부르지 않음
+        out, p, u = run([judged("sufficient", [1])], [])
+        self.assertEqual((len(u.evidence_calls), out["retrieval_result"]["relevance"].get("fallback")), (0, None))
+        self.assertEqual(out["retrieval_result"]["relevance"]["judge_model"], "mini")
+        # 기본 판정의 호출 자체가 실패(키·한도·연결)하면 상위 모델로 우회하지 않음
+        with self.assertLogs("src.generation.llm", level="ERROR"):
+            out, p, u = run([RuntimeError("quota")], [judged("sufficient", [1])])
+        self.assertEqual((out["evidence_verdict"], len(u.evidence_calls)), ("error", 0))
+        # 상위 판정도 형식이 틀리면 판정 실패 (두 판정을 섞지 않음)
+        out, p, u = run(["JSON 아님", "JSON 아님"], ["JSON 아님"])
+        rel = out["retrieval_result"]["relevance"]
+        self.assertEqual((out["evidence_verdict"], rel["status"], rel["fallback"]["result"]), ("uncertain", "failed", "failed"))
+        self.assertEqual([a["attempt"] for a in rel["attempts"]], [1, 2, "fallback"])
+        # 상위 모델 호출이 실패하면 기본 판정의 실패로 끝냄 (서비스 오류로 바꾸지 않음)
+        with self.assertLogs("src.generation.llm", level="ERROR"):
+            out, p, u = run([judged("sufficient", [])], [RuntimeError("no access")])
+        self.assertEqual(out["evidence_verdict"], "uncertain")
+        self.assertNotIn("llm_error", out)
+        self.assertEqual(out["retrieval_result"]["relevance"]["fallback"],
+                         {"reason": "content_error", "result": "llm_error", "model": "big",
+                          "error": "evidence_check_fallback:RuntimeError"})   # 평가의 LLM 오류 집계에 쓰인다
+
+    def test_judge_does_not_call_again_when_the_time_budget_is_short(self):
+        # 화면이 120초에 요청을 끊으므로 판정 단계는 45초 예산 안에서만 다시 묻거나 상위 판정을 부른다 (Codex 검토).
+        class Sequence(FakeLLM):
+            def __init__(self, answers):
+                super().__init__(None)
+                self.answers = list(answers)
+
+            def __call__(self, system_text, user_text):
+                self.judgement = self.answers.pop(0)
+                return super().__call__(system_text, user_text)
+        env = {"JUDGE_TIME_BUDGET_SECONDS": "45", "LLM_TIMEOUT_SECONDS": "30"}
+        # 첫 판정이 20초 걸림 -> 남은 25초 < 30초: 형식 오류 재질문도 상위 판정도 하지 않음
+        p, u = Sequence(["JSON 아님"]), Sequence([judged("sufficient", [1])])
+        with patch.dict(os.environ, env), patch("src.agents.evidence_check.time.monotonic", side_effect=[0.0, 20.0, 20.0]):
+            out = make_evidence_node(llm_call=p, fallback_call=u)(self.state())
+        rel = out["retrieval_result"]["relevance"]
+        self.assertEqual((len(p.evidence_calls), len(u.evidence_calls)), (1, 0))
+        self.assertEqual((rel["status"], rel["reason"], rel["skipped"]), ("failed", "format_error", "time_budget"))
+        # 내용 오류가 20초 만에 났으면 상위 판정을 부르지 않음
+        p, u = Sequence([judged("sufficient", [])]), Sequence([judged("sufficient", [1])])
+        with patch.dict(os.environ, env), patch("src.agents.evidence_check.time.monotonic", side_effect=[0.0, 20.0]):
+            out = make_evidence_node(llm_call=p, fallback_call=u)(self.state())
+        self.assertEqual((len(u.evidence_calls), out["retrieval_result"]["relevance"]["skipped"]), (0, "time_budget"))
+        # 첫 판정이 5초면 상위 판정을 부름
+        p, u = Sequence([judged("sufficient", [])]), Sequence([judged("sufficient", [1])])
+        with patch.dict(os.environ, env), patch("src.agents.evidence_check.time.monotonic", side_effect=[0.0, 5.0]):
+            out = make_evidence_node(llm_call=p, fallback_call=u)(self.state())
+        self.assertEqual((out["evidence_verdict"], len(u.evidence_calls)), ("sufficient", 1))
+        # 통신 재시도를 1로 두면 호출 1번 최악 60초: 5초 경과(남은 40초)여도 상위 판정을 부르지 않음 (Codex 검토)
+        p, u = Sequence([judged("sufficient", [])]), Sequence([judged("sufficient", [1])])
+        with patch.dict(os.environ, {**env, "LLM_MAX_RETRIES": "1"}),                 patch("src.agents.evidence_check.time.monotonic", side_effect=[0.0, 5.0]):
+            out = make_evidence_node(llm_call=p, fallback_call=u)(self.state())
+        self.assertEqual((len(u.evidence_calls), out["retrieval_result"]["relevance"]["skipped"]), (0, "time_budget"))
+
+    def test_upper_judge_model_setting(self):
+        from src.generation import llm as L
+        with patch.dict(os.environ, {"JUDGE_FALLBACK_MODEL": "none"}), patch("dotenv.load_dotenv"):
+            self.assertIsNone(L.judge_fallback_model())
+        with patch.dict(os.environ, {}, clear=False), patch("dotenv.load_dotenv"):
+            os.environ.pop("JUDGE_FALLBACK_MODEL", None)
+            self.assertEqual(L.judge_fallback_model(), "gpt-4.1")
+
+    def test_format_error_is_asked_once_more_and_recorded(self):
+        class Sequence(FakeLLM):
+            def __init__(self, answers):
+                super().__init__(None)
+                self.answers = list(answers)
+
+            def __call__(self, system_text, user_text):
+                self.judgement = self.answers.pop(0)
+                return super().__call__(system_text, user_text)
+        llm = Sequence(['{"verdict": "sufficient"}', judged("sufficient", [1])])   # 첫 응답은 documents 칸이 없음
+        out = make_evidence_node(llm_call=llm)(self.state())
+        self.assertEqual(out["evidence_verdict"], "sufficient")
+        self.assertEqual(len(llm.evidence_calls), 2)
+        self.assertEqual(llm.evidence_calls[0][1], llm.evidence_calls[1][1])   # 같은 입력으로 다시 물음
+        retried = out["retrieval_result"]["relevance"]["retried"]
+        self.assertEqual([a["attempt"] for a in retried], [1])
+        self.assertIn("documents", retried[0]["error"])
+        # 다시 물은 뒤 '판단 어려움'이 나와도 재시도 기록이 남는다 (Codex 검토)
+        out = make_evidence_node(llm_call=Sequence(["JSON 아님", judged("uncertain", [])]))(self.state())
+        self.assertEqual(out["evidence_verdict"], "uncertain")
+        self.assertEqual(out["retrieval_result"]["relevance"]["status"], "uncertain")
+        self.assertEqual(len(out["retrieval_result"]["relevance"]["retried"]), 1)
+        # 다시 묻는 중에 호출 자체가 실패하면 서비스 오류로 끝낸다
+        llm = Sequence(["JSON 아님", RuntimeError("down")])
+        with self.assertLogs("src.generation.llm", level="ERROR"):
+            out = make_evidence_node(llm_call=llm)(self.state())
+        self.assertEqual((out["evidence_verdict"], out["llm_error"]), ("error", "evidence_check:RuntimeError"))
+        self.assertEqual(len(out["retrieval_result"]["relevance"]["attempts"]), 1)
 
     def test_uncertain_answer_is_not_recorded_as_no_policy(self):
         # LLM 이 형식에 맞게 "판단하기 어렵다"고 답한 경우. '관련 정책 없음'과 다르다.
@@ -421,6 +623,10 @@ class EvidenceNodeTests(unittest.TestCase):
         self.assertEqual(out, {"evidence_verdict": "sufficient", "evidence_reason": "ok"})
         self.assertEqual(llm.evidence_calls[0][0], EVIDENCE_PROMPT)
         self.assertNotIn("no", llm.evidence_calls[0][1]["documents"][0])
+        # 3차 경로도 호출 실패는 '판단 어려움'이 아니라 서비스 오류
+        with self.assertLogs("src.generation.llm", level="ERROR"):
+            out = make_evidence_node(llm_call=FakeLLM(TimeoutError()))(state)
+        self.assertEqual((out["evidence_verdict"], out["llm_error"]), ("error", "evidence_check:TimeoutError"))
 
 
 class GraphTests(unittest.TestCase):
@@ -459,6 +665,39 @@ class GraphTests(unittest.TestCase):
         self.assertEqual([s["chunk_id"] for s in result["sources"]], ["식사배달::1", "sec-급식::1"])
         self.assertEqual([d["chunk_id"] for d in result["retrieval_result"]["unverified_candidates"]], ["미상자료::1"])
 
+    def test_five_local_and_five_national_all_reach_judgement_and_answer(self):
+        # 예전에는 판정·답변에 8개만 넘겨 전국 뒤쪽 2개가 잘렸다 (지역 5 + 전국 5 = 10).
+        class TenDocs(FakeSearch):
+            def __call__(self, question, selection, **kwargs):
+                out = super().__call__(question, selection, **kwargs)
+                out["local"] = [doc(f"지역{i}", "local") for i in range(5)]
+                out["national"] = [doc(f"sec-{i}", "national", kind="guideline", keys=("national",)) for i in range(5)]
+                return out
+        llm, search = FakeLLM(judged("sufficient", list(range(1, 11)))), TenDocs()
+        graph = self.graph_module.build_graph(grouped_search=search, llm_call=llm)
+        result = graph.invoke({"question": "혼자 사는데 밥 갖다주는 데 없나?", "session_id": None, "region": REGION})
+        self.assertEqual(search.calls[0][2]["national_k"], 5)
+        self.assertEqual(len(llm.evidence_calls[0][1]["documents"]), 10)
+        data = json.loads(llm.answer_prompts[0].split(chr(10), 1)[0])
+        self.assertEqual([d["evidence_group"] for d in data["documents"]].count("guidebook"), 5)
+        self.assertEqual(len(result["sources"]), 10)
+
+    def test_merged_guidebook_source_keeps_every_part(self):
+        merged = doc("sec-급식", "national", kind="guideline", keys=("national",))
+        merged["parts"] = [{"chunk_id": "sec-급식::1", "page_start": 3, "page_end": 3},
+                           {"chunk_id": "sec-급식::4", "page_start": 5, "page_end": 5}]
+
+        class Merged(FakeSearch):
+            def __call__(self, question, selection, **kwargs):
+                out = super().__call__(question, selection, **kwargs)
+                out["national"] = [merged]
+                return out
+        llm, search = FakeLLM(judged("sufficient", [1, 4])), Merged()
+        graph = self.graph_module.build_graph(grouped_search=search, llm_call=llm)
+        result = graph.invoke({"question": "혼자 사는데 밥 갖다주는 데 없나?", "session_id": None, "region": REGION})
+        guide_source = [s for s in result["sources"] if s["source_type"] == "guideline"][0]
+        self.assertEqual([p["chunk_id"] for p in guide_source["parts"]], ["sec-급식::1", "sec-급식::4"])
+
     def test_answer_is_told_when_no_local_policy_is_relevant(self):
         result, llm, _ = self.invoke(judged("partial", [4]))
         self.assertIn("현재 자료에서 찾지 못했습니다", llm.answer_prompts[0])
@@ -467,12 +706,57 @@ class GraphTests(unittest.TestCase):
         found, llm2, _ = self.invoke(judged("sufficient", [1]))
         self.assertNotIn("현재 자료에서 찾지 못했습니다", llm2.answer_prompts[0])
 
+    def test_background_guidebook_text_is_not_read_as_a_current_benefit(self):
+        # 2026-11-29 새 검증 문항: 경로우대 연혁(1982년 시내버스 무료)을 지금 혜택으로, 장기요양기관 실비 수납 기준을
+        # 기저귀 비용 지원으로 안내함. 판정과 답변 지시문 모두에 막는 규칙이 있어야 한다.
+        self.assertIn("과거에 시행된 제도를 지금의 혜택으로 보지 말고", EVIDENCE_PROMPT_V3)
+        self.assertIn("이용자의 비용 지원으로 거꾸로 읽지 마세요", EVIDENCE_PROMPT_V3)
+        # 2026-11-29: '인용 한 구간·한 줄 60자' 지시문은 조정용 58에서 판정이 여러 필드를 한 줄로 이어 붙여
+        # 지역 정답이 30/30 -> 26/30 으로 떨어져 되돌렸다. 인용 형식 실패는 재질문·상위 판정이 받는다.
+        self.assertNotIn("줄바꿈 없는 한 줄", EVIDENCE_PROMPT_V3)
+        _, llm, _ = self.invoke(judged("sufficient", [1, 4]))
+        self.assertIn("옛 제도 기록(연혁)", llm.answer_prompts[0])
+        self.assertIn("비용을 지원해 준다고 바꿔 말하지 마세요", llm.answer_prompts[0])
+
+    def test_guidebook_program_is_not_called_the_regions_own_when_no_local_policy(self):
+        # 옹진군 질문에 전국 무릎 수술 지원을 '옹진군에서도 … 있습니다'라고 안내함 (F002)
+        _, llm, _ = self.invoke(judged("partial", [4]))
+        self.assertIn("'○○군에서도 지원합니다'", llm.answer_prompts[0])
+        _, llm, _ = self.invoke(judged("sufficient", [1]))
+        self.assertNotIn("'○○군에서도 지원합니다'", llm.answer_prompts[0])
+
     def test_failed_judgement_gives_no_answer_from_evidence(self):
         result, llm, _ = self.invoke("JSON 이 아님")
         self.assertEqual(result["answer_status"], "no_evidence")
         self.assertEqual(llm.answer_prompts, [])
-        self.assertEqual(result["retrieval_result"]["relevance"], {"status": "failed"})
+        self.assertEqual(result["retrieval_result"]["relevance"]["reason"], "format_error")
         self.assertNotIn("찾지 못했어요", result["answer"])   # '없음'이 아니라 '확인하기 어려움'으로 안내
+
+    def test_judge_call_failure_tells_the_user_it_is_a_service_problem(self):
+        # 2026-11-29: 판정 LLM 호출이 실패하면 '판단하기 어려워요, 더 알려 주세요'로 되묻지 않는다.
+        from src.generation.llm import LLM_UNAVAILABLE_ANSWER
+        with self.assertLogs("src.generation.llm", level="ERROR") as logs:
+            result, llm, _ = self.invoke(RuntimeError("Incorrect API key provided: sk-secret"))
+        self.assertEqual((result["answer_status"], result["answer"], result["sources"]), ("error", LLM_UNAVAILABLE_ANSWER, []))
+        self.assertEqual(result["llm_error"], "evidence_check:RuntimeError")
+        self.assertEqual(result["retrieval_result"]["relevance"], {"status": "failed", "reason": "llm_error"})
+        self.assertEqual(llm.answer_prompts, [])
+        self.assertNotIn("sk-secret", "".join(logs.output))   # 오류 본문(키 일부가 들어갈 수 있음)은 기록하지 않는다
+
+    def test_intent_call_failure_is_not_a_clarifying_question(self):
+        from src.generation.llm import LLM_UNAVAILABLE_ANSWER
+        with patch("src.agents.intent_check.classify_intent", new=ORIGINAL_CLASSIFY), \
+             patch("src.agents.intent_check.call_llm", side_effect=ConnectionError("down")), \
+             self.assertLogs("src.generation.llm", level="ERROR"):
+            result, llm, search = self.invoke(judged("sufficient", [1]))
+        self.assertEqual((result["answer_status"], result["answer"], result["choices"]), ("error", LLM_UNAVAILABLE_ANSWER, []))
+        self.assertEqual(result["llm_error"], "intent_check:ConnectionError")
+        self.assertEqual((search.calls, llm.evidence_calls), ([], []))
+        # 응답 형식만 틀린 경우는 예전처럼 되묻는다 (호출 실패와 구분)
+        with patch("src.agents.intent_check.call_llm", return_value="JSON 아님"):
+            out = ORIGINAL_CLASSIFY("뭐", [], REGION)
+        self.assertEqual(out["intent"], "clarify")
+        self.assertNotIn("llm_error", out)
 
     def test_unresolvable_region_ends_with_region_question(self):
         result, llm, search = self.invoke(judged("sufficient", [1]), region={"kind": "region", "sido_name": "광주"})

@@ -68,8 +68,14 @@ def build_graph(
     grouped_search: Callable[..., dict[str, Any]] | None = None,
     region_keys: Callable[[], list[str]] | None = None,
     graph_lookup: Any = None,
+    judge_fallback_call: Callable[[str, str], str] | None = None,
+    judge_models: tuple[str | None, str | None] = (None, None),
 ):
     """Safety, Intent, Retrieval, Evidence, Answer 노드를 연결한다.
+
+    judge_fallback_call: 4차 근거 판정이 형식·내용 문제로 실패했을 때만 한 번 쓰는 상위 판정 모델.
+    llm_call 을 주지 않은 실제 실행에서는 JUDGE_FALLBACK_MODEL(기본 gpt-4.1)을 쓴다. llm_call 을 준 시험 실행에서는
+    judge_fallback_call 을 직접 줄 때만 쓴다.
 
     검색 방식은 그래프를 만들 때 한 번 정한다 (요청 도중에 바뀌지 않는다).
     - 기본(legacy_v1): 3차 하이브리드 검색. 기존 동작 그대로.
@@ -113,8 +119,12 @@ def build_graph(
 
     # 2. 답변 생성 LLM 준비
     if llm_call is None:
-        from src.generation.llm import call_llm
+        from src.generation.llm import call_judge_fallback, call_llm, judge_fallback_model, primary_model
         llm_call = call_llm
+        fallback_name = judge_fallback_model() if use_v3 else None
+        if judge_fallback_call is None and fallback_name:
+            judge_fallback_call = call_judge_fallback
+        judge_models = (primary_model(), fallback_name if judge_fallback_call is call_judge_fallback else judge_models[1])
 
     # 3. LangGraph 생성
     graph = StateGraph(WelfareState)
@@ -179,6 +189,9 @@ def build_graph(
         make_evidence_node(
             mock=mock,
             llm_call=llm_call,
+            fallback_call=judge_fallback_call,
+            judge_model=judge_models[0],
+            fallback_model=judge_models[1],
         ),
     )
 

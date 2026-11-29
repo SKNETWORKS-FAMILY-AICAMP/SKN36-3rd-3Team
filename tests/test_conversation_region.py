@@ -180,6 +180,40 @@ class NodeTests(unittest.TestCase):
         self.assertEqual(search.calls[0][1], HS)
 
 
+class ReplayTests(unittest.TestCase):
+    """평가 문항의 정해 둔 이전 대화에서 서버가 남겼을 기록을 LLM·검색 없이 다시 만든다."""
+
+    def index(self):
+        return V.region_index_loader(lambda: REGION_KEYS)()
+
+    def test_no_history_is_a_new_conversation(self):
+        self.assertEqual(V.replay_conversation_region([], REGION_GN, self.index()),
+                         {"status": "known", "region": None, "reason": "new_session"})
+
+    def test_narrowing_in_history_is_recorded(self):
+        # V020: 화면은 강원도만, 이전 대화에서 "횡성인데" → 횡성군 기록
+        sido_only = {"kind": "region", "sido_name": "강원특별자치도"}
+        history = [{"role": "user", "content": "횡성인데 보청기 돼?"}, {"role": "assistant", "content": "횡성군에 보청기 지원이 있어요."}]
+        conv = V.replay_conversation_region(history, sido_only, self.index())
+        self.assertEqual(conv["region"], ("강원특별자치도", "횡성군"))
+        out, search = run_node("어디 가서 신청해?", history, conv, region=sido_only)
+        self.assertEqual(search.calls[0][1], HS)
+
+    def test_choice_in_history_is_recorded(self):
+        conv = V.replay_conversation_region(ASK_TURN, REGION_GN, self.index())
+        self.assertEqual(conv["region"], ("강원특별자치도", "횡성군"))
+
+    def test_refusal_in_history_leaves_no_region(self):
+        history = ASK_TURN[:2] + [{"role": "user", "content": "모르겠어요"}, {"role": "assistant", "content": "강릉시 기준으로 안내했어요."}]
+        conv = V.replay_conversation_region(history, REGION_GN, self.index())
+        self.assertEqual((conv["status"], conv["region"]), ("known", None))
+
+    def test_plain_history_in_screen_region_leaves_no_region(self):
+        history = [{"role": "user", "content": "혼자 사는데 밥 갖다주는 데 없나?"}, {"role": "assistant", "content": "강릉시에 식사 배달이 있어요."}]
+        conv = V.replay_conversation_region(history, REGION_GN, self.index())
+        self.assertEqual((conv["status"], conv["region"]), ("known", None))
+
+
 class FinishTests(unittest.TestCase):
     def test_no_search_keeps_record(self):
         self.assertEqual(CR.finish(state(hs_record()), None, session_id=SID, screen=GN), ("keep", hs_record()))

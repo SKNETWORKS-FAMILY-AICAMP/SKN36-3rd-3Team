@@ -1,0 +1,591 @@
+{
+ "what": "전국 안내서 검색(national 묶음)에서 빼는 절. 데이터는 고치지 않고 검색 단계에서만 뺀다.",
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "guideline_chunks_sha256": "66ede4084c3d4a76a321da7e70d47570de13da3f62310a8158d6ddb54a31bc51",
+ "built_by": "scripts/build_national_exclusions.py",
+ "reasons": {
+  "index_list": "색인·목록 (답변 근거가 아님)",
+  "blank_form": "빈 서식·양식",
+  "operator_admin": "기관 운영·공무원용 행정사항",
+  "facility_standard": "기관 설치용 시설 및 인력기준",
+  "history": "옛 제도 연혁 (현재 혜택이 아님)"
+ },
+ "kept_on_purpose": {
+  "elderly_welfare_2026_vol1_p0230_01": "결식노인 행정사항: 저소득층이 아니어도 필요하면 경로식당·도시락배달 제공 (이용자 정보)",
+  "welfare_services_2026_p0380_01": "주요기관 연락처: 전화번호 질문에 필요 (빼도 정답이 밀려나지 않았음)",
+  "basic_pension_2026_p0308_01": "국민연금공단 지사 연락처: 전화번호 질문에 필요"
+ },
+ "entries_sha256": "45972886758942f263499bbd232484e1e33f6b9679e31da50cd35d923bc96b0d",
+ "entries": [
+  {
+   "section_id": "welfare_services_2026_p0368_01",
+   "reason": "index_list",
+   "heading": "12 복지서비스 찾아보기 > 가나다순 서비스 목록"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0085_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 1] 20 년 정부양곡신청 경로당 관리대장(예시)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0086_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 2-1] 경로당 정부양곡 신청서(동지역)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0087_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 2-2] 경로당 정부양곡 신청서(읍면지역)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0089_02",
+   "reason": "operator_admin",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > 8. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0093_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-1호] 경로당 프로그램 현황조사표"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0094_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-2호] 경로당 프로그램 수요 조사표"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0095_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-3호] 경로당 프로그램 지원 실적"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0096_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-4호] 경로당 프로그램 만족도 조사"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0097_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-5호] 경로당 활성화를 위한 어르신 욕구 및 만족도 설문조사(1) (경로당 이용자 용)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0100_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-5호] 경로당활성화를 위한 어르신 욕구 및 만족도 설문조사(2) (비 이용자용)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0102_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-6호] 경로당 서비스 지원 신청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0103_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-7호] 경로당 광역지원센터 사업 월별 실적"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0105_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-8호] 업 무 일 지"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0106_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-9호] 상 담 일 지"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0107_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-10호] 경 로 당 현 장 방 문 일 지"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0108_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-11호] 자 원 관 리 카 드"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0109_01",
+   "reason": "blank_form",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-3 경로당 운영 > [서식 6-12호] 교 육 이 수 자 명 단"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0123_02",
+   "reason": "operator_admin",
+   "heading": "2 노인 사회활동 및 여가활동 지원 > 2-4 노인복지관 설치･운영 > 6. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0179_01",
+   "reason": "operator_admin",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-4 노인보호전문기관 설치 운영 > 9. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0185_01",
+   "reason": "blank_form",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-4 노인보호전문기관 설치 운영 > [서식 5-1호] 신분조회 동의서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0186_01",
+   "reason": "blank_form",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-4 노인보호전문기관 설치 운영 > [서식 5-2호] 의무위반사실 통보서식"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0187_01",
+   "reason": "blank_form",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-4 노인보호전문기관 설치 운영 > [서식 5-3호] 상담사실 확인서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0188_01",
+   "reason": "blank_form",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-4 노인보호전문기관 설치 운영 > [서식 5-4호] 학대피해노인전용쉼터 입소 확인서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0204_01",
+   "reason": "operator_admin",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-5 학대피해노인 전용쉼터 > Ⅳ. 기타 행정사항 / 1. 장부 등의 비치"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0205_01",
+   "reason": "operator_admin",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-5 학대피해노인 전용쉼터 > Ⅳ. 기타 행정사항 / 2. 비밀보장"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0205_02",
+   "reason": "operator_admin",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-5 학대피해노인 전용쉼터 > Ⅳ. 기타 행정사항 / 3. 후원금 집행 및 관리"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0206_01",
+   "reason": "operator_admin",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-5 학대피해노인 전용쉼터 > Ⅳ. 기타 행정사항 / 4. 입소노인 사망 시 조치사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0206_02",
+   "reason": "operator_admin",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-5 학대피해노인 전용쉼터 > Ⅳ. 기타 행정사항 / 5. 실적보고"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0234_01",
+   "reason": "operator_admin",
+   "heading": "3 노인돌봄 및 지원서비스 > 3-8 폐지수집노인 발굴･보호 > 5. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0243_02",
+   "reason": "history",
+   "heading": "4 경로효친사상 및 노인봉양의식 제고 > 4-3 경로우대제 운영 > 2. 추진연혁"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0320_01",
+   "reason": "operator_admin",
+   "heading": "6 치매 및 건강보장 > 6-6 노인실명예방사업 > 7. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0321_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-6 노인실명예방사업 > [서식 1호] 안 질환 의료지원 신청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0323_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-6 노인실명예방사업 > [서식 2호] 개인정보 등 제공 동의서 (민감정보 제공 및 개인정보･민감정보를 제공받은 자의 제3자 제공)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0324_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-6 노인실명예방사업 > [서식 3호] 행정정보 공동이용 사전동의서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0325_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-6 노인실명예방사업 > [서식 4호] 개안수술비 본인부담금 청구서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0326_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-6 노인실명예방사업 > [서식 5호]"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0332_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-7 노인 무릎인공관절 수술 지원 > [서식 1호] 무릎관절증 의료지원 신청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0333_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-7 노인 무릎인공관절 수술 지원 > [서식 2호] 개인정보 수집 및 이용･제공 동의서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0334_01",
+   "reason": "blank_form",
+   "heading": "및 건강보장 > 6-7 노인 무릎인공관절 수술 지원 > [서식 3호] 개인정보 등 제공 동의서 (민감정보 제공 및 개인정보･민감정보를 제공받은 자의 제3자 제공)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0336_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-7 노인 무릎인공관절 수술 지원 > [서식 4호] 무릎 인공관절수술비 본인부담금 청구서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0345_01",
+   "reason": "operator_admin",
+   "heading": "6 치매 및 건강보장 > 6-8 노인 건강진단 > 6. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0347_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-8 노인 건강진단 > [서식 1호] ( )년도 노인건강진단 1차 대상자 명단"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0348_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-8 노인 건강진단 > [서식 2호] ( )년도 노인건강진단 2차 대상자 명단"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0349_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-8 노인 건강진단 > [서식 3호] 노인건강진단기록부"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0351_01",
+   "reason": "blank_form",
+   "heading": "6 치매 및 건강보장 > 6-8 노인 건강진단 > [서식 4호] ( )차 노인건강진단결과 조치내역 (단위：명)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol1_p0352_02",
+   "reason": "history",
+   "heading": "6 치매 및 건강보장 > 6-9 치매극복의 날 행사 > 2. 연혁"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0027_01",
+   "reason": "operator_admin",
+   "heading": "7 노인요양 > 7-1 노인주거복지시설 > Ⅲ. 양로시설(유료) 설치 및 운영 / 4. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0040_01",
+   "reason": "operator_admin",
+   "heading": "7 노인요양 > 7-1 노인주거복지시설 > Ⅳ. 노인복지주택 설치 및 운영기준 / 4. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0091_01",
+   "reason": "operator_admin",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅰ. 재가노인복지시설 사업운영 / 7. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0097_01",
+   "reason": "facility_standard",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅱ. 방문요양서비스 / 4. 시설 및 인력기준"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0101_02",
+   "reason": "facility_standard",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅲ. 주･야간보호서비스 / 5. 시설 및 인력기준"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0107_01",
+   "reason": "facility_standard",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅳ. 단기보호서비스 / 5. 시설 및 인력기준"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0111_04",
+   "reason": "facility_standard",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅴ. 방문목욕서비스 / 4. 시설 및 인력기준"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0118_01",
+   "reason": "facility_standard",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅵ. 재가노인지원서비스 / 6. 시설 및 인력기준"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0119_01",
+   "reason": "operator_admin",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅵ. 재가노인지원서비스 / 7. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0121_04",
+   "reason": "facility_standard",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅶ. 방문간호서비스 / 4. 시설 및 인력기준"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0124_04",
+   "reason": "facility_standard",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > Ⅷ. 복지용구서비스 / 4. 시설 및 인력기준"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0126_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > [서식 7‑1] 재가복지시설 이용 신청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0127_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > [서식 7‑2] 재가복지시설 이용 의뢰서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0128_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > [서식 7‑3호] 재가노인 지원대상 실태조사표"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0130_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > [별지 제23호 서식] 비용수납신고서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0131_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-3 재가노인복지시설 > [별지 제25호서식] 비용수납신고서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0158_01",
+   "reason": "operator_admin",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / 10. 행정사항"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0163_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 8호] 노인복지시설 기능보강사업 국고보조금 교부신청서 점검표"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0164_01",
+   "reason": "blank_form",
+   "heading": "-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 9호] 노인요양시설 기능보강사업 국고보조금 예산신청서 (시･도 및 시･군･구용) (신축 년차)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0167_01",
+   "reason": "blank_form",
+   "heading": "복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 9-1호] 노인복지시설 기능보강사업 국고보조금 예산신청서(수행기관용) (치매전담형 전환 증개축･개보수)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0172_01",
+   "reason": "blank_form",
+   "heading": "노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 9-2호] 노인복지시설 기능보강사업 국고보조금 예산신청서(수행기관용) (증개축)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0181_01",
+   "reason": "blank_form",
+   "heading": "노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 9-3호] 노인복지시설 기능보강사업 국고보조금 예산신청서(수행기관용) (개보수)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0190_01",
+   "reason": "blank_form",
+   "heading": "인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 9-4호] 노인복지시설 기능보강사업 국고보조금 예산신청서(수행기관용) (장비보강)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0197_01",
+   "reason": "blank_form",
+   "heading": "요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 9-5호] 노인복지시설 기능보강사업 국고보조금 예산신청서(수행기관용) (화재안전창)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0198_01",
+   "reason": "blank_form",
+   "heading": "> 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 10호] 노인복지시설 기능보강 국고보조사업 수행계획서(시･도 및 시･군･구용) (신 축)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0199_01",
+   "reason": "blank_form",
+   "heading": "설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 11호] 노인복지시설 기능보강 국고보조사업 수행계획서(시･군･구 및 보조사업 수행자용) (증･개축, 개보수)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0200_01",
+   "reason": "blank_form",
+   "heading": "노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 12호] 노인복지시설 기능보강 국고보조사업 수행계획서(시･군･구 및 보조사업 수행자용) (장비보강)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0201_01",
+   "reason": "blank_form",
+   "heading": "인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 13호] 노인복지시설 기능보강 국고보조사업 수행계획서(시･군･구 및 보조사업 수행자용) (화재안전창)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0202_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 14호] 노인복지시설 기능보강사업 국고보조금 교부신청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0203_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 15호] 노인복지시설 기능보강사업 국고보조금 교부신청에 따른 의견서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0204_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 16호] 노인복지시설 기능보강 국고보조사업 계획서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0205_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 17호] 노인복지시설 기능보강 국고보조사업(변경) 계획서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0206_01",
+   "reason": "blank_form",
+   "heading": " 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 18호] 노인복지시설 기능보강 국고보조사업 계획 변경 신청서 (신축, 증개축, 개보수, 장비보강)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0207_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 19호] 시･도지사(시･군･구청장) 검토 의견"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0208_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 20호] 노인복지시설 기능보강 국고보조사업 집행실적( 분기) 보고"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0209_01",
+   "reason": "blank_form",
+   "heading": "인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 21호] ( )년 노인복지시설 기능보강사업 국고보조금 정산보고서(총괄표) (단위 : 원, 국비 기준)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0210_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 22호] ( )회계연도 노인복지시설 기능보강사업 국고보조금 이월승인 요청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0211_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-4 노인복지시설 기능보강 > Ⅰ. 노인복지시설 기능보강 / [서식 23호] ( )회계연도 노인복지시설 기능보강사업 국고보조금 이월 세부명세"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0293_01",
+   "reason": "operator_admin",
+   "heading": "설치 및 운영기준 > Ⅰ. 장기요양기관의 지정 및 설치 / Ⅰ- 1. 장기요양기관 개요 / 2. 장기요양기관 지정/설치 관련 시 ･ 군 ･ 구 처리절차(행정사항)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0300_01",
+   "reason": "operator_admin",
+   "heading": "7-7 장기요양기관 설치 및 운영기준 > Ⅰ. 장기요양기관의 지정 및 설치 / Ⅰ- 2. 시설급여를 제공하는 장기요양기관 / 3. 시･군･구 처리절차 (행정사항)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0352_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 부록 1 복지용구 소독관리 지침 / [별지 3호 서식] 소독필증 (소독사업소·수급자·위탁사업소)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0424_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 입소·이용신청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0426_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 재가서비스 이용내역서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0428_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 입소·이용의뢰서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0429_01",
+   "reason": "blank_form",
+   "heading": "양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양급여 계약통보서(방문요양, 방문목욕, 방문간호, 복지용구)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0431_01",
+   "reason": "blank_form",
+   "heading": " 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양급여 계약통보서(시설급여, 주·야간보호, 단기보호)"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0433_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 지정(갱신)신청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0440_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 지정서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0441_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 변경지정 신청서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0442_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 변경신고서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0444_01",
+   "reason": "blank_form",
+   "heading": " > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 ([ ] 폐업 [ ] 휴업 [ ] 지정 비갱신) 신고서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0445_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 현황통보서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0447_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관 변경사항통보서"
+  },
+  {
+   "section_id": "elderly_welfare_2026_vol2_p0449_01",
+   "reason": "blank_form",
+   "heading": "7 노인요양 > 7-7 장기요양기관 설치 및 운영기준 > 별첨-4 장기요양기관 설치 및 운영관련 서식 / 장기요양기관번호의 시·군·구코드 조회방법"
+  },
+  {
+   "section_id": "basic_pension_2026_p0243_01",
+   "reason": "index_list",
+   "heading": "10 서식 > 서식 목록"
+  },
+  {
+   "section_id": "basic_pension_2026_p0275_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식 9 호❙ 기초연금관련 위임장 [시행규칙 별지 제1호서식]"
+  },
+  {
+   "section_id": "basic_pension_2026_p0276_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식10호❙ 기초연금 수급희망 이력관리 신청서 [시행규칙 별지 제1호의2서식]"
+  },
+  {
+   "section_id": "basic_pension_2026_p0277_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식11호❙ 기초연금 대리수령 신청서 [시행규칙 별지 제2호서식]"
+  },
+  {
+   "section_id": "basic_pension_2026_p0279_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식12호❙ 미지급 기초연금 지급청구서 [시행규칙 별지 제3호서식]"
+  },
+  {
+   "section_id": "basic_pension_2026_p0281_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식13호❙ 기초연금 수급권 상실신고서 [시행규칙 별지 제4호서식]"
+  },
+  {
+   "section_id": "basic_pension_2026_p0283_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식14호❙ 기초연금 이의신청 결정 통지서 [시행규칙 별지 제5호서식]"
+  },
+  {
+   "section_id": "basic_pension_2026_p0284_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식15호❙ 기초연금 수급자 관리대장 [시행규칙 별지 제6호서식]"
+  },
+  {
+   "section_id": "basic_pension_2026_p0285_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식16호❙ 기초연금 거주불명등록 수급자 결정(변경신고)사실 통보 요청서"
+  },
+  {
+   "section_id": "basic_pension_2026_p0286_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식17호❙ 기초연금 거주불명등록 수급자 거주사실 파악결과 통보서"
+  },
+  {
+   "section_id": "basic_pension_2026_p0287_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식18호❙ 기초연금 수급자 확인서"
+  },
+  {
+   "section_id": "basic_pension_2026_p0288_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식19호❙ 사실(이)혼 관계 확인서"
+  },
+  {
+   "section_id": "basic_pension_2026_p0289_01",
+   "reason": "blank_form",
+   "heading": "10 서식 > ❙서식20호❙ 사용대차 확인서"
+  }
+ ]
+}

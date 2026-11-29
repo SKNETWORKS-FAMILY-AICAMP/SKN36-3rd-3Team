@@ -8,11 +8,13 @@ from typing import Any, Callable
 
 from .state import WelfareState
 from src.generation.prompts import SYSTEM_PROMPT
+from src.generation.llm import LLM_UNAVAILABLE_ANSWER, llm_failure
 from .region_context import selected_region, region_guidance
 from .safety import distress_guidance
 from .welfare_retrieval import select_context_docs
 from .welfare_retrieval_v3 import (
-    GRAPH_UNAVAILABLE_NOTICE, answer_group_label, graph_notice_needed, is_v3_result, v3_answer_guidance, v3_region_fields,
+    GRAPH_UNAVAILABLE_NOTICE, V3_CONTEXT_LIMIT, answer_group_label, graph_notice_needed, is_v3_result, v3_answer_guidance,
+    v3_region_fields,
 )
 
 
@@ -41,6 +43,8 @@ def source_from_doc(doc: dict[str, Any]) -> dict[str, Any] | None:
         "page_start": md.get("page_start"),
         "page_end": md.get("page_end"),
         "region_verified": bool(md.get("region_verified", False)),
+        # 4차 전국 안내서: 같은 절의 조각 두 개를 붙인 문서면 조각마다 ID·쪽을 남긴다 (보충 조각에서 답을 얻어도 출처가 보이게).
+        **({"parts": list(doc["parts"])} if doc.get("parts") else {}),
     }
 
 
@@ -95,7 +99,7 @@ def make_answer_node(
             }
 
         # 5. Qdrant에서 검색한 정책 및 PDF 본문
-        context_docs = select_context_docs(docs, limit=8)
+        context_docs = select_context_docs(docs, limit=V3_CONTEXT_LIMIT if is_v3_result(result) else 8)
         pieces = [
             {
                 "text": str(doc.get("text", ""))[:2000],
@@ -256,15 +260,13 @@ def make_answer_node(
                 raise ValueError("LLM 빈 응답")
 
         except Exception as exc:
-            # 내부 API 오류 또는 API 키 정보 노출 방지
+            # 내부 API 오류 또는 API 키 정보 노출 방지 (기록에는 오류 종류만 남긴다)
             return {
-                "answer": (
-                    "답변을 생성하는 중 문제가 발생했습니다. "
-                    "잠시 후 다시 시도해 주세요."
-                ),
+                "answer": LLM_UNAVAILABLE_ANSWER,
                 "answer_status": "error",
                 "sources": [],
                 "generation_error_type": type(exc).__name__,
+                "llm_error": llm_failure("welfare_answer", exc),
             }
 
         # 13. 사용자에게 보여줄 출처 목록
