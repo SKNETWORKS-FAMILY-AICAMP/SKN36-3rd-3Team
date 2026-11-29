@@ -285,6 +285,7 @@ export async function getPolicy(policyId: string, options: RequestOptions = {}):
   if (raw.bodyIncomplete !== undefined && typeof raw.bodyIncomplete !== 'boolean') throw malformed()
   if (raw.appliesTo !== undefined && !Array.isArray(raw.appliesTo)) throw malformed()
   if (raw.contacts !== undefined && !Array.isArray(raw.contacts)) throw malformed()
+  if (raw.benefitRestrictions !== undefined && !Array.isArray(raw.benefitRestrictions)) throw malformed()
   const hl = obj(raw.highlights)
   const forms = Array.isArray(raw.relatedForms) ? raw.relatedForms.flatMap((v) => {
     const f = obj(v)
@@ -319,5 +320,11 @@ export async function getPolicy(policyId: string, options: RequestOptions = {}):
     scopeStatus: str(raw.scopeStatus),
     registeredSido: str(raw.registeredSido),
     bodyIncomplete: raw.bodyIncomplete === true,
+    benefitRestrictions: Array.isArray(raw.benefitRestrictions) ? raw.benefitRestrictions.flatMap((v) => {
+      const r = obj(v)
+      const quote = str(r?.quote)
+      const kind = str(r?.kind)
+      return quote && quote.trim() && kind ? [{ quote, kind }] : []
+    }) : [],
   }
 }

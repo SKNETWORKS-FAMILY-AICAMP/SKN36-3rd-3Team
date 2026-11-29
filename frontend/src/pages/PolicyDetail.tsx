@@ -23,7 +23,7 @@ import ErrorBox from '../components/ErrorBox'
 import GuidelineCard from '../components/GuidelineCard'
 import Header from '../components/Header'
 import PhoneButton from '../components/PhoneButton'
-import { DocumentsBox, TargetBlock } from '../components/PolicyGuideParts'
+import { DocumentsBox, RestrictionBox, TargetBlock } from '../components/PolicyGuideParts'
 import { regionLabel } from '../lib/policyText'
 import { ApiError, type PolicyDetail as PolicyDetailType } from '../types/view'
 
@@ -148,6 +148,11 @@ function DetailBody({ data }: { data: PolicyDetailType }) {
           <HighlightRow emoji="📝" label="어떻게" text={data.highlights.how} emptyText="신청 방법은 아래 원문이나 기관에서 확인해 주세요." />
         </dl>
       </section>
+
+      {/* 2-0. 함께 받기·다시 받기 제한 (원문 그대로, 있을 때만) */}
+      <div className="mt-4 empty:hidden">
+        <RestrictionBox items={data.benefitRestrictions} />
+      </div>
 
       {/* 2-1. 서류 안내 (원문 일부, 찾았을 때만) */}
       <div className="mt-4 empty:hidden">

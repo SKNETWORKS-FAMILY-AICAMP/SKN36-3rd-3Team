@@ -3,6 +3,7 @@
  * 모두 복지로 원문을 글자 그대로 보여 주고, 짧게 줄인 곳에는 '다른 조건도 확인' 을 붙입니다 (lib/policyText.ts 규칙).
  */
 import { requiredDocuments, targetExcerpt } from '../lib/policyText'
+import type { BenefitRestriction } from '../types/view'
 import SectionHeading from './SectionHeading'
 
 /** 원문을 접어 두는 칸. 값이 없으면 숨김 */
@@ -76,6 +77,32 @@ export function DocumentsBox({ applicationText }: { applicationText: string | nu
         ))}
       </ul>
       <p className="mt-2 text-sm font-semibold text-muted">다른 서류가 더 필요할 수 있어요. 신청 방법 원문과 담당 기관에서 꼭 확인해 주세요.</p>
+    </section>
+  )
+}
+
+/**
+ * ⚠️ 함께 받기·다시 받기 제한: 정책 원문에 적힌 '다른 지원을 받고 있으면 제외', '중복 불가', '5년 이내 받은 자 제외' 같은 문장을
+ * **원문 그대로** 보여 줍니다(LLM 이 찾고, 원문에 글자 그대로 있는 문장만). 받을 수 있다/없다를 판정하지 않습니다.
+ */
+export function RestrictionBox({ items }: { items: BenefitRestriction[] }) {
+  if (!items.length) return null
+  return (
+    <section className="rounded-card border-2 border-accent bg-accent-soft p-4" aria-label="함께 받기·다시 받기 제한 (원문 일부)">
+      <h3 className="flex items-center gap-1 text-lg font-bold text-ink">
+        <span aria-hidden>⚠️</span> 함께 받기·다시 받기 제한
+        <span className="ml-1 text-sm font-semibold text-muted">(원문 일부)</span>
+      </h3>
+      <p className="mt-1 text-base leading-snug text-ink">이미 받고 있거나 받은 지원이 있으면 이 지원을 못 받거나 줄어들 수 있어요.</p>
+      <ul className="mt-2 flex flex-col gap-1.5">
+        {items.map((it, i) => (
+          <li key={i} className="flex gap-2 text-lg leading-snug">
+            <span aria-hidden className="mt-[0.1em] shrink-0 font-bold text-accent-dark">•</span>
+            <span className="min-w-0">“{it.quote}”</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm font-semibold text-muted">지금 받고 있는 지원이 있다면 담당 기관에 함께 받을 수 있는지 꼭 물어보세요.</p>
     </section>
   )
 }

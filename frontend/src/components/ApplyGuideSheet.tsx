@@ -12,7 +12,7 @@ import { ApiError, type PolicyDetail } from '../types/view'
 import BottomSheet from './BottomSheet'
 import PhoneButton from './PhoneButton'
 import { regionLabel } from '../lib/policyText'
-import { DocumentsBox, TargetBlock } from './PolicyGuideParts'
+import { DocumentsBox, RestrictionBox, TargetBlock } from './PolicyGuideParts'
 import SectionHeading from './SectionHeading'
 
 export type GuideTarget = { policyId: string; title: string }
@@ -90,6 +90,7 @@ function GuideBody({ data }: { data: PolicyDetail }) {
       )}
 
       <TargetBlock targetText={data.targetText} selectionCriteriaText={data.selectionCriteriaText} />
+      <RestrictionBox items={data.benefitRestrictions} />
       <DocumentsBox applicationText={data.applicationText} />
 
       <section>

@@ -1,0 +1,14 @@
+{
+ "extraction_version": "restrict-0.2",
+ "model": "gpt-4.1-mini",
+ "prompt_hash": "e00f53e510a8",
+ "run_id": "full",
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "offset": 0,
+ "planned": 188,
+ "completed": 188,
+ "failures": [],
+ "input_tokens": 219038,
+ "output_tokens": 16556,
+ "cost_usd": 0.1141
+}

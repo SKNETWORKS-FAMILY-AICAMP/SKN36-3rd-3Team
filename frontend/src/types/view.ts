@@ -141,7 +141,11 @@ export type PolicyDetail = {
   registeredSido: string | null
   /** 4차: 본문을 다 불러오지 못해 원문 칸을 비운 경우. '신청 방법 없음'으로 보이면 안 됨 */
   bodyIncomplete: boolean
+  /** 4차: 다른 지원과 함께 받기·다시 받기 제한 문장 (원문 그대로, LLM 추출 + 원문 대조 통과분) */
+  benefitRestrictions: BenefitRestriction[]
 }
+
+export type BenefitRestriction = { quote: string; kind: string }
 
 /** 좌표 → 행정구역 변환 결과 (서버가 카카오 로컬 API로 변환, 계약 §8.5 초안). 현재 위치일 뿐 거주지가 아닐 수 있음 */
 export type LocatedRegion = {
