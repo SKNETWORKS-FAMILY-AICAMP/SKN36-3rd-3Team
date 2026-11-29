@@ -27,14 +27,14 @@ V3_CONTEXT_LIMIT = V3_LOCAL_K + V3_NATIONAL_K
 
 REGION_CLARIFY_ANSWERS = {
     "ambiguous": (
-        "말씀하신 지역이 광주광역시인지 경기도 광주시인지 알 수 없어요. "
-        "지역을 다시 골라 주시겠어요?"
+        "광주광역시인지 경기도 광주시인지 알 수 없어요. "
+        "지역을 다시 골라 주세요."
     ),
     "unknown": (
-        "고르신 지역은 지금 가진 자료에서 찾을 수 없어요. "
-        "시·도와 시·군·구를 다시 골라 주시겠어요?"
+        "고르신 지역은 지금 자료에 없어요. "
+        "지역을 다시 골라 주세요."
     ),
-    "invalid": "지역 선택을 확인하지 못했어요. 시·도와 시·군·구를 다시 골라 주시겠어요?",
+    "invalid": "지역을 다시 골라 주세요.",
 }
 
 
@@ -170,12 +170,12 @@ def wrap_intent_for_region_answers(intent_node: Callable, region_keys: Callable[
 
     def node(state: dict) -> dict:
         from src.retrieval import region_rules as R
-        from src.retrieval.region_mentions import CLARIFY_MARK, resolve
+        from src.retrieval.region_mentions import asked_region, resolve
 
         history = [h for h in state.get("history") or [] if isinstance(h, dict)]
         last = history[-1] if history else {}
         text_of = lambda t: str(t.get("content") or t.get("text") or "")  # noqa: E731
-        if last.get("role") == "assistant" and CLARIFY_MARK in text_of(last):
+        if last.get("role") == "assistant" and asked_region(text_of(last)):
             try:
                 screen = R.selection_from_request(state.get("region"))
             except R.RegionError:
@@ -197,12 +197,12 @@ def _resolve_from_text(state: WelfareState, selection: Any, index: Any) -> tuple
     3) 지금 질문에 지역이 없으면 최근 사용자 말(최근 6개 메시지 안)에서 찾되, 좁히기만 하고 묻지는 않는다.
     """
     from src.retrieval import region_rules as R
-    from src.retrieval.region_mentions import CLARIFY_MARK, Resolution, confirmed_from_history, resolve
+    from src.retrieval.region_mentions import Resolution, asked_region, confirmed_from_history, resolve
 
     history = [h for h in state.get("history") or [] if isinstance(h, dict)]
     text_of = lambda t: str(t.get("content") or t.get("text") or "")  # noqa: E731
     last = history[-1] if history else {}
-    answering = last.get("role") == "assistant" and CLARIFY_MARK in text_of(last)
+    answering = last.get("role") == "assistant" and asked_region(text_of(last))
     conv = state.get("conversation_region")
     if conv is None:
         # 대화별 지역 기록을 쓰지 않는 호출(시험·평가 스크립트): 예전처럼 대화 글에서 고른 지역을 찾는다.
@@ -314,12 +314,12 @@ def _ask_lost_region(screen: Any, lost: Any) -> Any:
     from src.retrieval.region_mentions import CLARIFY_MARK, Resolution
 
     label = lambda s: " ".join(x for x in (s.sido, s.sigungu) if x)  # noqa: E731
-    choices = ([f"{label(lost)} 기준"] if lost is not None else []) + ([f"{label(screen)} 기준"] if screen.sido else [])
-    head = (f"앞에서 고르신 지역({label(lost)}) 기록을 확인하지 못했어요." if lost is not None
-            else "이 대화에서 쓰던 지역 기록을 확인하지 못했어요.")
-    message = f"{head} 엉뚱한 지역을 안내하지 않도록 다시 여쭤볼게요. {CLARIFY_MARK}"
+    choices = ([label(lost)] if lost is not None else []) + ([label(screen)] if screen.sido else [])
+    head = (f"앞에서 고르신 곳({label(lost)})을 다시 확인할게요." if lost is not None
+            else "이 대화에서 찾던 곳을 다시 확인할게요.")
+    message = f"{head} {CLARIFY_MARK}"
     if len(choices) < 2:
-        message += " 다른 지역이면 시·군·구 이름을 말씀해 주세요."
+        message += " 다른 곳이면 시나 군 이름을 말씀해 주세요."
     text = message + ("\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(choices, 1)) if choices else "")
     return Resolution("ask", screen, message=text, choices=choices, lost=True)
 
@@ -458,7 +458,7 @@ def graph_status(result: dict[str, Any] | None) -> str | None:
     return ((result or {}).get("graph") or {}).get("status")
 
 
-GRAPH_UNAVAILABLE_NOTICE = "※ 지금은 신청 정보 장부를 확인하지 못했어요. 신청 방법과 문의처는 주민센터나 담당 기관에 꼭 확인해 주세요."
+GRAPH_UNAVAILABLE_NOTICE = "※ 신청 방법과 전화번호는 지금 확인하지 못했어요. 주민센터나 담당 기관에 꼭 물어보세요."
 
 
 def region_clarify_node(state: WelfareState) -> WelfareState:

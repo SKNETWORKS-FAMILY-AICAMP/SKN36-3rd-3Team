@@ -79,7 +79,7 @@ class ResolveTests(unittest.TestCase):
         r = run("횡성 엄마가 밥을 못 챙겨 드세요. 도시락 되나요?", "강원", "강릉시")
         self.assertEqual(r.kind, "ask")
         self.assertIn(CLARIFY_MARK, r.message)
-        self.assertEqual(r.choices, ["강원특별자치도 강릉시 기준", "강원특별자치도 횡성군 기준"])
+        self.assertEqual(r.choices, ["강원특별자치도 강릉시", "강원특별자치도 횡성군"])
         self.assertEqual(r.selection, R.select_region("강원", "강릉시"))   # 묻는 동안 검색 지역을 바꾸지 않는다
 
     def test_comparison_with_here_keeps_screen(self):
@@ -106,26 +106,28 @@ class ResolveTests(unittest.TestCase):
         self.assertEqual(run("경기도 광주시에 살아").selection, R.select_region("경기도", "광주시"))
         self.assertEqual(run("경기 광주 사는데").selection, R.select_region("경기도", "광주시"))
         r = run("광주 사는데")   # 어느 광주인지 글만으로는 알 수 없으므로 묻는다 (예전에는 화면 지역 그대로)
-        self.assertEqual((r.kind, r.choices), ("ask", ["광주광역시(전남광주통합특별시)", "경기도 광주시"]))
-        self.assertIn("'광주'가 여러 곳에 있어요", r.message)
+        self.assertEqual((r.kind, r.choices), ("ask", ["광주광역시", "경기도 광주시"]))
+        self.assertIn("'광주'는 여러 곳에 있어요", r.message)
 
     def test_gwangju_question_with_another_screen_region(self):
         # 사용자 질문(2026-11-29): 화면은 경기 성남시인데 광주광역시 정책을 물을 때
         seongnam = ("경기", "성남시")
         r = run("광주 사는 엄마가 보청기 지원 받을 수 있어?", *seongnam)
-        self.assertEqual((r.kind, r.choices), ("ask", ["광주광역시(전남광주통합특별시)", "경기도 광주시"]))   # 경기도라고 짐작하지 않음
+        self.assertEqual((r.kind, r.choices), ("ask", ["광주광역시", "경기도 광주시"]))   # 경기도라고 짐작하지 않음
         r = run("광주광역시 사는 엄마가 보청기 지원 받을 수 있어?", *seongnam)
-        self.assertEqual(r.choices, ["경기도 성남시 기준", "광주광역시(전남광주통합특별시) 기준"])
-        self.assertIn("광주광역시(전남광주통합특별시)가 나와요", r.message)   # 사용자가 쓴 이름을 함께, 조사는 받침에 맞게
+        self.assertEqual(r.choices, ["경기도 성남시", "광주광역시"])   # 어르신께 어려운 통합시 이름은 보이지 않는다
+        self.assertIn("지금 고르신 곳은 경기도 성남시예요. 말씀하신 곳은 광주광역시예요.", r.message)
         r = run("광주 북구 사는 엄마 보청기 돼?", *seongnam)
-        self.assertEqual(r.choices, ["경기도 성남시 기준", "광주광역시 북구(전남광주통합특별시 북구) 기준"])
-        self.assertEqual(run("전남 광주 사는 엄마 보청기 돼?", *seongnam).choices[1], "광주광역시(전남광주통합특별시) 기준")
+        self.assertEqual(r.choices, ["경기도 성남시", "광주광역시 북구"])
+        self.assertEqual(run("전남 광주 사는 엄마 보청기 돼?", *seongnam).choices[1], "광주광역시")
         self.assertEqual(run("광주광역시는 준다던데 여긴 왜 없어?", *seongnam).kind, "keep")   # 비교
         # 화면이 이미 그 광주이면 다시 묻지 않는다
         self.assertEqual(run("광주 사는데 화장 비용 지원 있어?", "경기도", "광주시").kind, "keep")
         self.assertEqual(run("광주 사는데 보청기 돼?", "전남광주통합특별시", "북구").kind, "keep")
         # 되묻기 버튼의 글을 그대로 답으로 받아도 그 지역으로 읽힌다
-        for answer, want in (("광주광역시(전남광주통합특별시) 기준", ("전남광주통합특별시", None)),
+        for answer, want in (("광주광역시", ("전남광주통합특별시", None)),
+                             ("광주광역시 북구", ("전남광주통합특별시", "북구")),
+                             ("광주광역시(전남광주통합특별시) 기준", ("전남광주통합특별시", None)),   # 예전 버튼 글
                              ("광주광역시 북구(전남광주통합특별시 북구) 기준", ("전남광주통합특별시", "북구")),
                              ("경기도 광주시", ("경기도", "광주시"))):
             with self.subTest(answer=answer):
@@ -135,7 +137,7 @@ class ResolveTests(unittest.TestCase):
     def test_place_not_in_the_list_is_not_silently_replaced(self):
         # "분당구"처럼 지역 꼴인데 목록에 없는 말은 '확인하지 못한 지역'으로 남긴다.
         r = run("분당구에 사는데 보청기 돼?", "강원", "강릉시")
-        self.assertEqual((r.kind, r.unknown_places, r.choices), ("ask", ["분당구"], ["강원특별자치도 강릉시 기준"]))
+        self.assertEqual((r.kind, r.unknown_places, r.choices), ("ask", ["분당구"], ["강원특별자치도 강릉시"]))
         self.assertIn(CLARIFY_MARK, r.message)                                  # 화면 지역으로 대신하지 않고 묻는다
         r = run("분당구에 사는데 보청기 돼?")
         self.assertEqual((r.kind, r.choices), ("ask", []))
@@ -189,3 +191,27 @@ class ResolveTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EasyWordingTests(unittest.TestCase):
+    """2026-11-29 어르신이 읽기 쉬운 되묻기 문구로 바꾼 뒤에도 예전·새 문구를 모두 '지역을 물은 차례'로 알아보는지."""
+
+    def test_old_and_new_clarify_marks(self):
+        from src.retrieval.region_mentions import asked_region
+        self.assertTrue(asked_region("화면에서 고르신 지역은 강원특별자치도 강릉시인데 … 어느 지역 기준으로 찾아 드릴까요?"))
+        self.assertTrue(asked_region("지금 고르신 곳은 강원특별자치도 강릉시예요. … 어느 곳 것을 찾아 드릴까요?"))
+        self.assertFalse(asked_region("횡성군에 식사 배달 사업이 있어요."))
+
+    def test_new_message_round_trip_keeps_the_choice(self):
+        from src.retrieval.region_mentions import confirmed_from_history
+        ask = run("횡성 엄마가 밥을 못 챙겨 드세요", "강원", "강릉시")
+        self.assertIn("지금 고르신 곳은 강원특별자치도 강릉시예요. 말씀하신 곳은 강원특별자치도 횡성군이에요.", ask.message)
+        history = [{"role": "user", "content": "횡성 엄마가 밥을 못 챙겨 드세요"}, {"role": "assistant", "content": ask.message},
+                   {"role": "user", "content": ask.choices[1]}, {"role": "assistant", "content": "안내했어요."}]
+        self.assertEqual(confirmed_from_history(R.select_region("강원", "강릉시"), history, INDEX), HS)
+        # 화면 지역을 바꿨으면 예전 선택은 버린다 (새 문구에서도 화면 지역을 읽어 비교)
+        self.assertIsNone(confirmed_from_history(R.select_region("강원", "고성군"), history, INDEX))
+
+    def test_particles_follow_the_last_letter(self):
+        self.assertIn("말씀하신 곳은 강원특별자치도 횡성군이에요", run("횡성 사는 엄마 보청기 돼?", "강원", "강릉시").message)
+        self.assertIn("'고성군'은 여러 곳에 있어요", run("고성 사는 엄마 보청기 돼?").message)

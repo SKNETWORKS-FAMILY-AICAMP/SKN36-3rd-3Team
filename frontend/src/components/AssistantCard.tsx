@@ -13,6 +13,8 @@
  * - "소리로 듣기" 버튼: success·no_evidence·safety_response 답변 본문만 읽습니다(출처 목록·error 는 읽지 않음).
  */
 import type { ChatReply, ChatSource } from '../types/view'
+import { speechText } from '../lib/answerText'
+import AnswerText from './AnswerText'
 import PhoneButton from './PhoneButton'
 import SpeakButton from './SpeakButton'
 
@@ -66,8 +68,8 @@ export default function AssistantCard({ reply, headingRef }: Props) {
         <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold text-danger outline-none">
           🚨 먼저 안전이 중요해요
         </h2>
-        <p className="mt-2 text-lg font-semibold leading-relaxed">{reply.answer}</p>
-        <SpeakButton text={reply.answer} />
+        <AnswerText text={reply.answer} className="mt-2 font-semibold" />
+        <SpeakButton text={speechText(reply.answer)} />
         <div className="mt-4 flex flex-col gap-2">
           <PhoneButton contact={{ label: '긴급 구조', tel: '119' }} />
           <PhoneButton contact={{ label: '경찰', tel: '112' }} />
@@ -80,7 +82,9 @@ export default function AssistantCard({ reply, headingRef }: Props) {
   const isNoEvidence = reply.answerStatus === 'no_evidence'
   const isError = reply.answerStatus === 'error'
   const tone = isError ? 'border-danger/40 bg-danger-soft' : isNoEvidence ? 'border-accent/60 bg-accent-soft' : 'border-primary/40 bg-primary-soft'
-  const label = isError ? '답을 만들지 못했어요' : isNoEvidence ? '조금만 더 알려 주세요' : '답변'
+  // 되묻기(선택 버튼이 있는 답)는 Chat 이 선택 버튼 칸으로 따로 보여 준다. 이 카드의 no_evidence 는 못 찾았거나
+  // 판단이 어려운 경우라서, 사용자가 말을 덜 한 것처럼 들리는 '조금만 더 알려 주세요' 대신 아래 제목을 쓴다.
+  const label = isError ? '답을 만들지 못했어요' : isNoEvidence ? '확인이 더 필요해요' : '답변'
   const labelColor = isError ? 'text-danger' : isNoEvidence ? 'text-accent-dark' : 'text-primary-dark'
 
   return (
@@ -91,21 +95,25 @@ export default function AssistantCard({ reply, headingRef }: Props) {
           🤝 많이 힘드셨겠어요. 혼자 애쓰지 않으셔도 돼요. 아래 안내와 함께 129 상담도 받으실 수 있어요.
         </p>
       )}
-      <h2 ref={headingRef} tabIndex={-1} className={`text-sm font-semibold outline-none ${labelColor}`}>
+      <h2 ref={headingRef} tabIndex={-1} className={`text-base font-bold outline-none ${labelColor}`}>
         {label}
       </h2>
-      <p className="mt-2 whitespace-pre-line text-lg leading-relaxed">{reply.answer}</p>
-      {!isError && <SpeakButton text={reply.answer} />}
+      <AnswerText text={reply.answer} className="mt-2" />
+      {!isError && <SpeakButton text={speechText(reply.answer)} />}
 
       {reply.sources.length > 0 && (
         <div className="mt-4">
-          <p className="text-base font-bold">참고한 자료 {reply.sources.length}개</p>
-          <p className="mt-0.5 text-sm text-muted">자동으로 찾은 자료라 꼭 확인이 필요해요. 신청 자격은 기관에서 확인해 주세요.</p>
-          <ul className="mt-2 flex flex-col gap-2">
-            {reply.sources.map((s, i) => (
-              <SourceItem key={`${s.parentId ?? s.title}-${i}`} source={s} />
-            ))}
-          </ul>
+          <p className="text-base font-semibold text-ink">받을 수 있는지는 주민센터에서 꼭 확인해 주세요.</p>
+          <details className="mt-2 rounded-button border border-line bg-surface">
+            <summary className="flex min-h-12 cursor-pointer items-center px-4 text-base font-bold text-primary-dark">
+              참고한 자료 {reply.sources.length}개 보기
+            </summary>
+            <ul className="flex flex-col gap-2 px-3 pb-3">
+              {reply.sources.map((s, i) => (
+                <SourceItem key={`${s.parentId ?? s.title}-${i}`} source={s} />
+              ))}
+            </ul>
+          </details>
         </div>
       )}
     </section>

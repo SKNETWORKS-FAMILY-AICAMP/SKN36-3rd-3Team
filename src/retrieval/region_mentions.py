@@ -28,7 +28,14 @@ from typing import Iterable
 from . import region_rules as R
 
 # 앞 대화의 이 문구가 있으면 사용자가 지역을 골라 답하는 차례로 본다 (같은 지역 질문을 되풀이하지 않게).
-CLARIFY_MARK = "어느 지역 기준으로 찾아 드릴까요?"
+CLARIFY_MARK = "어느 곳 것을 찾아 드릴까요?"
+# 2026-11-29 어르신이 읽기 쉽게 문구를 바꿨다. 이전 대화에 남은 예전 문구도 계속 '지역을 물은 차례'로 알아본다.
+OLD_CLARIFY_MARKS = ("어느 지역 기준으로 찾아 드릴까요?",)
+
+
+def asked_region(text: str) -> bool:
+    """이 시스템 답변이 지역을 되물은 말인가 (새 문구·예전 문구 모두)."""
+    return any(mark in str(text) for mark in (CLARIFY_MARK, *OLD_CLARIFY_MARKS))
 _HERE = re.compile(r"여기|여긴|이곳|이 동네|우리 동네|이 지역|우리 지역|사는 곳")
 _CHANGE = re.compile(r"말고|아니고|아니라|대신|기준")   # 지역을 바꾸려는 말. 있으면 비교로 보지 않는다.
 _REFUSE = re.compile(r"말고|아니고|아니라|아니요|아뇨|아닌데|싫|없어요|모르")   # 지역을 묻는 말에 대한 거절·부정
@@ -42,7 +49,8 @@ _WEAK_AFTER = _STRONG_AFTER + ("이에요", "이야", "이고", "은", "는", "�
 _PLACE_LIKE = re.compile(r"(?<![가-힣])([가-힣]{2,6}(?:구|읍|면|동|시|군))(?=\s*(?:에서|에|인데|사는|살아|살고|산다|사시|계신|거주))")
 _NOT_PLACES = {"도시", "대도시", "소도시", "신도시", "광역시", "특별시", "지역구", "선거구", "관할구", "자치구", "시군구",
                "주민센터동", "아파트단지동"}
-_SCREEN_IN_MESSAGE = re.compile(r"화면에서 고르신 지역은 (.+?)인데")
+# 되물을 때의 화면 지역. 예전 문구("화면에서 고르신 지역은 …인데")와 새 문구("지금 고르신 곳은 …예요.") 모두 읽는다.
+_SCREEN_IN_MESSAGE = re.compile(r"화면에서 고르신 지역은 (.+?)인데|지금 고르신 곳은 (.+?)(?:이에요|예요)\.")
 _GYEONGGI_GWANGJU = re.compile(r"(?<![가-힣])(경기도|경기)\s*광주(시)?")
 _COMMON_WORD_STEMS = {"고성", "상주", "동해", "남해", "양산", "보성", "청도", "진도", "완도", "광주", "영광", "광명"}
 _SKIP_NAMES = {"광주시", "광주"}   # 경기도 광주시와 옛 광주광역시를 글자만으로 가를 수 없다. 이름표에는 넣지 않고 아래에서 따로 읽는다.
@@ -220,7 +228,7 @@ def _user_label(region: tuple[str, str | None], text: str) -> str:
     ('광주광역시(전남광주통합특별시)'). 이 글을 그대로 답으로 받아도 같은 지역으로 읽힌다."""
     sido, sigungu = region
     if sido == GWANGJU_METRO and "광주" in text and (sigungu is None or sigungu in _GWANGJU_GU):
-        return f"광주광역시({GWANGJU_METRO})" if sigungu is None else f"광주광역시 {sigungu}({GWANGJU_METRO} {sigungu})"
+        return "광주광역시" if sigungu is None else f"광주광역시 {sigungu}"   # 어르신께 어려운 통합시 이름은 보이지 않는다
     return _label(region)
 
 
@@ -235,9 +243,9 @@ def confirmed_from_history(screen: R.RegionSelection, history: list[dict], index
     screen_label = _label((screen.sido, screen.sigungu))
     for i, turn in enumerate(history[:-1]):
         nxt = history[i + 1]
-        if turn.get("role") == "assistant" and CLARIFY_MARK in _content(turn) and nxt.get("role") == "user":
+        if turn.get("role") == "assistant" and asked_region(_content(turn)) and nxt.get("role") == "user":
             asked_with = _SCREEN_IN_MESSAGE.search(_content(turn))
-            if asked_with and asked_with.group(1) != screen_label:
+            if asked_with and (asked_with.group(1) or asked_with.group(2)) != screen_label:
                 continue   # 물을 때의 화면 지역과 지금 화면 지역이 다르다. 사용자가 화면에서 지역을 바꾼 것으로 본다.
             r = resolve(screen, _content(nxt), index, answering_region_question=True)
             if r.kind != "ask" and r.mentioned:
@@ -260,9 +268,9 @@ def resolve(screen: R.RegionSelection, text: str, index: RegionIndex, *, answeri
     if unknown and not answering_region_question and not any(m.options for m in mentions):
         # 목록에 없는 곳을 말했고 시군구는 알아보지 못했다 ("분당구에 사는데", "강원도 주문진읍에 사는데").
         # 화면 지역이나 시도만으로 대신 검색하면 엉뚱한 곳을 안내할 수 있어 묻는다.
-        choices = [f"{_label((screen.sido, screen.sigungu))} 기준"] if screen.sido else []
-        r = _ask(screen, f"말씀하신 '{unknown[0]}'{_josa(unknown[0], '을', '를')} 지금 자료의 지역 목록에서 찾지 못했어요. "
-                         f"시·군·구 이름(예: ○○시, ○○군)으로 알려 주시겠어요? {CLARIFY_MARK}", choices, [])
+        choices = [_label((screen.sido, screen.sigungu))] if screen.sido else []
+        r = _ask(screen, f"'{unknown[0]}'{_josa(unknown[0], '은', '는')} 찾지 못했어요. "
+                         f"사시는 시나 군 이름(예: 성남시)으로 말씀해 주세요. {CLARIFY_MARK}", choices, [])
         r.unknown_places = unknown
         return r
     if not mentions:
@@ -314,10 +322,10 @@ def resolve(screen: R.RegionSelection, text: str, index: RegionIndex, *, answeri
 
     if ambiguous:
         name, opts = ambiguous[0]
-        return _ask(screen, f"말씀하신 '{name}'{_josa(name, '이', '가')} 여러 곳에 있어요. {CLARIFY_MARK}",
+        return _ask(screen, f"'{name}'{_josa(name, '은', '는')} 여러 곳에 있어요. {CLARIFY_MARK}",
                     [_user_label(o, text) for o in opts], mentioned)
     if len(regions) > 1:
-        return _ask(screen, f"말씀에 여러 지역이 나와요. {CLARIFY_MARK}", [_label(r) for r in regions], mentioned)
+        return _ask(screen, f"말씀에 여러 곳이 나와요. {CLARIFY_MARK}", [_label(r) for r in regions], mentioned)
 
     sido, sigungu = regions[0]
     same_sido = screen.sido == sido
@@ -333,5 +341,6 @@ def resolve(screen: R.RegionSelection, text: str, index: RegionIndex, *, answeri
         return Resolution("keep", screen, mentioned=mentioned, compared=[(sido, sigungu)])
     screen_label = _label((screen.sido, screen.sigungu))
     said_label = _user_label((sido, sigungu), text)
-    return _ask(screen, f"화면에서 고르신 지역은 {screen_label}인데, 말씀에는 {said_label}{_josa(said_label, '이', '가')} 나와요. {CLARIFY_MARK}",
-                [f"{screen_label} 기준", f"{said_label} 기준"], mentioned)
+    return _ask(screen, f"지금 고르신 곳은 {screen_label}{_josa(screen_label, '이에요', '예요')}. "
+                        f"말씀하신 곳은 {said_label}{_josa(said_label, '이에요', '예요')}. {CLARIFY_MARK}",
+                [screen_label, said_label], mentioned)

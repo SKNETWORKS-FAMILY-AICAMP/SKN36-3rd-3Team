@@ -317,8 +317,8 @@ class QuestionRegionTests(unittest.TestCase):
         self.assertEqual(error["kind"], "region_conflict")
         self.assertEqual(V.route_after_grouped_retrieval(out), "region_clarify")
         answer = V.region_clarify_node(out)
-        self.assertIn("어느 지역 기준으로 찾아 드릴까요?", answer["answer"])
-        self.assertEqual([c["label"] for c in answer["choices"]], ["강원특별자치도 강릉시 기준", "강원특별자치도 횡성군 기준"])
+        self.assertIn("어느 곳 것을 찾아 드릴까요?", answer["answer"])
+        self.assertEqual([c["label"] for c in answer["choices"]], ["강원특별자치도 강릉시", "강원특별자치도 횡성군"])
 
     def test_answer_to_the_region_question_is_used(self):
         history = [{"role": "user", "content": "횡성 엄마가 밥을 못 챙겨 드세요."},
@@ -383,8 +383,8 @@ class QuestionRegionTests(unittest.TestCase):
         out, search = self.run_node(REGION_GN, "분당구에 사는데 보청기 돼?")
         self.assertEqual(search.calls, [])
         answer = V.region_clarify_node(out)
-        self.assertIn("'분당구'를 지금 자료의 지역 목록에서 찾지 못했어요", answer["answer"])
-        self.assertEqual([c["label"] for c in answer["choices"]], ["강원특별자치도 강릉시 기준"])
+        self.assertIn("'분당구'는 찾지 못했어요", answer["answer"])
+        self.assertEqual([c["label"] for c in answer["choices"]], ["강원특별자치도 강릉시"])
 
     def test_comparison_keeps_screen_and_is_told_to_answer_step(self):
         out, search = self.run_node(REGION_GN, "횡성은 밥 갖다준다던데 여긴 왜 없어?")

@@ -101,9 +101,9 @@ class NodeTests(unittest.TestCase):
         self.assertEqual(search.calls, [])
         self.assertEqual(V.route_after_grouped_retrieval(out), "region_clarify")
         answer = V.region_clarify_node(out)
-        self.assertIn("기록을 확인하지 못했어요", answer["answer"])
-        self.assertIn("어느 지역 기준으로 찾아 드릴까요?", answer["answer"])
-        self.assertEqual([c["label"] for c in answer["choices"]], ["강원특별자치도 횡성군 기준", "강원특별자치도 강릉시 기준"])
+        self.assertIn("다시 확인할게요", answer["answer"])
+        self.assertIn("어느 곳 것을 찾아 드릴까요?", answer["answer"])
+        self.assertEqual([c["label"] for c in answer["choices"]], ["강원특별자치도 횡성군", "강원특별자치도 강릉시"])
         self.assertEqual(CR.finish(state(None), out["retrieval_result"], session_id=SID, screen=GN),
                          ("clear", CR.record(SID, None, GN)))
 
@@ -117,22 +117,22 @@ class NodeTests(unittest.TestCase):
     def assert_asks_again(self, out, search, labels):
         self.assertEqual(search.calls, [])
         answer = V.region_clarify_node(out)
-        self.assertIn("기록을 확인하지 못했어요", answer["answer"])
+        self.assertIn("다시 확인할게요", answer["answer"])
         self.assertEqual([c["label"] for c in answer["choices"]], labels)
         self.assertIsNone(out["retrieval_result"]["conversation_region"]["region"])
 
     def test_lost_record_without_old_choice_asks_again(self):
         # 지역을 고른 대화까지 기록 창에서 밀려난 경우도 화면 지역으로 조용히 검색하지 않는다 (Codex 지적 1).
         out, search = run_node("그럼 신청은 어디서 해?", [], state(None))
-        self.assert_asks_again(out, search, ["강원특별자치도 강릉시 기준"])
-        self.assertIn("다른 지역이면", V.region_clarify_node(out)["answer"])
+        self.assert_asks_again(out, search, ["강원특별자치도 강릉시"])
+        self.assertIn("다른 곳이면", V.region_clarify_node(out)["answer"])
 
     def test_session_only_record_is_not_accepted_as_empty(self):
         # {session_id} 만 보내면 '고른 지역 없음'으로 통과시키지 않는다 (Codex 지적 2).
         conv = state({"session_id": SID})
         self.assertEqual(conv["reason"], "invalid")
         out, search = run_node("그럼 신청은 어디서 해?", [], conv)
-        self.assert_asks_again(out, search, ["강원특별자치도 강릉시 기준"])
+        self.assert_asks_again(out, search, ["강원특별자치도 강릉시"])
 
     def test_empty_record_with_bad_screen_is_not_accepted(self):
         self.assertEqual(state({**CR.record(SID, None, GN), "screen_kind": "region", "screen_sigungu": None})["reason"], "invalid")
@@ -140,7 +140,7 @@ class NodeTests(unittest.TestCase):
     def test_stored_sigungu_missing_from_data_asks_again(self):
         # 데이터에 없는 시군구 기록은 버리고 화면 지역으로 검색하지 않는다 (Codex 지적 3).
         out, search = run_node("신청은 어디서 해?", [], state(CR.record(SID, ("강원특별자치도", "없는군"), GN)))
-        self.assert_asks_again(out, search, ["강원특별자치도 강릉시 기준"])
+        self.assert_asks_again(out, search, ["강원특별자치도 강릉시"])
 
     def test_lost_record_but_region_said_in_question_is_used(self):
         # 기록을 확인 못 해도 이번 질문에 지역을 직접 말했으면 묻지 않고 그 말대로 정한다.
