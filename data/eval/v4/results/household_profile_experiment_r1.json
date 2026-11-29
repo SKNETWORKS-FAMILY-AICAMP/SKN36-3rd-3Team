@@ -1,0 +1,1515 @@
+{
+ "note": "검색만, LLM 없음. 지역 정책 묶음 안 정책 단위 순위. 평가 문항은 개발에 쓴 문항이라 독립 검증 아님.",
+ "profiles": {
+  "P1": "혼자 사는 80대 어르신",
+  "P4": "혼자 사는 70대 어르신",
+  "P2": "70대 노인 부부 가구",
+  "P5": "70대 노인 부부 가구, 배우자 치매 걱정",
+  "P6": "손주를 키우는 70대 조손가정"
+ },
+ "control_profile": "혼자 사는 50대",
+ "summary": {
+  "프로필 대상(P1·P2·P4·P5)": {
+   "n": 35,
+   "A": {
+    "hit@1": 30,
+    "hit@3": 33,
+    "hit@5": 33
+   },
+   "B": {
+    "hit@1": 27,
+    "hit@3": 32,
+    "hit@5": 33
+   },
+   "C": {
+    "hit@1": 31,
+    "hit@3": 33,
+    "hit@5": 33
+   },
+   "D": {
+    "hit@1": 27,
+    "hit@3": 31,
+    "hit@5": 33
+   }
+  },
+  "그중 질문에 가구 말이 있던 것": {
+   "n": 10,
+   "A": {
+    "hit@1": 7,
+    "hit@3": 9,
+    "hit@5": 9
+   },
+   "B": {
+    "hit@1": 7,
+    "hit@3": 8,
+    "hit@5": 9
+   },
+   "C": {
+    "hit@1": 8,
+    "hit@3": 9,
+    "hit@5": 9
+   },
+   "D": {
+    "hit@1": 7,
+    "hit@3": 7,
+    "hit@5": 9
+   }
+  },
+  "대조군 P3(붙이면 안 되는 경우)": {
+   "n": 18,
+   "A": {
+    "hit@1": 14,
+    "hit@3": 18,
+    "hit@5": 18
+   },
+   "B": {
+    "hit@1": 13,
+    "hit@3": 17,
+    "hit@5": 18
+   },
+   "C": {
+    "hit@1": 15,
+    "hit@3": 18,
+    "hit@5": 18
+   },
+   "D": {
+    "hit@1": 13,
+    "hit@3": 17,
+    "hit@5": 18
+   }
+  }
+ },
+ "rows": [
+  {
+   "qid": "L003",
+   "persona": "P1",
+   "question": "혼자 사는데 밥 챙겨 먹기가 힘들어. 밥 갖다주는 데 없나?",
+   "stripped": "밥 챙겨 먹기가 힘들어. 밥 갖다주는 데 없나?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L004",
+   "persona": "P4",
+   "question": "다리가 아파서 밥을 못 해 먹어. 도시락 같은 거 갖다주는 데 있어?",
+   "stripped": "다리가 아파서 밥을 못 해 먹어. 도시락 같은 거 갖다주는 데 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L005",
+   "persona": "P3",
+   "question": "태백에 혼자 계신 엄마가 끼니를 자주 거르세요. 식사 챙겨 주는 서비스가 있을까요?",
+   "stripped": "태백에 혼자 계신 엄마가 끼니를 자주 거르세요. 식사 챙겨 주는 서비스가 있을까요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L009",
+   "persona": "P1",
+   "question": "보일러가 고장 나서 따뜻한 물이 안 나와. 고칠 돈이 없는데 도와주는 데 있나?",
+   "stripped": "보일러가 고장 나서 따뜻한 물이 안 나와. 고칠 돈이 없는데 도와주는 데 있나?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L010",
+   "persona": "P4",
+   "question": "보일러가 오래돼서 온수가 안 나와요. 수리비 지원받을 수 있어요?",
+   "stripped": "보일러가 오래돼서 온수가 안 나와요. 수리비 지원받을 수 있어요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L013",
+   "persona": "P2",
+   "question": "기름값이 비싸서 겨울에 보일러를 못 틀어. 난방비 보태주는 거 있나?",
+   "stripped": "기름값이 비싸서 겨울에 보일러를 못 틀어. 난방비 보태주는 거 있나?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L014",
+   "persona": "P1",
+   "question": "겨울에 난방비가 너무 많이 나와서 걱정이야. 지원받을 수 있는 게 있어?",
+   "stripped": "겨울에 난방비가 너무 많이 나와서 걱정이야. 지원받을 수 있는 게 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L017",
+   "persona": "P2",
+   "question": "영감이 귀가 어두워서 보청기를 해야 하는데 너무 비싸. 보태주는 거 있어?",
+   "stripped": "귀가 어두워서 보청기를 해야 하는데 너무 비싸. 보태주는 거 있어?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L018",
+   "persona": "P2",
+   "question": "귀가 안 들려서 보청기 맞추고 싶은데 지원 있나?",
+   "stripped": "귀가 안 들려서 보청기 맞추고 싶은데 지원 있나?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L021",
+   "persona": "P1",
+   "question": "목욕탕 한번 가고 싶은데 돈이 아까워. 목욕비 주는 거 있다던데?",
+   "stripped": "목욕탕 한번 가고 싶은데 돈이 아까워. 목욕비 주는 거 있다던데?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L022",
+   "persona": "P1",
+   "question": "머리도 깎고 목욕도 하고 싶은데 지원해 주는 거 있나?",
+   "stripped": "머리도 깎고 목욕도 하고 싶은데 지원해 주는 거 있나?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L023",
+   "persona": "P4",
+   "question": "머리 깎을 돈이 없어. 이발비 도와주는 거 있어?",
+   "stripped": "머리 깎을 돈이 없어. 이발비 도와주는 거 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L026",
+   "persona": "P1",
+   "question": "기초수급자인데 수도요금 깎아주는 거 있어?",
+   "stripped": "기초수급자인데 수도요금 깎아주는 거 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L027",
+   "persona": "P4",
+   "question": "수급자는 수도세 감면된다던데 맞아?",
+   "stripped": "수급자는 수도세 감면된다던데 맞아?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L030",
+   "persona": "P1",
+   "question": "혼자 살아서 며칠씩 말 한마디 못 해. 안부라도 물어봐 주는 데 있나?",
+   "stripped": "며칠씩 말 한마디 못 해. 안부라도 물어봐 주는 데 있나?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L033",
+   "persona": "P1",
+   "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+   "stripped": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L036",
+   "persona": "P2",
+   "question": "백내장 수술을 해야 한다는데 수술비가 걱정이야. 지원되는 거 있어?",
+   "stripped": "백내장 수술을 해야 한다는데 수술비가 걱정이야. 지원되는 거 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L039",
+   "persona": "P5",
+   "question": "집사람이 자꾸 깜빡해서 치매 검사를 받게 하고 싶은데 검사비 지원 있어?",
+   "stripped": "자꾸 깜빡해서 치매 검사를 받게 하고 싶은데 검사비 지원 있어?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L041",
+   "persona": "P4",
+   "question": "혼자서는 큰 병원 가기가 힘들어. 같이 가주는 사람 있으면 좋겠는데",
+   "stripped": "혼자서는 큰 병원 가기가 힘들어. 같이 가주는 사람 있으면 좋겠는데",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L044",
+   "persona": "P2",
+   "question": "지붕이 새서 비 오면 물이 떨어져. 고쳐주는 데 있어?",
+   "stripped": "지붕이 새서 비 오면 물이 떨어져. 고쳐주는 데 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L046",
+   "persona": "P3",
+   "question": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "stripped": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L047",
+   "persona": "P3",
+   "question": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "stripped": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "L049",
+   "persona": "P4",
+   "question": "걸을 때 자꾸 휘청거려서 밀고 다니는 보행기가 있으면 좋겠어",
+   "stripped": "걸을 때 자꾸 휘청거려서 밀고 다니는 보행기가 있으면 좋겠어",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V001",
+   "persona": "P4",
+   "question": "혼자 사는데 밥 갖다주는 데 없나?",
+   "stripped": "밥 갖다주는 데 없나?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V002",
+   "persona": "P3",
+   "question": "혼자 사는 노인인데 식사 배달 지원 있나요?",
+   "stripped": "노인인데 식사 배달 지원 있나요?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V003",
+   "persona": "P3",
+   "question": "횡성에 혼자 계신 아버지, 도시락 배달 되나요?",
+   "stripped": "횡성에 혼자 계신 아버지, 도시락 배달 되나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V011",
+   "persona": "P1",
+   "question": "보일러가 낡아서 더운물이 안 나와. 고쳐 주는 데 있나?",
+   "stripped": "보일러가 낡아서 더운물이 안 나와. 고쳐 주는 데 있나?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V012",
+   "persona": "P3",
+   "question": "보일러가 낡아 온수가 안 나와요. 수리 지원 있나요?",
+   "stripped": "보일러가 낡아 온수가 안 나와요. 수리 지원 있나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V013",
+   "persona": "P3",
+   "question": "태백 아버지 댁 보일러가 낡아 온수가 안 나와요. 수리 지원 되나요?",
+   "stripped": "태백 아버지 댁 보일러가 낡아 온수가 안 나와요. 수리 지원 되나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V014",
+   "persona": "P4",
+   "question": "보일러가 낡아 온수가 안 나와요. 내 집이고 기초연금만 받아요. 수리 지원 돼요?",
+   "stripped": "보일러가 낡아 온수가 안 나와요. 내 집이고 기초연금만 받아요. 수리 지원 돼요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V021",
+   "persona": "P4",
+   "question": "혼자 살아. 가끔 들여다봐 주는 데 없나?",
+   "stripped": "가끔 들여다봐 주는 데 없나?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "C": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   }
+  },
+  {
+   "qid": "V022",
+   "persona": "P3",
+   "question": "혼자 사는데 안부 확인해 주는 데 있나요?",
+   "stripped": "안부 확인해 주는 데 있나요?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V023",
+   "persona": "P3",
+   "question": "강북구에 혼자 사시는 어머니, 안부 확인해 주는 데 있나요?",
+   "stripped": "강북구에 혼자 사시는 어머니, 안부 확인해 주는 데 있나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "V025",
+   "persona": "P1",
+   "question": "혼자 사는 노인이면 다 음료 갖다준다던데 맞아?",
+   "stripped": "노인이면 다 음료 갖다준다던데 맞아?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F001",
+   "persona": "P1",
+   "question": "무릎 연골이 다 닳아서 수술하라는데 수술비가 겁나.",
+   "stripped": "무릎 연골이 다 닳아서 수술하라는데 수술비가 겁나.",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F003",
+   "persona": "P3",
+   "question": "아버지가 다음 달에 무릎 인공관절 수술을 받으세요. 수술 끝나고 나서 비용 지원 신청해도 되나요?",
+   "stripped": "아버지가 다음 달에 무릎 인공관절 수술을 받으세요. 수술 끝나고 나서 비용 지원 신청해도 되나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F005",
+   "persona": "P2",
+   "question": "영감이 대상포진 주사를 맞아야 한다는데 비싸다던데, 지원 좀 받을 수 있나?",
+   "stripped": "대상포진 주사를 맞아야 한다는데 비싸다던데, 지원 좀 받을 수 있나?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F008",
+   "persona": "P4",
+   "question": "용돈이라도 벌게 일을 좀 하고 싶은데 어디 알아볼 데 있어?",
+   "stripped": "용돈이라도 벌게 일을 좀 하고 싶은데 어디 알아볼 데 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F011",
+   "persona": "P4",
+   "question": "병원 다니느라 버스를 자주 타는데 차비가 부담돼. 노인 교통비 지원 같은 거 있어?",
+   "stripped": "병원 다니느라 버스를 자주 타는데 차비가 부담돼. 노인 교통비 지원 같은 거 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F013",
+   "persona": "P2",
+   "question": "거창 사는데, 노인 버스비 지원되는 거 있어?",
+   "stripped": "거창 사는데, 노인 버스비 지원되는 거 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "C": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": false,
+    "hit@5": false
+   }
+  },
+  {
+   "qid": "F014",
+   "persona": "P3",
+   "question": "어머니가 중풍으로 누워 지내셔서 기저귀 값이 만만치 않아요. 지원받을 수 있는 게 있을까요?",
+   "stripped": "어머니가 중풍으로 누워 지내셔서 기저귀 값이 만만치 않아요. 지원받을 수 있는 게 있을까요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F016",
+   "persona": "P2",
+   "question": "영감이 요실금이 있어서 기저귀를 늘 차야 하는데, 그거 지원되는 데 있어?",
+   "stripped": "요실금이 있어서 기저귀를 늘 차야 하는데, 그거 지원되는 데 있어?",
+   "had_household_words": true,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F017",
+   "persona": "P4",
+   "question": "혼자 사는데 밤에 갑자기 쓰러지기라도 하면 아무도 모를까 봐 걱정이야.",
+   "stripped": "밤에 갑자기 쓰러지기라도 하면 아무도 모를까 봐 걱정이야.",
+   "had_household_words": true,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "F019",
+   "persona": "P3",
+   "question": "시골에 혼자 계신 아버지가 걱정돼서요. 집에 응급 버튼 같은 걸 달아 줄 수 있나요?",
+   "stripped": "시골에 혼자 계신 아버지가 걱정돼서요. 집에 응급 버튼 같은 걸 달아 줄 수 있나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G001",
+   "persona": "P2",
+   "question": "6·25 때 참전했는데, 구청이나 나라에서 나오는 수당이 있나?",
+   "stripped": "6·25 때 참전했는데, 구청이나 나라에서 나오는 수당이 있나?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G003",
+   "persona": "P3",
+   "question": "아버지가 6·25 참전용사셨는데 작년에 돌아가셨어요. 어머니가 받으실 수 있는 수당이 있나요?",
+   "stripped": "아버지가 6·25 참전용사셨는데 작년에 돌아가셨어요. 어머니가 받으실 수 있는 수당이 있나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G005",
+   "persona": "P1",
+   "question": "올해 여든둘인데, 장수수당 같은 거 받을 수 있어?",
+   "stripped": "올해 여든둘인데, 장수수당 같은 거 받을 수 있어?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G006",
+   "persona": "P3",
+   "question": "아버지가 올해 아흔이 넘으셨는데 장수수당 같은 거 나오나요?",
+   "stripped": "아버지가 올해 아흔이 넘으셨는데 장수수당 같은 거 나오나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G009",
+   "persona": "P3",
+   "question": "어머니가 내년이면 백 살이 되시는데, 축하금 같은 게 있나요?",
+   "stripped": "어머니가 내년이면 백 살이 되시는데, 축하금 같은 게 있나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": false,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G010",
+   "persona": "P4",
+   "question": "의료급여 받고 사는데, 나이 들어서 건강검진 한 번 제대로 받아 보고 싶어.",
+   "stripped": "의료급여 받고 사는데, 나이 들어서 건강검진 한 번 제대로 받아 보고 싶어.",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G012",
+   "persona": "P3",
+   "question": "어머니가 의료급여를 받으시는데 건강검진을 무료로 받으실 수 있나요?",
+   "stripped": "어머니가 의료급여를 받으시는데 건강검진을 무료로 받으실 수 있나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G014",
+   "persona": "P3",
+   "question": "부모님이 돌아가시면 화장으로 모시려고 하는데, 화장 비용 지원이 있나요?",
+   "stripped": "부모님이 돌아가시면 화장으로 모시려고 하는데, 화장 비용 지원이 있나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  },
+  {
+   "qid": "G016",
+   "persona": "P3",
+   "question": "혼자 사시던 삼촌이 돌아가셨는데, 장례를 치를 가족이 없어요. 도움받을 수 있나요?",
+   "stripped": "혼자 사시던 삼촌이 돌아가셨는데, 장례를 치를 가족이 없어요. 도움받을 수 있나요?",
+   "had_household_words": false,
+   "A": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "B": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "C": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   },
+   "D": {
+    "hit@1": true,
+    "hit@3": true,
+    "hit@5": true
+   }
+  }
+ ]
+}
