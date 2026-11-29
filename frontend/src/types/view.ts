@@ -133,6 +133,14 @@ export type PolicyDetail = {
   endDate: string | null
   sources: GuidelineItem[]
   referenceCandidates: GuidelineItem[]
+  /** 4차: 적용 지역 키('시도|시군구'). 비어 있으면 적용 지역을 모르는 것이지 '전국 공통'이 아님 */
+  appliesTo: string[]
+  /** 4차: 적용 지역 판정 상태 (confirmed / candidate / unknown 등). 확정이 아니면 화면이 '기관에 확인'을 붙임 */
+  scopeStatus: string | null
+  /** 4차: 등록된 시도 (적용 지역은 확인되지 않음) */
+  registeredSido: string | null
+  /** 4차: 본문을 다 불러오지 못해 원문 칸을 비운 경우. '신청 방법 없음'으로 보이면 안 됨 */
+  bodyIncomplete: boolean
 }
 
 /** 좌표 → 행정구역 변환 결과 (서버가 카카오 로컬 API로 변환, 계약 §8.5 초안). 현재 위치일 뿐 거주지가 아닐 수 있음 */
