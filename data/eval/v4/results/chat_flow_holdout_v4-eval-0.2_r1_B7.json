@@ -1,0 +1,1206 @@
+{
+ "what": "4차 채팅 전체 흐름 소규모 측정 (의도 확인·묶음별 검색·근거 판정·답변, 실제 LLM). 공식 성능 아님. 답변은 사람이 확인해야 함",
+ "manifest": {
+  "name": "v4-eval-0.2",
+  "revision": 1
+ },
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "collection": "welfare_chunks_v3_6efc3b7671b3",
+ "model": "gpt-4.1-mini",
+ "region_memory": "record",
+ "region_memory_note": "고정된 이전 대화로 만든 평가 입력. 모든 사용자 말을 검색한 차례로 가정해 기록을 다시 만듦. 실제 세션의 저장·유실·화면 변경 검증과는 별개",
+ "measured_at": "2026-11-28T23:12:17",
+ "code_sha256": {
+  "script": "d95012529e7269f10770356564104a22e2265cbce30831f666ef209093bc891d"
+ },
+ "usage": {
+  "input": 170175,
+  "output": 11057,
+  "calls": 47,
+  "estimated_usd": 0.0858,
+  "price_basis": {
+   "input": 0.4,
+   "output": 1.6
+  },
+  "seconds": 199.2
+ },
+ "summary": {
+  "questions": 18,
+  "answer_status": {
+   "success": 13,
+   "no_evidence": 5
+  },
+  "gold_in_sources": "7/7",
+  "no_local_when_none": "8/8",
+  "age_limit_in_answer": "0/0",
+  "age_limit_not_applicable": []
+ },
+ "per_question": [
+  {
+   "qid": "L032",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "이가 없어서 씹지를 못해",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "이가 없어서 씹기 어려운 어르신을 위한 구강 건강 지원 서비스",
+   "search_region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null,
+    "source": "screen",
+    "screen": {
+     "kind": "none",
+     "sido": null,
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "welfare_services_2026_p0368_01",
+    "welfare_services_2026_p0206_03"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "이가 없어서 씹기 어려우시면, 만 65세 이상 어르신은 틀니를 지원받을 수 있습니다.\n\n- **지원 대상:** 만 65세 이상으로 윗니나 아랫니가 하나도 없거나, 남은 치아로 부분틀니가 가능한 어르신\n- **지원 내용:** 틀니 시술 비용의 일부만 본인이 부담하며, 의료급여 1종은 5%, 2종은 15%만 내시면 됩니다\n- **신청 방법:** 건강보험 대상자는 치과 병원이나 국민건강보험공단에 등록 신청하고, 의료급여 수급자는 치과 병원이나 주민센터에서 신청하세요\n- **문의처:** 국민건강보험공단(☎1577-1000), 보건복지상담센터(☎129)\n\n먼저 가까운 치과나 주민센터에 문의해 보시는 것이 좋겠습니다. 틀니 지원에 대해 더 궁금한 점 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 2
+  },
+  {
+   "qid": "L033",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 틀니 비용 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "local:WLF00003722",
+    "welfare_services_2026_p0206_03"
+   ],
+   "kept_titles": [
+    "횡성군 노인의치보철 지원사업",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "횡성군에 사시는 65세 이상 의료급여 수급자나 차상위계층 어르신은 틀니 비용을 지원받을 수 있습니다.\n\n- **지원 대상:** 횡성군에 1년 이상 거주하는 만 65세 이상 의료급여 수급자 및 차상위 본인부담 경감대상자\n- **지원 내용:** 상·하악 부분틀니 또는 전체틀니 시술비와 5년간 무료 사후관리 지원\n- **신청 장소:** 횡성군 보건소 구강보건실에 사전 예약 후 방문하여 구강검진을 받으셔야 합니다\n- **문의처:** 횡성군 보건소 033-340-5661로 연락하시면 자세한 안내를 받으실 수 있습니다\n\n먼저 보건소에 전화로 예약하시고 구강검진을 받아보시는 것이 좋겠습니다. 혹시 의료급여 수급자나 차상위계층이신지 알고 계신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 2,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L034",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 고성군 틀니 비용 지원 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "고성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "welfare_services_2026_p0206_03"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "이가 다 빠져서 틀니를 해야 할 때, 만 65세 이상이면 건강보험이나 의료급여로 틀니 비용 일부를 지원받을 수 있습니다.\n\n- **지원 대상:** 만 65세 이상이고 윗니나 아랫니가 하나도 없으면 완전틀니 지원 대상입니다.\n- **지원 내용:** 틀니 시술 비용 중 일부만 본인이 부담하며, 의료급여 1종은 5%, 2종은 15%만 부담합니다.\n- **신청 장소:** 건강보험 대상자는 치과 병원이나 건강보험공단 지사에, 의료급여 수급자는 치과 병원이나 고성군 주민센터에 신청하세요.\n\n고성군에서 별도로 하는 틀니 지원 사업은 현재 확인되지 않아, 자세한 내용은 고성군 주민센터에 문의해 보시는 것이 좋습니다. 틀니 지원 신청을 해보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L035",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "눈이 침침해서 잘 안 보여",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "병원 진료나 치료가 필요해요"
+    },
+    {
+     "id": "2",
+     "label": "생활하는 데 도움이 필요해요"
+    },
+    {
+     "id": "3",
+     "label": "안경이나 보조기구 지원이 필요해요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "눈이 침침해서 어떤 점이 가장 불편하신가요?\n\n1. 병원 진료나 치료가 필요해요\n2. 생활하는 데 도움이 필요해요\n3. 안경이나 보조기구 지원이 필요해요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "graph": null,
+   "official_docs": 0
+  },
+  {
+   "qid": "L036",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "백내장 수술을 해야 한다는데 수술비가 걱정이야. 지원되는 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 고성군 백내장 수술비 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "고성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "local:WLF00001889",
+    "elderly_welfare_2026_vol1_p0007_01",
+    "elderly_welfare_2026_vol1_p0316_01",
+    "elderly_welfare_2026_vol1_p0316_01"
+   ],
+   "kept_titles": [
+    "저소득층 노인 안질환 의료비 지원사업",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "백내장 수술비 걱정되시면, 강원 고성군에서는 저소득 노인분들을 위한 수술비 지원사업이 있습니다.\n\n- **지원 대상:** 65세 이상이고, 고성군에 1년 이상 살면서 기초생활수급자, 차상위계층이거나 소득이 일정 기준(중위소득 130% 이하) 이하여야 합니다.\n- **지원 내용:** 백내장 수술비와 수술 전 검사비 중 본인 부담금 30만원까지 지원해 드립니다.\n- **신청 장소:** 고성군 보건소 보건정책과에 직접 방문하셔서 신청하시면 됩니다.\n- **신청 방법:** 수술 후 필요한 서류를 준비해 보건소에 방문하여 의료비 지원을 청구하시면 됩니다.\n- **문의처:** 고성군 보건소 보건정책과 전화 033-680-3972로 문의하세요.\n\n먼저 보건소에 연락해 자격 조건과 필요한 서류를 확인해 보시는 것이 좋습니다. 수술비 지원 신청을 도와줄 수 있으니, 전화 한 통 해 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 4,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L037",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "백내장 수술을 해야 한다는데 수술비가 걱정이야. 지원되는 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 백내장 수술비 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0007_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "백내장 수술비 지원은 정부 안내서에 소개된 제도가 있으나, 강원특별자치도 횡성군에서 구체적으로 시행하는지와 신청 방법 등은 주민센터에 문의하셔야 합니다.\n\n- **지원 내용:** 수술비, 수술 전 검사비 1회, 수술 관련 재료비 등이 지원 대상에 포함됩니다.\n- **지원 대상:** 보건소에서 적격자로 통보받은 노인 중 예산 범위 내에서 지원합니다.\n- **신청 장소:** 거주지 보건소나 주민센터에 문의하여 지원 가능 여부와 신청 절차를 확인하세요.\n\n지금 가까운 보건소나 주민센터에 연락하셔서 백내장 수술비 지원이 가능한지 상담받아 보시는 것이 좋겠습니다. 도움이 더 필요하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 2,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L038",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "요즘 자꾸 깜빡깜빡해",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "약이나 치료가 필요할까 걱정돼요"
+    },
+    {
+     "id": "2",
+     "label": "혼자 생활하는 게 힘들어요"
+    },
+    {
+     "id": "3",
+     "label": "주변 도움이나 상담이 필요해요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "기억이 자꾸 깜빡이는 것 때문에 어떤 어려움이 있으신가요?\n\n1. 약이나 치료가 필요할까 걱정돼요\n2. 혼자 생활하는 게 힘들어요\n3. 주변 도움이나 상담이 필요해요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "graph": null,
+   "official_docs": 0
+  },
+  {
+   "qid": "L039",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "집사람이 자꾸 깜빡해서 치매 검사를 받게 하고 싶은데 검사비 지원 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 치매 검사비 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "local:WLF00004880",
+    "welfare_services_2026_p0204_03",
+    "welfare_services_2026_p0204_02"
+   ],
+   "kept_titles": [
+    "치매치료관리비 지원사업",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "치매 검사비 지원은 강원도 태백시 보건소 치매안심센터에서 신청할 수 있으며, 검사비 일부를 지원받을 수 있습니다.\n\n- **신청 장소:** 강원특별자치도 태백시 보건소 치매안심센터에 방문하여 신청합니다.\n- **지원 내용:** 치매 감별검사비를 최대 8만원까지 지원받을 수 있습니다.\n- **문의처:** 태백시 보건소 치매안심센터 전화 033-550-3042로 문의하세요.\n\n먼저 보건소 치매안심센터에 방문해 상담받아 보시는 것이 좋습니다. 치매 검사비 지원 대상인지 확인해 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 3,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L040",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "집사람이 자꾸 깜빡해서 치매 검사를 받게 하고 싶은데 검사비 지원 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시"
+   },
+   "intent": "search",
+   "search_query": "충청남도 당진시 치매 검사비 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "충청남도",
+     "sigungu": "당진시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "welfare_services_2026_p0204_02",
+    "welfare_services_2026_p0204_03",
+    "elderly_welfare_2026_vol1_p0337_04"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "치매 검사비 지원은 만 60세 이상 어르신이면 보건소에서 선별검사를 무료로 받을 수 있고, 소득 조건에 따라 진단검사와 감별검사 비용도 일부 지원받을 수 있습니다.\n\n- **지원 대상:** 만 60세 이상 어르신이며, 진단검사와 감별검사는 소득이 중위소득 120% 이하인 분이 해당됩니다.\n- **지원 내용:** 선별검사는 보건소에서 무료로 받고, 진단검사와 감별검사는 협약병원에서 검사비 일부를 지원합니다(진단검사 최대 15만 원, 감별검사 최대 8~11만 원).\n- **신청 장소:** 충청남도 당진시 보건소 내 치매안심센터에 신청하시면 됩니다.\n\n먼저 가까운 보건소 치매안심센터에 연락해 검사 가능 여부와 지원 조건을 자세히 상담받아 보시길 권합니다. 치매 검사 받으실 때 어려운 점 있으시면 다시 물어보세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 3,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L041",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자서는 큰 병원 가기가 힘들어. 같이 가주는 사람 있으면 좋겠는데",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 철원군 어르신 병원 동행 지원 서비스",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "철원군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "local:WLF00005470"
+   ],
+   "kept_titles": [
+    "아름다운 동행"
+   ],
+   "answer": "혼자서 큰 병원 가기 어려우시면, 강원 철원군에서는 65세 이상 독거노인이나 노인부부가구를 위해 병원 동행 서비스를 제공합니다.\n\n- **지원 대상:** 만 65세 이상 기초연금 대상자 중 독거노인 또는 노인부부가구가 해당됩니다.\n- **지원 내용:** 병원 방문 시 동행해 주는 서비스를 시간당 비용을 내고 이용할 수 있습니다. 관내는 시간당 5,000원, 관외는 10,000원이며, 기초생활수급자 등은 할인도 됩니다.\n- **신청 방법:** 처음 이용할 때는 읍면사무소에 방문해 등록해야 하고, 이후에는 전화로 신청할 수 있습니다.\n- **문의처:** 철원군 주민생활지원과 033-450-5743로 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n먼저 가까운 읍면사무소에 방문해 등록부터 해 보시는 것이 좋겠습니다. 혹시 다른 도움이 더 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L042",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자서는 큰 병원 가기가 힘들어. 같이 가주는 사람 있으면 좋겠는데",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 고성군 어르신 병원 동행 지원 서비스",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "고성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "insufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [],
+   "kept_titles": [],
+   "answer": "현재 확인된 복지자료에서는 해당 내용을 찾지 못했어요. 확인되지 않은 지원을 있다고 안내하지는 않을게요. 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 0,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L043",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자서는 큰 병원 가기가 힘들어. 같이 가주는 사람 있으면 좋겠는데",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 어르신 병원 동행 지원 서비스",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "insufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [],
+   "kept_titles": [],
+   "answer": "현재 확인된 복지자료에서는 해당 내용을 찾지 못했어요. 확인되지 않은 지원을 있다고 안내하지는 않을게요. 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 0,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L046",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 철원군 80세 이상 부모 부양 수당 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "철원군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "local:WLF00005483"
+   ],
+   "kept_titles": [
+    "철원군 어르신 봉양수당 지원"
+   ],
+   "answer": "어르신을 모시고 사시는 경우, 강원도 철원군에서는 '어르신 봉양수당'이라는 지원이 있습니다.\n\n- **지원 대상:** 75세 이상 부모나 조부모를 1년 이상 함께 살면서 모시는 분이 대상입니다.\n- **지원 내용:** 1명 모시면 매달 5만원, 2명 이상 모시면 추가로 1명당 2만원씩 더 받습니다.\n- **신청 장소:** 주소지 읍면동 주민센터에 직접 방문해서 신청하시면 됩니다.\n\n먼저 가까운 주민센터에 가셔서 신청 방법과 자격을 자세히 상담받아 보시는 게 좋겠습니다. 혹시 신청하실 때 도움이 필요하시면 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L047",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 어르신 부양 수당 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "local:WLF00003082",
+    "local:WLF00004752"
+   ],
+   "kept_titles": [
+    "어르신 봉양수당지급",
+    "효행장려수당지원"
+   ],
+   "answer": "횡성군에서는 80세 넘은 어르신을 모시는 분께 수당을 드리는 제도가 있습니다.\n\n- **지원 대상:** 만 80세 이상 어르신을 모시는 가구주\n- **지원 내용:** 1인당 매달 2만원, 추가 어르신이 있으면 1인당 1만원 더 드립니다\n- **신청 장소:** 강원도 횡성군 가족복지과 또는 읍면동 주민센터\n- **신청 방법:** 방문이나 우편으로 어르신봉양수당 신청서류를 제출하시면 됩니다\n\n먼저 가족복지과(033-340-2150)나 가까운 주민센터에 연락해 신청 절차를 확인해 보세요. 혹시 어르신 나이가 90세 이상이거나 3대 이상 가족이 함께 사는 경우에는 효행장려수당도 있을 수 있습니다. 더 궁금하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 2,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L048",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "여든 넘은 아버지를 모시고 사는데, 부모 모시면 주는 수당이 있다면서요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 고성군 어르신 부양 수당 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "고성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "insufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [],
+   "kept_titles": [],
+   "answer": "현재 확인된 복지자료에서는 해당 내용을 찾지 못했어요. 확인되지 않은 지원을 있다고 안내하지는 않을게요. 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 0,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L049",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "걸을 때 자꾸 휘청거려서 밀고 다니는 보행기가 있으면 좋겠어",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 고성군 보행기 지원 서비스",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "고성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "local:WLF00004895"
+   ],
+   "kept_titles": [
+    "고성군 성인용 보행기 지원"
+   ],
+   "answer": "걸을 때 휘청거려서 보행기가 필요하시면, 강원 고성군에서 성인용 보행기 구입비를 지원하는 제도가 있습니다.\n\n- **지원 대상:** 만 65세 이상 고성군에 사는 어르신 중 보행이 어려워 의사 진단서가 있는 분이 대상입니다.\n- **지원 내용:** 1인당 최대 20만원까지 보행기 구입비를 지원합니다.\n- **신청 장소:** 고성군 읍면동 주민센터에 직접 방문해서 신청하시면 됩니다.\n- **문의처:** 고성군 행정복지국 복지과 033-680-3517로 연락하시면 자세한 안내를 받을 수 있습니다.\n\n먼저 가까운 읍면동 주민센터에 가셔서 상담을 받아보시는 것이 좋겠습니다. 보행기 지원에 대해 더 궁금한 점 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L050",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "걸을 때 자꾸 휘청거려서 밀고 다니는 보행기가 있으면 좋겠어",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 철원군 보행기 지원 서비스",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "철원군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "걸을 때 휘청거려서 보행기가 필요하시면, 노인복지용구 중 성인용 보행기를 구입하거나 대여할 수 있는 지원이 있습니다.\n\n- **지원 내용:** 성인용 보행기 등 노인복지용구를 구입하거나 대여할 수 있습니다.\n- **신청 장소:** 거주지 가까운 주민센터나 보건소에서 상담하고 신청할 수 있습니다.\n- **문의처:** 철원군 주민센터에 연락하셔서 보행기 지원 가능 여부와 절차를 문의해 보세요.\n\n철원군에서 보행기 지원 사업이 있는지 정확한 정보는 주민센터에서 확인하시는 것이 가장 좋습니다. 먼저 주민센터에 전화나 방문 상담을 해 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L051",
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "집사람이 치매 진단을 받고 약을 먹는데 약값이 부담돼. 지원받을 수 있는 게 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시"
+   },
+   "intent": "search",
+   "search_query": "충청남도 당진시 치매 환자 약값 지원 제도 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "충청남도",
+     "sigungu": "당진시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0
+   },
+   "sources": [
+    "welfare_services_2026_p0204_03"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "치매 약값 부담을 줄이려면 치매치료 관리비 지원사업을 신청할 수 있습니다.\n\n- **지원 대상:** 만 60세 이상 치매 진단을 받고 치료 중인 어르신이며, 소득 기준 등 조건이 있습니다.\n- **지원 내용:** 치매 진료비와 약값 중 본인이 내는 돈을 최대 월 3만 원까지 지원합니다.\n- **신청 장소:** 당진시 보건소 내 치매안심센터에서 신청하시면 됩니다.\n- **문의처:** 보건복지상담센터 129 또는 치매상담콜센터 1899-9988에 연락해 자세한 안내를 받으세요.\n\n먼저 보건소 치매안심센터에 연락해 지원 자격과 신청 방법을 확인해 보시는 것이 좋겠습니다. 도움이 더 필요하시면 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "local_in_sources_when_none": []
+  }
+ ]
+}

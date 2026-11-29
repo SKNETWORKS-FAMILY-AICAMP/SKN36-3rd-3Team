@@ -27,7 +27,7 @@ from pathlib import Path
 
 SIDO_ALIAS = {"전라남도": "전남광주통합특별시", "광주광역시": "전남광주통합특별시"}
 ENUMS = {
-    "split": {"tune", "holdout"}, "style": {"bare", "context"}, "eval_type": {"behavior", "retrieval"},
+    "split": {"tune", "holdout", "final"}, "style": {"bare", "context"}, "eval_type": {"behavior", "retrieval"},
     "confidence": {"high", "medium"},
 }
 REGION_KINDS = {"region", "sido_only", "none"}
@@ -40,6 +40,41 @@ ID_SETS = ("local_policy_ids", "distractor_ids", "must_not_ids", "region_unverif
 GOLD_SETS = ("local_policy_ids", "region_unverified_policy_ids", "national_section_ids")   # 근거 인용이 필요한 정답
 RETRIEVAL_ONLY = ID_SETS + ("local_case", "no_local_message")   # 행동 평가 문항에는 없어야 하는 칸
 SPLIT_GOLD = ("local_policy_ids", "region_unverified_policy_ids", "acceptable_if_offered_policy_ids")   # 조정용·검증용이 겹치면 안 되는 정책
+# final(2026-11-29 새 검증용): 개발에 쓰지 않은 새 문항. 정답·별도 목록·제시 허용 정책과 전국 정답 절이
+# 같은 폴더의 다른 평가 파일에서 정답·금지·방해·제시 허용으로 쓴 ID 와 겹치는지 본다.
+# - 4차 개발에 쓴 문항(조정용·옛 검증용·변형)과 겹치면 오류. 겹친 ID 를 빼지 말고 문항을 바꾼다(정답의 완전성 우선).
+# - 3차 회귀 문항(split=regression)과 겹치는 것은 허용한다(2026-11-29 사용자 결정. 4차 개발에서는 회귀 문항을 쓰지 않았다).
+#   대신 문항의 regression_overlap 칸에 겹친 ID 를 적어 두고, 결과를 겹침 있음/없음으로 나눠 보고한다. 칸이 실제와 다르면 오류.
+FINAL_GOLD = SPLIT_GOLD + ("national_section_ids",)
+PRIOR_IDS = ID_SETS + ("acceptable_if_offered_policy_ids", "ids")   # ids: 3차 회귀 파일의 정답 칸
+
+
+def final_overlap(final_rows: list[tuple[Path, dict]]) -> tuple[list[str], list[str]]:
+    """새 검증용 문항의 정답 ID 가 기존 평가 파일에서 쓰였는지 본다 (같은 폴더의 다른 *.jsonl 전부). (오류, 참고)를 돌려준다."""
+    dev: dict[str, str] = {}
+    regression: dict[str, str] = {}
+    for d in {p.resolve().parent for p, _ in final_rows}:
+        for f in sorted(d.glob("*.jsonl")):
+            for r in read_jsonl(f):
+                if not isinstance(r, dict) or r.get("split") == "final":
+                    continue
+                exp = r.get("expected") if isinstance(r.get("expected"), dict) else {}
+                where = regression if r.get("split") == "regression" else dev
+                for k in PRIOR_IDS:
+                    for i in exp.get(k) or []:
+                        where.setdefault(str(i), f"{f.name} {r.get('qid')}")
+    errors, notes = [], []
+    for path, r in final_rows:
+        exp = r["expected"]
+        gold = sorted({x for k in FINAL_GOLD for x in exp.get(k) or []})
+        for i in gold:
+            if i in dev:
+                errors.append(f"{path.name} {r['qid']}: 새 검증용 정답 {i} 가 4차 개발 문항에서 쓰임 ({dev[i]}) - 빼지 말고 문항을 바꿀 것")
+        overlap = [i for i in gold if i in regression]
+        if sorted(r.get("regression_overlap") or []) != overlap:
+            errors.append(f"{path.name} {r['qid']}: regression_overlap 칸이 실제 3차 회귀 겹침과 다름 (실제: {overlap})")
+        notes += [f"{path.name} {r['qid']}: {i} 는 3차 회귀에서도 쓰임 ({regression[i]})" for i in overlap]
+    return errors, notes
 REVIEWED_FIELDS = ("question", "given_context", "region", "style", "eval_type", "expected", "evidence")
 HASH_KEY = "reviewed_content_sha256"
 BEHAVIOR_ONLY = ("allowed_behaviors", "should_ask", "forbidden", "acceptable_if_offered_policy_ids", "offer_rule")
@@ -378,6 +413,7 @@ def check(args) -> int:
     seen: set[str] = set()
     group_split: dict[str, str] = {}
     gold_by_split: dict[str, set[str]] = collections.defaultdict(set)
+    paths: dict[str, str] = {}
     ok_rows: dict[str, tuple[str, dict]] = {}   # 문항 검사를 통과한 문항 (파생 문항 대조용)
     for path in args.files:
         try:
@@ -402,6 +438,7 @@ def check(args) -> int:
                 continue
             exp, label = r["expected"], r["label"]
             ok_rows.setdefault(qid, (path.name, r))
+            paths.setdefault(qid, str(path))
             if group_split.setdefault(r["group_id"], r["split"]) != r["split"]:
                 errors.append(f"{path.name} {qid}: 같은 묶음({r['group_id']})이 서로 다른 분할에 있음")
             gold_by_split[r["split"]] |= {i for k in SPLIT_GOLD for i in exp.get(k) or []}
@@ -414,6 +451,12 @@ def check(args) -> int:
     for qid, (name, r) in ok_rows.items():
         if "base_qid" in r:
             errors += [f"{name} {qid}: {m}" for m in check_variant(r, ok_rows.get(r["base_qid"], (None, None))[1])]
+    finals = [(Path(paths[q]), r) for q, (name, r) in ok_rows.items() if r.get("split") == "final"]
+    if finals:
+        final_errors, final_notes = final_overlap(finals)
+        errors += final_errors
+    else:
+        final_notes = []
     shared = gold_by_split["tune"] & gold_by_split["holdout"]
     if shared:   # 검증용은 질문뿐 아니라 정답·제시 허용·별도 목록 정책도 조정용과 겹치지 않게 한다.
         errors.append(f"조정용과 검증용에 같은 정책이 있음: {sorted(shared)}")
@@ -421,6 +464,8 @@ def check(args) -> int:
         print("[오류]", e)
     for w in recheck:
         print("[재확인 필요]", w, "- 사람 확인 표시는 있지만 확인 당시 내용 기록이 없음")
+    for n in final_notes:
+        print("[참고]", n)
     print(f"오류 {len(errors)}건, 재확인 필요 {len(recheck)}건")
     return 1 if errors else 0
 

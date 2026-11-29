@@ -1,0 +1,230 @@
+{
+ "what": "판정 단계만 모델별 반복 비교 (검색·장부 결과 고정). 개발용 진단이며 공식 성능 아님",
+ "manifest": {
+  "name": "v4-eval-0.4",
+  "revision": 1
+ },
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "query_from": "data\\eval\\v4\\results\\chat_flow_tune_v4-eval-0.4_r1_fallback.json",
+ "repeats": 2,
+ "fallback_model": null,
+ "prices_per_m": {
+  "gpt-4.1-mini": [
+   0.4,
+   1.6
+  ]
+ },
+ "measured_at": "2026-11-29T13:23:22",
+ "code_sha256": {
+  "script": "ce8e810f1885ddad616dc6c7bbc44761f44f4b15f073307392ad82c42667297d",
+  "evidence_check": "382dde72272f8fa336dedab0fc1008e2acbf1d4b9dc3f405af2e32101ee9097c",
+  "welfare_retrieval_v3": "4ef6d9bcf5508d02f0ad5df789877f2ae2590b1540cf34d32fd6b261e24296e9"
+ },
+ "seconds": 60.2,
+ "summary": {
+  "gpt-4.1-mini": {
+   "judgements": 8,
+   "failed": 0,
+   "failed_reasons": {},
+   "retried_then_ok": 0,
+   "fallback_used": {},
+   "gold_local_kept": "8/8",
+   "gold_national_kept": "8/8",
+   "watch_kept_runs": 0,
+   "watch_kept": {},
+   "usage": {
+    "input": 55405,
+    "output": 4789,
+    "calls": 9,
+    "estimated_usd": 0.0298
+   }
+  }
+ },
+ "runs": [
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "L003",
+   "repeat": 1,
+   "input_sha256": "40b210102372e3f60bba9be513c6f6971f1d9b7c4ee97ef097be016d4ccfb732",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": null,
+   "judge_model": "gpt-4.1-mini",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "L003",
+   "repeat": 2,
+   "input_sha256": "40b210102372e3f60bba9be513c6f6971f1d9b7c4ee97ef097be016d4ccfb732",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": null,
+   "judge_model": "gpt-4.1-mini",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "L005",
+   "repeat": 1,
+   "input_sha256": "1496e422441e2060918eb956257077a14bec1286a9fcf9ae8349f48e4d6d0b44",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": null,
+   "judge_model": "gpt-4.1-mini",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00003550",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "L005",
+   "repeat": 2,
+   "input_sha256": "1496e422441e2060918eb956257077a14bec1286a9fcf9ae8349f48e4d6d0b44",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": null,
+   "judge_model": "gpt-4.1-mini",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00003550",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "V002",
+   "repeat": 1,
+   "input_sha256": "5ac86bfa179324efa211a28353d7bee7f0a32176a943fef1502fa2a6bfddf538",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": null,
+   "judge_model": "gpt-4.1-mini",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "V002",
+   "repeat": 2,
+   "input_sha256": "5ac86bfa179324efa211a28353d7bee7f0a32176a943fef1502fa2a6bfddf538",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": null,
+   "judge_model": "gpt-4.1-mini",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "V003",
+   "repeat": 1,
+   "input_sha256": "69fdc051e8f9f959572c769600ea47f3a756d0b20a6ffc32973eeabed3918ae0",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": null,
+   "judge_model": "gpt-4.1-mini",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0230_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "V003",
+   "repeat": 2,
+   "input_sha256": "69fdc051e8f9f959572c769600ea47f3a756d0b20a6ffc32973eeabed3918ae0",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": null,
+   "judge_model": "gpt-4.1-mini",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0230_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  }
+ ]
+}

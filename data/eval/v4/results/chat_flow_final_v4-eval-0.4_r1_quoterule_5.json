@@ -1,0 +1,617 @@
+{
+ "what": "4차 채팅 전체 흐름 소규모 측정 (의도 확인·묶음별 검색·근거 판정·답변, 실제 LLM). 공식 성능 아님. 답변은 사람이 확인해야 함",
+ "manifest": {
+  "name": "v4-eval-0.4",
+  "revision": 1
+ },
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "collection": "welfare_chunks_v3_6efc3b7671b3",
+ "model": "gpt-4.1-mini",
+ "region_memory": "record",
+ "region_memory_note": "고정된 이전 대화로 만든 평가 입력. 모든 사용자 말을 검색한 차례로 가정해 기록을 다시 만듦. 실제 세션의 저장·유실·화면 변경 검증과는 별개",
+ "measured_at": "2026-11-29T12:42:46",
+ "code_sha256": {
+  "script": "c11987ce216aa75d7095f0df08f18c6be667368c7e78391a51814faad6bea7f0"
+ },
+ "usage": {
+  "input": 85469,
+  "output": 8496,
+  "calls": 16,
+  "preflight_calls": 1,
+  "estimated_usd": 0.0478,
+  "price_basis": {
+   "input": 0.4,
+   "output": 1.6
+  },
+  "seconds": 135.9
+ },
+ "summary": {
+  "questions": 5,
+  "answer_status": {
+   "no_evidence": 2,
+   "success": 3
+  },
+  "gold_in_sources": "0/2",
+  "no_local_when_none": "3/3",
+  "age_limit_in_answer": "0/0",
+  "age_limit_not_applicable": [
+   "F001",
+   "F002",
+   "F017"
+  ],
+  "national_gold_in_candidates": "2/4",
+  "national_gold_kept_after_judge": "2/4",
+  "national_setup_not_applied": [],
+  "llm_errors": {},
+  "by_group": {
+   "diaper": {
+    "questions": 1,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "emergency": {
+    "questions": 1,
+    "gold_in_sources_n": 1,
+    "gold_in_sources": 0,
+    "national_gold_in_candidates_n": 1,
+    "national_gold_in_candidates": 0,
+    "national_gold_kept_n": 1,
+    "national_gold_kept": 0
+   },
+   "knee": {
+    "questions": 2,
+    "gold_in_sources_n": 1,
+    "gold_in_sources": 0,
+    "national_gold_in_candidates_n": 2,
+    "national_gold_in_candidates": 1,
+    "national_gold_kept_n": 2,
+    "national_gold_kept": 1,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "transport": {
+    "questions": 1,
+    "national_gold_in_candidates_n": 1,
+    "national_gold_in_candidates": 1,
+    "national_gold_kept_n": 1,
+    "national_gold_kept": 1,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   }
+  },
+  "by_regression_overlap": {
+   "no_overlap": {
+    "questions": 1,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "overlap": {
+    "questions": 4,
+    "gold_in_sources_n": 2,
+    "gold_in_sources": 0,
+    "national_gold_in_candidates_n": 4,
+    "national_gold_in_candidates": 2,
+    "national_gold_kept_n": 4,
+    "national_gold_kept": 2,
+    "no_policy_n": 2,
+    "no_local_when_none": 2
+   }
+  }
+ },
+ "per_question": [
+  {
+   "qid": "F001",
+   "group_id": "knee",
+   "regression_overlap": [
+    "welfare_services_2026_p0208_01"
+   ],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "무릎 연골이 다 닳아서 수술하라는데 수술비가 겁나.",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "인천광역시",
+    "sigungu": "강화군"
+   },
+   "intent": "search",
+   "search_query": "인천광역시 강화군 무릎 수술비 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "인천광역시",
+    "sigungu": "강화군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "인천광역시",
+     "sigungu": "강화군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "uncertain",
+   "relevance": {
+    "status": "failed",
+    "reason": "format_error",
+    "attempts": [
+     {
+      "attempt": 1,
+      "error": "RelevanceFormatError: documents 에 모든 문서 번호가 정확히 한 번씩 있어야 함",
+      "raw_head": "{\n  \"verdict\": \"sufficient\",\n  \"reason\": \"인천광역시 강화군의 어르신 무릎 인공관절 수술비 지원 정책과 전국 노인 무릎인공관절 수술 지원 제도의 대상, 지원 범위, 신청 방법 등이 문서에 구체적으로 명시되어 있음.\",\n  \"documents\": [\n    {\n      \"no\": 1,\n      \"relevant\": true,\n      \"why\": \"인천광역시 강화군 어르신 무릎 인공관절 수술비 지원 정책 안내\",\n      \"quote\": \"사업명: 어르신 무릎 인공관절 수술비 지원계획\\n지역: "
+     },
+     {
+      "attempt": 2,
+      "error": "RelevanceFormatError: documents 에 모든 문서 번호가 정확히 한 번씩 있어야 함",
+      "raw_head": "{\n  \"verdict\": \"sufficient\",\n  \"reason\": \"인천광역시 강화군의 어르신 무릎 인공관절 수술비 지원 정책과 전국 노인 무릎인공관절 수술 지원 제도의 대상, 지원 범위, 신청 절차가 구체적으로 명시되어 있어 질문에 직접 답함.\",\n  \"documents\": [\n    {\n      \"no\": 1,\n      \"relevant\": true,\n      \"why\": \"인천광역시 강화군 어르신 무릎 인공관절 수술비 지원 정책 안내\",\n      \"quote\": \"사업명: 어르신 무릎 인공관절 수술비 지원계획\\n"
+     }
+    ]
+   },
+   "sources": [],
+   "kept_titles": [
+    "어르신 무릎 인공관절 수술비 지원계획",
+    "가정폭력, 성폭력 피해자 지원",
+    "강화군 참전유공자 명예수당 지원",
+    "저소득노인가구 건강보험료 지원",
+    "효행수당",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "관련 자료는 찾았지만, 정확한 내용을 확인하기 어려워요. 필요한 지원 상황을 조금 더 알려주시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "evidence"
+   ],
+   "llm_error": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 10,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 50
+   },
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": [],
+   "national_gold_in_candidates": false,
+   "national_gold_kept": false,
+   "gold_in_sources": false,
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": false,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "F002",
+   "group_id": "knee",
+   "regression_overlap": [
+    "welfare_services_2026_p0208_01"
+   ],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "무릎 연골이 다 닳아서 수술하라는데 수술비가 겁나.",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "인천광역시",
+    "sigungu": "옹진군"
+   },
+   "intent": "search",
+   "search_query": "인천광역시 옹진군 무릎 수술비 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "인천광역시",
+    "sigungu": "옹진군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "인천광역시",
+     "sigungu": "옹진군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 5,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "무릎 인공관절 수술비는 만 60세 이상 저소득 어르신 중 조건에 맞으면 일부 지원받을 수 있습니다. 다만, 인천광역시 옹진군에서 별도의 자체 지원 정책은 확인되지 않았고, 아래는 전국 공통으로 알려진 지원 내용입니다.\n\n- **지원 대상:** 만 60세 이상 기초생활수급자, 차상위계층, 한부모가족 중 건강보험에서 인정하는 무릎 인공관절 수술이 필요한 어르신\n- **지원 내용:** 수술비 본인 부담금 중 검사비, 진료비, 수술비를 최대 120만 원까지 지원합니다. 간병비나 상급병실료 등은 지원 대상이 아닙니다.\n- **신청 장소:** 거주지 관할 보건소에 수술 전에 신청서를 제출해야 합니다. 방문하거나 우편으로 신청할 수 있습니다.\n\n지금 가까운 옹진군 보건소에 문의하셔서 본인 상황에 맞는 지원 자격과 신청 방법을 자세히 상담받아 보시는 것이 좋습니다. 수술비 걱정 때문에 치료를 미루지 마시고, 먼저 보건소에 연락해 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 5,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 39
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": [],
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "F012",
+   "group_id": "transport",
+   "regression_overlap": [
+    "elderly_welfare_2026_vol1_p0244_02",
+    "welfare_services_2026_p0212_02"
+   ],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "병원 다니느라 버스를 자주 타는데 차비가 부담돼. 노인 교통비 지원 같은 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경상남도",
+    "sigungu": "하동군"
+   },
+   "intent": "search",
+   "search_query": "경상남도 하동군 노인 교통비 지원 제도 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경상남도",
+    "sigungu": "하동군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경상남도",
+     "sigungu": "하동군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0
+   },
+   "sources": [
+    "welfare_services_2026_p0212_02"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "병원 다니실 때 버스 차비를 줄여주는 노인 교통비 지원은 경상남도 하동군에서 현재 확인된 별도의 지원 정보는 없습니다.\n\n- **전국 공통 지원:** 65세 이상 어르신은 철도, 항공, 여객선 요금 일부 감면 혜택이 있지만, 버스 교통비 감면은 안내서에 따로 나와 있지 않습니다.\n- **지역별 지원:** 하동군에서 노인 교통비 지원 사업이 있는지 주민센터에 문의하시면 가장 정확한 정보를 얻으실 수 있습니다.\n- **문의처:** 가까운 읍면동 주민센터(행정복지센터)에 방문하거나 전화로 문의해 보세요.\n\n지금 가까운 주민센터에 연락해 보시겠어요? 도움이 필요하면 알려 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 67
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0212_02",
+    "welfare_services_2026_p0266_02",
+    "welfare_services_2026_p0212_01",
+    "welfare_services_2026_p0022_01",
+    "elderly_welfare_2026_vol1_p0057_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0212_02"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "F015",
+   "group_id": "diaper",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "어머니가 중풍으로 누워 지내셔서 기저귀 값이 만만치 않아요. 지원받을 수 있는 게 있을까요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "충청북도",
+    "sigungu": "단양군"
+   },
+   "intent": "search",
+   "search_query": "충청북도 단양군 중풍 환자 기저귀 비용 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "충청북도",
+    "sigungu": "단양군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "충청북도",
+     "sigungu": "단양군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0
+   },
+   "sources": [
+    "welfare_services_2026_p0122_01",
+    "elderly_welfare_2026_vol2_p0421_01"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 2권"
+   ],
+   "answer": "어머니께서 중풍으로 누워 계셔서 기저귀 비용이 부담되시는 경우, 현재 충청북도 단양군에서 별도의 기저귀 비용 지원 정책은 확인되지 않았습니다. 다만, 장기요양보험 제도를 통해 도움을 받을 수 있는 가능성이 있으니 주민센터에 문의해 보시는 것이 좋습니다.\n\n- **지원 대상:** 중풍 등으로 누워 지내며 장기요양이 필요한 어르신\n- **지원 내용:** 장기요양보험 서비스를 받으면 시설이나 방문요양 등에서 기저귀 비용을 일부 지원받거나, 시설에서 기저귀를 직접 구매해 제공할 수 있으나, 기저귀 비용은 수급자가 일부 부담할 수 있습니다.\n- **문의처:** 가까운 읍면동 주민센터나 단양군청 복지과에 연락하여 장기요양보험 신청과 기저귀 비용 지원 여부를 상담하세요.\n\n지금 할 수 있는 일은 주민센터에 방문하거나 전화로 어머니 상태를 말씀드리고, 장기요양보험 신청과 기저귀 비용 지원 가능 여부를 확인하는 것입니다. 혹시 어머니께서 장기요양보험을 이미 신청하셨나요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 2,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 45
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol2_p0060_01",
+    "welfare_services_2026_p0122_01",
+    "elderly_welfare_2026_vol2_p0421_01",
+    "welfare_services_2026_p0115_01",
+    "basic_pension_2026_p0253_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0122_01",
+    "elderly_welfare_2026_vol2_p0421_01"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "guideline::elderly_welfare_2026_vol2_p0060_01::fixed::0003",
+     "evidence_group": "national",
+     "why": "노인요양시설에서 중풍 등 중증질환 입소대상자의 기저귀 등 위생재료비 추가 수납 가능",
+     "quote_unverified": "월별 비용 수납한도액의 30% 범위 이내에서 치매, 중풍 등 중증질환 입소대상의 요양에 실제로 소요되는 기저귀, 카테터 등 위생재료비 추가 수납 가능"
+    }
+   ],
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "F017",
+   "group_id": "emergency",
+   "regression_overlap": [
+    "elderly_welfare_2026_vol1_p0140_01",
+    "welfare_services_2026_p0210_01"
+   ],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는데 밤에 갑자기 쓰러지기라도 하면 아무도 모를까 봐 걱정이야.",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "서천군"
+   },
+   "intent": "search",
+   "search_query": "충청남도 서천군 어르신 응급안전 알림 서비스 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "서천군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "충청남도",
+     "sigungu": "서천군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "uncertain",
+   "relevance": {
+    "status": "failed",
+    "reason": "format_error",
+    "attempts": [
+     {
+      "attempt": 1,
+      "error": "RelevanceFormatError: documents 에 모든 문서 번호가 정확히 한 번씩 있어야 함",
+      "raw_head": "{\n  \"verdict\": \"sufficient\",\n  \"reason\": \"충청남도 서천군의 독거노인 응급안전안심서비스 지원 내용과 신청 방법이 구체적으로 명시되어 있고, 전국 공통 제도인 독거노인 응급안전안심서비스의 대상, 내용, 절차도 상세히 설명되어 있어 사용자의 걱정에 대한 직접적인 지원 근거가 충분함.\",\n  \"documents\": [\n    {\n      \"no\": 1,\n      \"relevant\": true,\n      \"why\": \"충청남도 서천군 독거노인 응급안전안심서비스 지원 내용과 신청 방법 안내\",\n     "
+     },
+     {
+      "attempt": 2,
+      "error": "JSONDecodeError: Expecting ',' delimiter: line 28 column 5 (char 1617)",
+      "raw_head": "{\n  \"verdict\": \"sufficient\",\n  \"reason\": \"충청남도 서천군의 독거노인 응급안전안심서비스 지원 내용과 신청 방법이 구체적으로 명시되어 있고, 전국 공통 제도 설명도 상세하여 사용자의 걱정에 대한 직접적인 근거가 충분함.\",\n  \"documents\": [\n    {\n      \"no\": 1,\n      \"relevant\": true,\n      \"why\": \"충청남도 서천군 독거노인 응급안전안심서비스 지원 내용과 신청 방법 안내\",\n      \"quote\": \"지원 내용: 화재감지기, 활동감지기 및 응급"
+     }
+    ]
+   },
+   "sources": [],
+   "kept_titles": [
+    "독거노인장애인 응급안전안심서비스",
+    "어버이날 기념행사 및 실버문화축제, 노인의 날 행사 지원",
+    "지역봉사지도원 활동비 지원(경로당 임원 활동수당 지급)",
+    "65세 이상 저소득층 여성 자궁암 정밀검진 지원",
+    "서천군 청년 이사비 지원사업",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 2권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "관련 자료는 찾았지만, 정확한 내용을 확인하기 어려워요. 필요한 지원 상황을 조금 더 알려주시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "evidence"
+   ],
+   "llm_error": null,
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 10,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 45
+   },
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": [],
+   "national_gold_in_candidates": false,
+   "national_gold_kept": false,
+   "gold_in_sources": false,
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": false,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  }
+ ]
+}
