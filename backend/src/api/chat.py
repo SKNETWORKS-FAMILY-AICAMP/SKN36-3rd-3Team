@@ -24,6 +24,7 @@ def chat(request: ChatRequest):
             question=request.question,
             session_id=request.session_id,
             region=request.region,
+            conversation_region=request.conversation_region,
         )
 
         return ChatResponse.model_validate(result)

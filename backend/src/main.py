@@ -8,6 +8,7 @@ from backend.src.api.chat import router as chat_router
 from backend.src.api.ask import router as ask_router
 from backend.src.api.policies import router as policies_router
 from backend.src.api.location import router as location_router
+from backend.src.api.regions import router as regions_router
 
 app = FastAPI(
     title="Welfare RAG Chatbot API",
@@ -20,3 +21,4 @@ app.include_router(chat_router)
 app.include_router(ask_router)
 app.include_router(policies_router)
 app.include_router(location_router)
+app.include_router(regions_router)

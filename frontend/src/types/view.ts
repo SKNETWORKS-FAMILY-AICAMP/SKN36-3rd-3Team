@@ -23,10 +23,12 @@ export type RegionOption = {
   sidoName: string
   status: RegionStatus
   sigungu: string[]
+  /** 이름 아래 작은 설명 (예: 전남광주통합특별시 → "옛 전라남도·광주광역시"). 없으면 null/생략 */
+  note?: string | null
 }
 
 export type RegionsData = {
-  /** 서비스 범위로 합의된 시도 이름 (서울·경기·전남) */
+  /** 고를 수 있는 시도 이름. 4차 서버는 데이터의 16개 시도, 3차는 서울·경기·전남 */
   serviceScope: string[]
   regions: RegionOption[]
 }
@@ -184,7 +186,19 @@ export type ChatReply = {
   sessionId: string | null
   /** 의도 분석 Agent가 추가 정보를 요청할 때만 존재 */
   followUp?: FollowUp | null
+  /** 4차 서버만: 대화별 확정 지역 처리. 없으면 보관한 기록을 건드리지 않습니다 */
+  conversationRegion?: ConversationRegionUpdate | null
 }
+
+/**
+ * 대화별 확정 지역 기록 (4차 서버). 대화 중에 화면 지역과 다른 지역을 고르면 서버가 돌려주는 값입니다.
+ * 화면은 내용을 읽거나 고치지 않고 그대로 보관했다가 같은 대화의 다음 질문에 돌려보냅니다 (서버가 다시 검사).
+ * Django 연결 뒤에는 서버가 직접 저장하므로 이 보관은 없어집니다 (docs/장고_대화상태_연결_인수인계.md).
+ */
+export type ConversationRegionRecord = { session_id: string } & Record<string, unknown>
+
+/** 서버가 알려 주는 처리. set/clear 면 record 로 바꿔 보관, keep 이면 갖고 있던 것을 그대로 둡니다 */
+export type ConversationRegionUpdate = { action: 'keep' | 'set' | 'clear'; record: ConversationRegionRecord | null }
 
 /** api 함수들이 실패할 때 던지는 오류. retryable=false면 "다시 시도" 대신 다른 행동을 권합니다 */
 export class ApiError extends Error {

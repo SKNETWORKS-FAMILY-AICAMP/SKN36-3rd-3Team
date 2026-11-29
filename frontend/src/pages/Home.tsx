@@ -7,15 +7,16 @@
  * - "현재 위치로 찾기": 누를 때만 브라우저 위치를 묻고(자동 요청·추적 없음) 좌표를 서버에 보내 지역으로 바꿉니다.
  *   서버(카카오 로컬 API, Codex 담당)가 아직 없어서 지금은 "준비 중" 안내가 나옵니다. ?dev=locate_ok 로 확인 흐름만 볼 수 있습니다.
  *   변환된 지역은 "사시는 곳과 같나요?" 확인을 거쳐야 적용되고, 실패해도 이미 고른 지역은 지우지 않습니다.
- *   서울·경기·전남 밖이면 그 지역으로는 못 하고, "전국 공통" 또는 직접 선택만 권합니다.
+ *   지역 목록(GET /api/regions: 4차는 16개 시도, 3차는 서울·경기·전남) 밖이면 그 지역으로는 못 하고,
+ *   "지역을 고르지 않고 찾기" 또는 직접 선택만 권합니다. 목록을 못 불러오면 '목록 밖'이 아니라 다시 확인을 권합니다.
  * - 예시 질문 버튼은 입력칸만 채우고 자동으로 보내지 않습니다.
  * - "질문하기"는 /chat 대화 화면으로 갑니다. 질문은 주소가 아니라 라우터 state 로 넘깁니다.
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { isAbortError, locateRegion } from '../api'
+import { getRegions, isAbortError, locateRegion } from '../api'
 import { keepDevParam } from '../api/devScenario'
-import { isServiceSido, QUICK_POLICIES } from '../api/fixtures'
+import { QUICK_POLICIES } from '../api/fixtures'
 import BigButton from '../components/BigButton'
 import Header from '../components/Header'
 import MicButton, { SpeechStatus } from '../components/MicButton'
@@ -28,7 +29,7 @@ import { HOME_EXAMPLES } from '../lib/examples'
 import { formatRegion } from '../lib/searchParams'
 import { appendTranscript } from '../lib/speech'
 import { useSpeechInput } from '../lib/useSpeechInput'
-import { ApiError, QUESTION_MAX_LENGTH, type LocatedRegion, type RegionSelection } from '../types/view'
+import { ApiError, QUESTION_MAX_LENGTH, type LocatedRegion, type RegionSelection, type RegionsData } from '../types/view'
 
 /** 자주 찾는 복지: 정책 상세 페이지 대신 RAG 챗봇에 보낼 첫 질문. 실제 안내는 LLM이 생성한다. */
 const QUICK_GUIDE_QUESTIONS: Record<string, string> = {
@@ -45,6 +46,9 @@ type LocateState =
   | { status: 'converting' } // 좌표 → 지역 변환 중
   | { status: 'found'; region: LocatedRegion } // 변환 성공, 사용자 확인 대기
   | { status: 'error'; message: string }
+
+/** 지역 목록 불러오기 상태 */
+type CatalogState = { status: 'loading' } | { status: 'ready'; data: RegionsData } | { status: 'error' }
 
 /** 위치(조준선) 아이콘. 패키지 없이 인라인 SVG. 글자색을 따라가고 글씨 크기에 맞춰 커집니다 */
 function CrosshairIcon() {
@@ -89,6 +93,28 @@ export default function Home() {
 
   // 페이지를 떠나면 진행 중인 위치 조회·변환을 취소
   useEffect(() => () => locateAbort.current?.abort(), [])
+
+  // 위치 찾기 결과가 고를 수 있는 지역인지 보려고 지역 목록을 받아 둡니다.
+  // 불러오는 중·불러오기 실패·실제로 목록 밖인 경우를 구분합니다 (실패를 '지원 안 하는 지역'으로 안내하지 않음)
+  const [catalogKey, setCatalogKey] = useState(0)
+  const [catalogResult, setCatalogResult] = useState<{ key: number; state: CatalogState } | null>(null)
+  const catalog: CatalogState = catalogResult?.key === catalogKey ? catalogResult.state : { status: 'loading' }
+  useEffect(() => {
+    const controller = new AbortController()
+    const key = catalogKey
+    getRegions({ signal: controller.signal })
+      .then((data) => setCatalogResult({ key, state: { status: 'ready', data } }))
+      .catch((err: unknown) => {
+        if (!isAbortError(err)) setCatalogResult({ key, state: { status: 'error' } })
+      })
+    return () => controller.abort()
+  }, [catalogKey])
+  const located = locate.status === 'found' ? locate.region : null
+  const locatedInScope = located !== null && catalog.status === 'ready' && catalog.data.serviceScope.includes(located.sidoName)
+  const locatedOutOfScope = located !== null && catalog.status === 'ready' && !catalog.data.serviceScope.includes(located.sidoName)
+  const scopeText = catalog.status === 'ready' && catalog.data.serviceScope.length < 10
+    ? `아직 ${catalog.data.serviceScope.join('·')} 지역만`
+    : '이 지역은 지금 자료에서'
 
   const trimmed = question.trim()
   const canSubmit = Boolean(region) && trimmed.length > 0 && trimmed.length <= QUESTION_MAX_LENGTH && !listening
@@ -211,7 +237,25 @@ export default function Home() {
         </p>
         <div id="location-status" role="status" aria-live="polite">
           {locate.status === 'error' && <p className="mt-1 text-base font-semibold text-accent-dark">{locate.message}</p>}
-          {locate.status === 'found' && isServiceSido(locate.region.sidoName) && (
+          {locate.status === 'found' && catalog.status === 'loading' && (
+            <p className="mt-2 text-base text-muted">📍 {locate.region.sidoName} {locate.region.sigunguName ?? ''} · 고를 수 있는 지역인지 확인하는 중이에요…</p>
+          )}
+          {locate.status === 'found' && catalog.status === 'error' && (
+            <div className="mt-2 rounded-card border-2 border-accent bg-accent-soft p-4">
+              <p className="text-base font-semibold text-accent-dark">지금 계신 곳</p>
+              <p className="mt-1 text-xl font-bold">
+                📍 {locate.region.sidoName} {locate.region.sigunguName ?? ''}
+              </p>
+              <p className="mt-1 text-base leading-snug text-muted">지역 목록을 불러오지 못해 이 지역을 고를 수 있는지 확인하지 못했어요.</p>
+              <div className="mt-3 flex flex-col gap-2">
+                <BigButton onClick={() => setCatalogKey((k) => k + 1)}>다시 확인하기</BigButton>
+                <BigButton variant="secondary" onClick={() => { setLocate({ status: 'idle' }); setSheetOpen(true) }}>
+                  지역을 직접 고를게요
+                </BigButton>
+              </div>
+            </div>
+          )}
+          {locate.status === 'found' && locatedInScope && (
             <div className="mt-2 rounded-card border-2 border-primary bg-primary-soft p-4">
               <p className="text-base font-semibold text-primary-dark">지금 계신 곳</p>
               <p className="mt-1 text-xl font-bold">
@@ -226,15 +270,15 @@ export default function Home() {
               </div>
             </div>
           )}
-          {locate.status === 'found' && !isServiceSido(locate.region.sidoName) && (
+          {locate.status === 'found' && locatedOutOfScope && (
             <div className="mt-2 rounded-card border-2 border-accent bg-accent-soft p-4">
               <p className="text-base font-semibold text-accent-dark">지금 계신 곳</p>
               <p className="mt-1 text-xl font-bold">
                 📍 {locate.region.sidoName} {locate.region.sigunguName ?? ''}
               </p>
-              <p className="mt-1 text-base leading-snug text-muted">아직 서울·경기·전남 지역만 안내해 드려요. 전국 공통 복지는 볼 수 있어요.</p>
+              <p className="mt-1 text-base leading-snug text-muted">{scopeText} 안내해 드리기 어려워요. 지역을 고르지 않고 찾아볼 수는 있어요.</p>
               <div className="mt-3 flex flex-col gap-2">
-                <BigButton onClick={() => { setLocate({ status: 'idle' }); handleSelectRegion({ kind: 'nationwide' }) }}>전국 공통 복지만 볼게요</BigButton>
+                <BigButton onClick={() => { setLocate({ status: 'idle' }); handleSelectRegion({ kind: 'nationwide' }) }}>지역을 고르지 않고 찾을게요</BigButton>
                 <BigButton variant="secondary" onClick={() => { setLocate({ status: 'idle' }); setSheetOpen(true) }}>
                   지역을 직접 고를게요
                 </BigButton>

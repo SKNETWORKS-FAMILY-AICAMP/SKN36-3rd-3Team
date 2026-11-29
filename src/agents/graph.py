@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 
 from functools import lru_cache
@@ -22,6 +23,7 @@ from .safety import (
     safety_node,
     route_after_safety,
     urgent_response_node,
+    safety_note_node,
 )
 
 from .intent_check import (
@@ -43,6 +45,19 @@ from .evidence_check import (
 
 from .welfare_answer import make_answer_node
 
+from .welfare_retrieval_v3 import (
+    default_region_keys,
+    wrap_intent_for_region_answers,
+    public_unverified,
+    make_grouped_retrieval_node,
+    make_graph_enrich_node,
+    graph_status,
+    route_after_grouped_retrieval,
+    region_clarify_node,
+)
+
+logger = logging.getLogger(__name__)
+
 
 def build_graph(
     *,
@@ -50,8 +65,24 @@ def build_graph(
     retriever: Callable[..., dict[str, Any]] | None = None,
     llm_call: Callable[[str, str], str] | None = None,
     mode: str = "hybrid",
+    grouped_search: Callable[..., dict[str, Any]] | None = None,
+    region_keys: Callable[[], list[str]] | None = None,
+    graph_lookup: Any = None,
+    judge_fallback_call: Callable[[str, str], str] | None = None,
+    judge_models: tuple[str | None, str | None] = (None, None),
 ):
-    """Safety, Intent, Retrieval, Evidence, Answer 노드를 연결한다."""
+    """Safety, Intent, Retrieval, Evidence, Answer 노드를 연결한다.
+
+    judge_fallback_call: 4차 근거 판정이 형식·내용 문제로 실패했을 때만 한 번 쓰는 상위 판정 모델.
+    llm_call 을 주지 않은 실제 실행에서는 JUDGE_FALLBACK_MODEL(기본 gpt-4.1)을 쓴다. llm_call 을 준 시험 실행에서는
+    judge_fallback_call 을 직접 줄 때만 쓴다.
+
+    검색 방식은 그래프를 만들 때 한 번 정한다 (요청 도중에 바뀌지 않는다).
+    - 기본(legacy_v1): 3차 하이브리드 검색. 기존 동작 그대로.
+    - RAG_RETRIEVAL_MODE=v3: 4차 묶음별 검색. grouped_search 를 직접 주면 그것을 쓴다(테스트용).
+      검색 뒤 근거 판정 전에 Neo4j 장부 값을 붙인다. graph_lookup 을 주지 않으면 실제 실행에서는 앱 설정(NEO4J_*)으로
+      조회하고, grouped_search 를 직접 준 시험 실행에서는 장부를 쓰지 않는다.
+    """
 
     try:
         from langgraph.graph import StateGraph, START, END
@@ -61,17 +92,39 @@ def build_graph(
         ) from exc
 
     # 1. 검색기 준비
-    if retriever is None:
+    use_v3 = grouped_search is not None
+    if retriever is None and not use_v3:
         if mock:
             retriever = mock_retrieve
         else:
-            from src.retrieval.hybrid_retriever import retrieve_welfare
-            retriever = retrieve_welfare
+            from src.retrieval.config import resolve_mode
+            retrieval_mode, mode_explicit = resolve_mode()
+            if retrieval_mode == "v3":
+                use_v3 = True
+            else:
+                if not mode_explicit:
+                    logger.warning("RAG_RETRIEVAL_MODE 가 없어 legacy_v1(3차 검색)으로 동작합니다.")
+                from src.retrieval.hybrid_retriever import retrieve_welfare
+                retriever = retrieve_welfare
+
+    # 4차: 검색 설정과 지역 이름 목록을 그래프를 만들 때 한 번 정해, 검색 노드와 의도 확인이 같은 것을 쓴다.
+    v3_settings, v3_region_keys = None, region_keys
+    if use_v3 and grouped_search is None:
+        from src.retrieval.config import load_settings
+        v3_settings = load_settings()
+        v3_region_keys = region_keys or default_region_keys(v3_settings)
+        if graph_lookup is None:
+            from src.retrieval.graph_v3 import GraphLookup, load_graph_settings
+            graph_lookup = GraphLookup(load_graph_settings(v3_settings.data_version))
 
     # 2. 답변 생성 LLM 준비
     if llm_call is None:
-        from src.generation.llm import call_llm
+        from src.generation.llm import call_judge_fallback, call_llm, judge_fallback_model, primary_model
         llm_call = call_llm
+        fallback_name = judge_fallback_model() if use_v3 else None
+        if judge_fallback_call is None and fallback_name:
+            judge_fallback_call = call_judge_fallback
+        judge_models = (primary_model(), fallback_name if judge_fallback_call is call_judge_fallback else judge_models[1])
 
     # 3. LangGraph 생성
     graph = StateGraph(WelfareState)
@@ -90,9 +143,16 @@ def build_graph(
         urgent_response_node,
     )
 
+    # 확인 먼저(distress) 단계에서 상담 전화를 답변 끝에 붙이는 마무리 노드
+    graph.add_node(
+        "safety_note",
+        safety_note_node,
+    )
+
     graph.add_node(
         "intent_check",
-        make_intent_node(mock=mock),
+        # 4차: 지역을 물은 뒤 사용자가 지역 이름으로 답하면 의도 확인을 건너뛰고 원래 질문으로 검색한다.
+        wrap_intent_for_region_answers(make_intent_node(mock=mock), v3_region_keys) if use_v3 else make_intent_node(mock=mock),
     )
 
     graph.add_node(
@@ -100,19 +160,38 @@ def build_graph(
         intent_response_node,
     )
 
-    graph.add_node(
-        "welfare_retrieval",
-        make_retrieval_node(
-            retriever,
-            mode=mode,
-        ),
-    )
+    if use_v3:
+        # 4차: 고른 지역의 정책·전국 자료를 따로 찾는 검색. 지역을 풀 수 없으면 지역 확인으로 끝낸다.
+        graph.add_node(
+            "welfare_retrieval",
+            make_grouped_retrieval_node(grouped_search, settings=v3_settings, region_keys=v3_region_keys),
+        )
+        graph.add_node(
+            "region_clarify",
+            region_clarify_node,
+        )
+        # 검색 후보에 같은 버전 장부(Neo4j)의 신청 안내·담당 부서·출처를 붙인다. 실패하면 부분 응답.
+        graph.add_node(
+            "graph_enrich",
+            make_graph_enrich_node(graph_lookup),
+        )
+    else:
+        graph.add_node(
+            "welfare_retrieval",
+            make_retrieval_node(
+                retriever,
+                mode=mode,
+            ),
+        )
 
     graph.add_node(
         "evidence_check",
         make_evidence_node(
             mock=mock,
             llm_call=llm_call,
+            fallback_call=judge_fallback_call,
+            judge_model=judge_models[0],
+            fallback_model=judge_models[1],
         ),
     )
 
@@ -169,17 +248,35 @@ def build_graph(
     # 모호한 질문 및 서비스 범위 밖 질문
     graph.add_edge(
         "intent_response",
-        END,
+        "safety_note",
     )
 
     # -----------------------------------
     # ③ Hybrid Retriever
     # -----------------------------------
 
-    graph.add_edge(
-        "welfare_retrieval",
-        "evidence_check",
-    )
+    if use_v3:
+        graph.add_conditional_edges(
+            "welfare_retrieval",
+            route_after_grouped_retrieval,
+            {
+                "evidence_check": "graph_enrich",
+                "region_clarify": "region_clarify",
+            },
+        )
+        graph.add_edge(
+            "graph_enrich",
+            "evidence_check",
+        )
+        graph.add_edge(
+            "region_clarify",
+            "safety_note",
+        )
+    else:
+        graph.add_edge(
+            "welfare_retrieval",
+            "evidence_check",
+        )
 
     # -----------------------------------
     # ④ Evidence Check
@@ -197,7 +294,7 @@ def build_graph(
     # 근거가 부족한 경우
     graph.add_edge(
         "insufficient_evidence",
-        END,
+        "safety_note",
     )
 
     # -----------------------------------
@@ -206,6 +303,12 @@ def build_graph(
 
     graph.add_edge(
         "welfare_answer",
+        "safety_note",
+    )
+
+    # 검색을 거친 모든 경로는 마무리 노드를 지나 끝난다 (긴급 경로는 거치지 않음)
+    graph.add_edge(
+        "safety_note",
         END,
     )
 
@@ -225,8 +328,13 @@ def ask_welfare(
     mock: bool = False,
     memory_enabled: bool | None = None,
     region: dict[str, Any] | None = None,
+    conversation_region: Any = None,
 ) -> dict:
-    """FastAPI에서 호출하는 노인복지 챗봇 함수."""
+    """FastAPI에서 호출하는 노인복지 챗봇 함수.
+
+    conversation_region: 화면이 보관했다가 돌려보낸 '대화별 확정 지역' 기록 (src/retrieval/conversation_region.py).
+    대화 기억을 켠 경로에서만 쓰고, 응답에 처리(conversation_region_action)와 새 기록을 돌려준다.
+    """
 
     # 입력 검증
     if not isinstance(question, str) or not question.strip():
@@ -258,10 +366,27 @@ def ask_welfare(
     if memory_enabled and not mock:
         from src.memory.session_manager import run_chat_session
 
+        def invoke_with_public_fields(state: dict[str, Any]) -> dict[str, Any]:
+            from src.retrieval import conversation_region as CR
+            from src.retrieval import region_rules as R
+
+            try:
+                screen = R.selection_from_request(region)
+            except R.RegionError:
+                screen = None   # 화면 지역을 풀 수 없으면 검색 단계가 지역 확인으로 끝낸다. 기록은 건드리지 않는다.
+            conv = (CR.read_client_state(conversation_region, request_session_id=session_id, screen=screen)
+                    if screen is not None else None)
+            out = _default_graph(mock).invoke({**state, "region": region, "conversation_region": conv})
+            action, record = (CR.finish(conv, out.get("retrieval_result"), session_id=state["session_id"], screen=screen)
+                              if conv is not None else ("keep", None))
+            return {**out, "region_unverified": public_unverified(out),
+                    "graph_status": graph_status(out.get("retrieval_result")),
+                    "conversation_region_action": action, "conversation_region": record}
+
         return run_chat_session(
             question,
             session_id,
-            lambda state: _default_graph(mock).invoke({**state, "region": region}),
+            invoke_with_public_fields,
         )
 
     # 일반 실행 및 Mock 실행
@@ -280,6 +405,9 @@ def ask_welfare(
     "answer_status": result["answer_status"],
     "session_id": session_id,
     "choices": result.get("choices", []),
+    "region_unverified": public_unverified(result),
+    # 4차: 신청 정보 장부(Neo4j) 사용 여부. unavailable 이면 부분 응답.
+    "graph_status": graph_status(result.get("retrieval_result")),
 }
 
 

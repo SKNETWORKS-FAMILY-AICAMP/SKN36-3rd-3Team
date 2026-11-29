@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import Any, Callable
 from uuid import uuid4
 
+from src.agents.safety import classify_safety
 from .conversation_store import load_history, save_exchange, validate_session_id
 
 # Avoid persisting high-risk or emotionally sensitive chat by default.
@@ -31,7 +32,12 @@ def run_chat_session(
     if len(question) > 2000:
         raise ValueError("question은 2000자 이하여야 합니다.")
     sid = validate_session_id(session_id) if session_id else str(uuid4())
-    history = load_history(sid, max_messages=max_history_messages)
+    # 긴급 안내는 대화 기록이 필요 없고 저장도 하지 않는다. 대화 기록 DB가 꺼져 있어도 안내가 나가야 하므로
+    # DB를 읽기 전에 안전 단계를 먼저 본다 (그래프 안에서도 다시 분류한다).
+    if classify_safety(question)[0] == "urgent":
+        history = []
+    else:
+        history = load_history(sid, max_messages=max_history_messages)
     result = invoke_graph({"question": question, "session_id": sid, "history": history})
     status = result.get("safety_status", "normal")
     answer_status = result.get("answer_status", "error")
@@ -45,4 +51,10 @@ def run_chat_session(
         "answer_status": answer_status,
         "session_id": sid,
         "choices": result.get("choices", []),
+        # 4차(v3)에서만 채워진다. 적용 지역이 확인되지 않은 정책의 별도 목록.
+        "region_unverified": result.get("region_unverified", []),
+        "graph_status": result.get("graph_status"),
+        # 4차: 대화별 확정 지역. 화면은 action 이 set/clear 일 때 conversation_region 을 그대로 보관한다.
+        "conversation_region_action": result.get("conversation_region_action"),
+        "conversation_region": result.get("conversation_region"),
     }

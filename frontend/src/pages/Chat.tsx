@@ -10,6 +10,9 @@
  * - 요청은 "보낼 것(pending)"이 생길 때마다 useEffect 가 한 번 보냅니다. 페이지를 떠나면 취소합니다.
  *   30초가 지나면 시간 초과로 처리합니다.
  *
+ * - 대화 중에 화면 지역과 다른 지역(예: 어머니 사시는 곳)을 고르면, 서버가 준 "대화별 지역 기록"을 보관했다가
+ *   다음 질문에 돌려보냅니다. 대화가 길어져도 그 지역을 잊지 않게 하는 임시 방식입니다 (Django 연결 뒤 서버 저장으로 교체).
+ *
  * 아직 안 하는 것 (백엔드 답 대기, docs/claude-backend-questions-request.md)
  * - 지역을 서버에 보내기, 새로고침 뒤 대화 복원, 서버 기록 삭제, 실제 서버 연결(지금은 mock).
  */
@@ -23,7 +26,7 @@ import Header from '../components/Header'
 import MicButton, { SpeechStatus } from '../components/MicButton'
 import PhoneButton from '../components/PhoneButton'
 import SituationChips from '../components/SituationChips'
-import { clearSessionId, loadSessionId, saveSessionId } from '../lib/chatSession'
+import { clearSessionId, loadConversationRegion, loadSessionId, saveConversationRegion, saveSessionId } from '../lib/chatSession'
 import { loadRegion } from '../lib/regionStorage'
 import { appendTranscript, stopSpeaking } from '../lib/speech'
 import { useSpeechInput } from '../lib/useSpeechInput'
@@ -54,6 +57,8 @@ export default function Chat() {
 
   const nextId = useRef(1)
   const sessionRef = useRef<string | null>(loadSessionId())
+  // 대화 중에 고른 지역(서버가 준 기록). 내용은 읽지 않고 다음 질문에 그대로 돌려보냅니다
+  const conversationRegionRef = useRef(loadConversationRegion(sessionRef.current))
   /** 이 탭에 이전 대화 식별자가 있었는데 화면이 비어 있음 = 새로고침·재진입 */
   const [hadPreviousSession] = useState(() => sessionRef.current !== null)
   const [memoryOff, setMemoryOff] = useState(false)
@@ -112,12 +117,19 @@ export default function Chat() {
       setPending(null)
     }, TIMEOUT_MS)
 
-    chat({ question: pending.text, sessionId: sessionRef.current, region }, { signal: controller.signal })
+    const conversationRegion = sessionRef.current ? conversationRegionRef.current : null
+    chat({ question: pending.text, sessionId: sessionRef.current, region, conversationRegion }, { signal: controller.signal })
       .then((reply) => {
         if (reply.sessionId) {
+          if (reply.sessionId !== sessionRef.current) conversationRegionRef.current = null // 새 대화: 앞 기록은 쓰지 않음
           sessionRef.current = reply.sessionId
           saveSessionId(reply.sessionId)
           setMemoryOff(false)
+          const update = reply.conversationRegion
+          if (update?.record && (update.action === 'set' || update.action === 'clear')) {
+            conversationRegionRef.current = update.record
+            saveConversationRegion(update.record)
+          }
         } else {
           setMemoryOff(true)
         }
@@ -193,6 +205,7 @@ export default function Chat() {
     speech.abort()
     stopSpeaking()
     sessionRef.current = null
+    conversationRegionRef.current = null
     clearSessionId()
     setMessages([])
     setSend({ status: 'idle' })

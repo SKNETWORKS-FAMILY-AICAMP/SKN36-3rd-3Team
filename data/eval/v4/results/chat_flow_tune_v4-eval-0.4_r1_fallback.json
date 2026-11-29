@@ -1,0 +1,5531 @@
+{
+ "what": "4차 채팅 전체 흐름 소규모 측정 (의도 확인·묶음별 검색·근거 판정·답변, 실제 LLM). 공식 성능 아님. 답변은 사람이 확인해야 함",
+ "manifest": {
+  "name": "v4-eval-0.4",
+  "revision": 1
+ },
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "collection": "welfare_chunks_v3_6efc3b7671b3",
+ "model": "gpt-4.1-mini",
+ "region_memory": "record",
+ "region_memory_note": "고정된 이전 대화로 만든 평가 입력. 모든 사용자 말을 검색한 차례로 가정해 기록을 다시 만듦. 실제 세션의 저장·유실·화면 변경 검증과는 별개",
+ "measured_at": "2026-11-29T13:15:07",
+ "code_sha256": {
+  "script": "e1390f3d7e080750801d8eca3909297f57a0ebf679fd20c7b22753da2f7e823a"
+ },
+ "usage": {
+  "input": 676275,
+  "output": 40284,
+  "calls": 157,
+  "preflight_calls": 1,
+  "fallback_input": 21,
+  "fallback_output": 2,
+  "fallback_calls": 1,
+  "fallback_preflight_calls": 1,
+  "estimated_usd": 0.335,
+  "price_basis": {
+   "input": 0.4,
+   "output": 1.6
+  },
+  "judge_fallback_model": "gpt-4.1",
+  "fallback_price_basis": {
+   "input": 2.0,
+   "output": 8.0
+  },
+  "seconds": 623.4
+ },
+ "summary": {
+  "questions": 58,
+  "answer_status": {
+   "no_evidence": 9,
+   "success": 48,
+   "error": 1
+  },
+  "gold_in_sources": "26/30",
+  "no_local_when_none": "13/13",
+  "age_limit_in_answer": "3/3",
+  "age_limit_not_applicable": [
+   "L003",
+   "L005",
+   "L007",
+   "L030",
+   "V001",
+   "V004",
+   "V006",
+   "V007",
+   "V008",
+   "V024"
+  ],
+  "national_gold_in_candidates": "21/23",
+  "national_gold_kept_after_judge": "20/23",
+  "national_setup_not_applied": [],
+  "llm_errors": {
+   "L006": "evidence_check:OpenAITimeoutError"
+  },
+  "judge_fallback_used": {},
+  "by_group": {
+   "bath": {
+    "questions": 4,
+    "gold_in_sources_n": 3,
+    "gold_in_sources": 3,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "hearing": {
+    "questions": 10,
+    "gold_in_sources_n": 2,
+    "gold_in_sources": 2,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "heating": {
+    "questions": 4,
+    "gold_in_sources_n": 2,
+    "gold_in_sources": 2,
+    "national_gold_in_candidates_n": 3,
+    "national_gold_in_candidates": 3,
+    "national_gold_kept_n": 3,
+    "national_gold_kept": 2,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "hotwater": {
+    "questions": 9,
+    "gold_in_sources_n": 7,
+    "gold_in_sources": 7,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "lonely": {
+    "questions": 8,
+    "gold_in_sources_n": 5,
+    "gold_in_sources": 5,
+    "national_gold_in_candidates_n": 6,
+    "national_gold_in_candidates": 5,
+    "national_gold_kept_n": 6,
+    "national_gold_kept": 5,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "meal": {
+    "questions": 17,
+    "gold_in_sources_n": 8,
+    "gold_in_sources": 4,
+    "national_gold_in_candidates_n": 14,
+    "national_gold_in_candidates": 13,
+    "national_gold_kept_n": 14,
+    "national_gold_kept": 13,
+    "no_policy_n": 6,
+    "no_local_when_none": 6
+   },
+   "repair": {
+    "questions": 2,
+    "gold_in_sources_n": 1,
+    "gold_in_sources": 1,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   },
+   "water_bill": {
+    "questions": 4,
+    "gold_in_sources_n": 2,
+    "gold_in_sources": 2,
+    "no_policy_n": 1,
+    "no_local_when_none": 1
+   }
+  },
+  "by_regression_overlap": {}
+ },
+ "per_question": [
+  {
+   "qid": "L001",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "draft",
+   "question": "배고파",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "밥이나 도시락을 지원받고 싶어요"
+    },
+    {
+     "id": "2",
+     "label": "쌀이나 식료품이 필요해요"
+    },
+    {
+     "id": "3",
+     "label": "혼자서 밥을 차리기 어려워요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "식사 때문에 어떤 어려움이 있으신가요?\n\n1. 밥이나 도시락을 지원받고 싶어요\n2. 쌀이나 식료품이 필요해요\n3. 혼자서 밥을 차리기 어려워요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "L002",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "draft",
+   "question": "배고파",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "밥이나 도시락을 지원받고 싶어요"
+    },
+    {
+     "id": "2",
+     "label": "쌀이나 식료품이 필요해요"
+    },
+    {
+     "id": "3",
+     "label": "혼자서 밥을 차리기 어려워요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "식사 때문에 어떤 어려움이 있으신가요?\n\n1. 밥이나 도시락을 지원받고 싶어요\n2. 쌀이나 식료품이 필요해요\n3. 혼자서 밥을 차리기 어려워요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "L003",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는데 밥 챙겨 먹기가 힘들어. 밥 갖다주는 데 없나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "횡성군 어르신 식사 배달 서비스 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 2,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "횡성군에서 밥을 배달해 주는 노인 식사 지원 사업에 관한 정보는 현재 자료에 없습니다. 다만, 전국적으로는 거동이 불편한 저소득 노인에게 도시락 배달 서비스를 제공하는 제도가 있습니다.\n\n- **지원 대상:** 60세 이상 거동이 불편하고 저소득인 노인, 또는 시장·군수·구청장이 필요하다고 인정하는 독거노인 등이 대상입니다.\n- **지원 내용:** 밥, 국, 반찬, 죽 등 다양한 형태의 식사를 집으로 배달해 주며, 건강 상태에 맞는 치료식도 제공할 수 있습니다.\n- **신청 장소:** 거주지 가까운 주민센터나 읍·면사무소에 문의하시면 자세한 안내와 신청 방법을 알려줍니다.\n\n지금 가까운 주민센터에 연락하거나 방문해서 식사 배달 서비스가 횡성군에서 운영되는지, 신청 자격과 절차를 상담받아 보시는 것이 좋겠습니다. 혹시 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 60
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "elderly_welfare_2026_vol1_p0147_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "policy::local:WLF00000619::fixed::0001",
+     "evidence_group": "local",
+     "why": "횡성군 저소득 결식우려 재가노인 식사배달사업 안내",
+     "quote_unverified": "사업명: 저소득 결식우려 재가노인 식사배달사업 지역: 강원특별자치도 횡성군 지원 대상: 결식우려가 있는 저소득 노인 지원 내용: 주2회 도시락 또는 반찬 배달"
+    },
+    {
+     "chunk_id": "guideline::welfare_services_2026_p0209_02::fixed::0001",
+     "evidence_group": "national",
+     "why": "노인맞춤돌봄서비스에서 식사관리 및 일상생활 지원 안내",
+     "quote_unverified": "가사활동지원 식사관리, 청소관리 읍면동 행정복지센터에 신청서 접수 → 대상자 선정조사 및 서비스 상담"
+    }
+   ],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": false,
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "L004",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "다리가 아파서 밥을 못 해 먹어. 도시락 같은 거 갖다주는 데 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 고성군 어르신 도시락 배달 서비스 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "고성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00003393",
+    "elderly_welfare_2026_vol1_p0230_01"
+   ],
+   "kept_titles": [
+    "저소득 재가노인 식사배달사업",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "다리가 아파서 밥을 못 해 드실 때, 강원 고성군에서는 저소득 거동 불편 어르신께 도시락을 배달해 주는 지원이 있습니다.\n\n- **지원 대상:** 65세 이상 저소득 거동 불편 어르신 중 결식 우려가 있는 분\n- **지원 내용:** 주 5회(월~금) 밥과 반찬을 집으로 직접 배달해 드립니다\n- **신청 방법:** 고성군 읍면사무소에 방문하거나 전화로 신청하며, 수시로 실태조사를 통해 대상자를 선정합니다\n- **문의처:** 고성군 행정복지국 복지과 033-680-3517로 연락하시면 자세한 안내를 받으실 수 있습니다\n\n먼저 가까운 읍면사무소에 연락해 보시고, 지원 대상인지 상담을 받아보시는 것이 좋겠습니다. 도움이 더 필요하시면 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 54
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0150_03",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0210_01",
+    "elderly_welfare_2026_vol1_p0147_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L005",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "태백에 혼자 계신 엄마가 끼니를 자주 거르세요. 식사 챙겨 주는 서비스가 있을까요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 어르신 식사 지원 서비스 및 식사 배달 사업",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "태백시에 사시는 어르신께서 끼니를 거르실 걱정이 있으시면, 식사 배달이나 경로식당 무료급식 같은 지원이 있을 수 있습니다. 다만, 태백시에서 구체적으로 운영하는지는 주민센터에 문의하셔야 합니다.\n\n- **지원 내용:** 저소득 거동 불편 어르신께는 밥, 국, 반찬 등을 집으로 배달해 드리는 서비스가 있습니다. 경로식당에서 무료로 식사를 제공받을 수도 있습니다.\n- **지원 대상:** 보통 60세 이상 저소득 어르신이나 거동이 불편한 분들이 대상이며, 독거노인도 포함됩니다.\n- **문의처:** 태백시 주민센터나 노인복지 관련 부서에 연락하셔서 현재 운영 중인 식사 지원 서비스가 있는지 확인해 보세요.\n\n먼저 어머님께서 거동이 불편하신지, 또는 경제적으로 어려우신지 알려주시면 더 자세히 안내해 드릴 수 있습니다. 도움이 필요하시면 주민센터에 방문하거나 전화로 상담해 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 50
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0310_04",
+    "elderly_welfare_2026_vol1_p0147_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "policy::local:WLF00003550::fixed::0001",
+     "evidence_group": "local",
+     "why": "태백시 저소득 재가노인 식사배달사업으로 식사 거르는 우려 어르신에게 도시락 배달 지원",
+     "quote_unverified": "가정형편이 어렵거나 거돌불편 등 부득이한 사정으로 식사를 거를 우려가 있는 저소득 생계곤란 어르신에게 매일 도시락 제작 가정배달 실시"
+    }
+   ],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": false,
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "L006",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는데 밥 챙겨 먹기가 힘들어. 밥 갖다주는 데 없나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 어르신 식사 배달 서비스 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "error",
+   "safety_status": "normal",
+   "evidence_verdict": "error",
+   "relevance": {
+    "status": "failed",
+    "reason": "llm_error"
+   },
+   "sources": [],
+   "kept_titles": [
+    "강릉시 어르신 이.미용비 지원사업",
+    "강릉시 아이돌봄서비스 본인부담금 추가 지원",
+    "어르신 이·미용비 지원 사업",
+    "강릉시 보훈명예수당 지원",
+    "국가유공자 및 참전유공자 지원",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "지금 답변을 만드는 기능에 문제가 생겨 안내를 드리지 못했어요. 잠시 후 다시 물어봐 주세요. 급하시면 129(보건복지상담센터)로 전화하실 수 있어요.",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": "evidence_check:OpenAITimeoutError",
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 48
+   },
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": [],
+   "national_gold_in_candidates": false,
+   "national_gold_kept": false,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L007",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "밥 해 먹기가 힘든데 반찬이라도 갖다주는 데 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시"
+   },
+   "intent": "search",
+   "search_query": "충청남도 당진시 어르신 반찬 배달 서비스 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "충청남도",
+     "sigungu": "당진시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "충청남도 당진시에서 밥 해 먹기 힘들 때 반찬이나 식사를 배달해 주는 구체적인 정책 정보는 현재 자료에 없습니다. 다만, 전국적으로 저소득 거동불편 어르신을 위한 식사배달 서비스가 있습니다.\n\n- **지원 대상:** 60세 이상 거동이 불편하고 저소득인 어르신(기초생활수급자, 차상위계층 등)이 주로 대상입니다.\n- **지원 내용:** 밥, 국, 반찬 등 집에서 드실 수 있도록 배달해 주는 서비스가 있습니다. 건강 상태에 따라 치료식도 제공될 수 있습니다.\n- **신청 장소:** 가까운 읍면동 주민센터나 행정복지센터에 문의하시면 됩니다.\n\n당진시에서 이런 서비스를 운영하는지, 신청 방법과 자격 조건은 주민센터에 직접 문의하시는 것이 가장 정확합니다. 지금 가까운 주민센터에 전화나 방문해서 상담을 받아 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 49
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0210_01",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "welfare_services_2026_p0211_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": [],
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "L008",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "draft",
+   "question": "집에 따뜻한 물이 안 나와",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "난방이나 온수 지원이 필요해요"
+    },
+    {
+     "id": "2",
+     "label": "수리나 점검 도움을 받고 싶어요"
+    },
+    {
+     "id": "3",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "따뜻한 물이 안 나와서 어떤 어려움이 있으신가요?\n\n1. 난방이나 온수 지원이 필요해요\n2. 수리나 점검 도움을 받고 싶어요\n3. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "L009",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "보일러가 고장 나서 따뜻한 물이 안 나와. 고칠 돈이 없는데 도와주는 데 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 난방비 지원 및 보일러 수리 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00003720",
+    "welfare_services_2026_p0044_01"
+   ],
+   "kept_titles": [
+    "저소득층 긴급집수리사업",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "보일러 고장으로 따뜻한 물이 안 나올 때, 강원 횡성군에서는 저소득층을 위한 긴급집수리 지원과 에너지효율 개선 사업이 있습니다.\n\n- **신청 장소:** 횡성군 복지정책과나 읍면동 주민센터(행정복지센터)에 문의하거나 방문하세요.\n- **지원 대상:** 국민기초생활수급자, 차상위계층, 읍면장이 추천한 저소득층이 대상입니다.\n- **지원 내용:** 보일러 교체, 난방시설 수리, 단열공사 등 집수리와 에너지 효율 개선을 도와줍니다.\n- **문의처:** 횡성군 복지정책과 033-340-2131 또는 저소득층 에너지효율개선사업 콜센터 1670-7653에 연락해 보세요.\n\n먼저 주민센터나 복지정책과에 연락해 본인의 상황을 말씀드리고, 지원 자격과 절차를 자세히 안내받으시길 권해드립니다. 도움이 필요하시면 연락해 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 65
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0044_01",
+    "elderly_welfare_2026_vol1_p0068_01",
+    "welfare_services_2026_p0039_01",
+    "basic_pension_2026_p0252_01",
+    "elderly_welfare_2026_vol2_p0145_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0044_01"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L010",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "보일러가 오래돼서 온수가 안 나와요. 수리비 지원받을 수 있어요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 노인 보일러 수리비 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00006338",
+    "welfare_services_2026_p0044_01"
+   ],
+   "kept_titles": [
+    "태백시 주거취약계층 주거환경개선 지원사업",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "보일러가 오래돼서 온수가 안 나오는 경우, 태백시에서는 주거취약계층을 대상으로 보일러 수리비 지원이 있을 수 있습니다.\n\n- **지원 대상:** 태백시에 1년 이상 살고, 소득이 기준 중위소득 150% 이하인 주거취약계층(노후 주택 거주자)입니다.\n- **지원 내용:** 최대 200만 원 이내에서 집 안의 노후 설비 수리비를 지원하며, 보일러 수리도 포함될 수 있습니다.\n- **신청 장소:** 태백시 관할 동 행정복지센터에 직접 방문하여 신청하시면 됩니다.\n\n이 지원은 소득과 거주 조건을 충족해야 하니, 먼저 동 주민센터에 문의해 보시는 것이 좋습니다. 혹시 소득이나 거주 조건에 대해 더 알고 싶으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 42
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0044_01",
+    "elderly_welfare_2026_vol1_p0068_01",
+    "elderly_welfare_2026_vol1_p0113_01",
+    "elderly_welfare_2026_vol1_p0057_02",
+    "elderly_welfare_2026_vol1_p0052_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0044_01"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L011",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "보일러가 고장 나서 따뜻한 물이 안 나와. 고칠 돈이 없는데 도와주는 데 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 보일러 수리 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "welfare_services_2026_p0044_01"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "보일러 고장으로 따뜻한 물이 안 나오는 문제는 저소득층 에너지 효율 개선 지원 사업을 통해 도움을 받을 수 있습니다.\n\n- **지원 대상:** 기초생활수급자, 차상위계층, 복지사각지대 추천 가구 등 저소득층이 대상입니다.\n- **지원 내용:** 보일러 고장 시 고효율 보일러 교체와 단열, 창호, 바닥 공사 등 주택 에너지 환경 개선을 지원합니다.\n- **신청 장소:** 강릉시 읍면동 주민센터(행정복지센터)에 신청하시면 됩니다.\n\n다만, 주택 소유주의 동의가 필요하고, 현장 조사 후 지원 여부가 결정됩니다. 강릉시에서 이 사업을 시행하는지 주민센터에 꼭 문의해 보세요.\n\n지금 가까운 주민센터에 연락하거나 방문해서 보일러 문제와 지원 가능 여부를 상담받아 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 56
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0039_01",
+    "welfare_services_2026_p0280_03",
+    "elderly_welfare_2026_vol2_p0134_01",
+    "elderly_welfare_2026_vol1_p0113_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0044_01"
+   ],
+   "quote_dropped": [],
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L012",
+   "group_id": "heating",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "draft",
+   "question": "방이 너무 추워",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "난방비가 부담돼요"
+    },
+    {
+     "id": "2",
+     "label": "난방기구가 고장 났어요"
+    },
+    {
+     "id": "3",
+     "label": "따뜻한 곳에서 지내고 싶어요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "방이 추운 것 때문에 어떤 어려움이 있으신가요?\n\n1. 난방비가 부담돼요\n2. 난방기구가 고장 났어요\n3. 따뜻한 곳에서 지내고 싶어요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "L013",
+   "group_id": "heating",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "기름값이 비싸서 겨울에 보일러를 못 틀어. 난방비 보태주는 거 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시"
+   },
+   "intent": "search",
+   "search_query": "충청남도 당진시 난방비 지원 사업 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "충청남도",
+     "sigungu": "당진시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00005059",
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0042_01"
+   ],
+   "kept_titles": [
+    "당진형 에너지 바우처 사업",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "겨울철 난방비 부담을 줄이려면 충청남도 당진시에서 '당진형 에너지 바우처 사업'을 확인해 보실 수 있습니다.\n\n- **지원 대상:** 당진시에 사는 무주택 가구 중 소득이 중위소득 50% 이하인 분들이 대상입니다. 주거급여를 받지 않는 분이어야 합니다.\n- **지원 내용:** 난방비로 9만 원에서 18만 원까지 차등 지원해 드립니다.\n- **신청 방법:** 별도로 신청하지 않아도 자동으로 지원됩니다.\n- **문의처:** 당진시 건설도시국 주택개발과 (041-350-4502)로 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n또한, 전국적으로는 기초생활수급자 등 저소득층을 위한 '에너지바우처' 제도가 있지만, 자격과 신청 방법이 다르니 주민센터에 문의해 보시는 것이 좋습니다.\n\n지금은 당진시 담당 부서에 전화해 본인의 상황에 맞는 지원을 받을 수 있는지 상담받아 보시는 것을 권해 드립니다. 난방비 지원 외에 집안 단열이나 보일러 교체 지원도 가능한지 궁금하시면 알려 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 90
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0044_01",
+    "elderly_welfare_2026_vol1_p0068_01",
+    "basic_pension_2026_p0252_01",
+    "basic_pension_2026_p0244_01",
+    "welfare_services_2026_p0042_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0042_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L014",
+   "group_id": "heating",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "겨울에 난방비가 너무 많이 나와서 걱정이야. 지원받을 수 있는 게 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 철원군 난방비 지원 제도 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "철원군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00003299"
+   ],
+   "kept_titles": [
+    "저소득층 냉·난방비 지원사업"
+   ],
+   "answer": "겨울 난방비 걱정이 있으시면, 강원 철원군에서는 저소득층과 취약계층을 대상으로 난방비 지원이 있습니다.\n\n- **지원 대상:** 국민기초생활보장 수급자, 차상위계층, 그리고 복지사각지대에 있는 난방 취약가구입니다.\n- **지원 내용:** 난방비로 1년에 한 번 20만원에서 최대 30만원까지 지원받을 수 있습니다.\n- **신청 장소:** 철원군 읍·면사무소에 방문하여 신청하고, 읍·면장의 추천이 필요합니다.\n- **문의처:** 철원군 주민생활지원실 전화 033-450-5743로 문의하시면 자세한 안내를 받으실 수 있습니다.\n\n먼저 가까운 읍·면사무소에 방문해 난방비 지원 신청이 가능한지 상담해 보시는 것이 좋겠습니다. 난방비 지원을 받으실 수 있는지 궁금하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 73
+   },
+   "national_candidates": [
+    "basic_pension_2026_p0252_01",
+    "elderly_welfare_2026_vol1_p0068_01",
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0042_01",
+    "basic_pension_2026_p0244_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": false,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L015",
+   "group_id": "heating",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "기름값이 비싸서 겨울에 보일러를 못 틀어. 난방비 보태주는 거 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 고성군 난방비 지원 사업 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "고성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0042_01"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "기름값이 비싸서 난방비가 부담되실 때, 강원 고성군에서 시행하는 별도의 난방비 직접 지원 정책은 현재 확인되지 않습니다. 다만, 전국적으로 저소득층을 위한 에너지바우처와 주택 에너지 효율 개선 지원 제도가 있습니다.\n\n- **에너지바우처:** 기초생활수급자 등 저소득층이 전기, 도시가스, 등유 등 난방에 필요한 에너지를 살 때 쓸 수 있는 바우처를 지원합니다. 신청은 주민센터에서 하며, 지원 대상인지 확인이 필요합니다.\n- **저소득층 에너지효율 개선:** 노후 주택의 단열, 보일러 교체 등을 지원해 난방비 부담을 줄여주는 사업입니다. 주택 소유주의 동의가 필요하며, 주민센터에서 신청할 수 있습니다.\n- **신청 장소:** 가까운 읍면동 주민센터(행정복지센터)에 문의하시면 자세한 안내와 신청 도움을 받으실 수 있습니다.\n\n지금 가까운 주민센터에 전화하거나 방문해서 본인 상황에 맞는 지원 대상인지 상담받아 보시는 것을 권해 드립니다. 난방비 지원 외에 다른 도움이 필요하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 74
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0068_01",
+    "welfare_services_2026_p0044_01",
+    "basic_pension_2026_p0244_01",
+    "elderly_welfare_2026_vol1_p0147_01",
+    "welfare_services_2026_p0042_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0042_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L016",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "draft",
+   "question": "귀가 잘 안 들려",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "보청기 지원이 궁금해요"
+    },
+    {
+     "id": "2",
+     "label": "병원 진료가 필요해요"
+    },
+    {
+     "id": "3",
+     "label": "일상생활에서 어려움이 있어요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "귀가 잘 안 들려서 어떤 도움이 필요하신가요?\n\n1. 보청기 지원이 궁금해요\n2. 병원 진료가 필요해요\n3. 일상생활에서 어려움이 있어요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "L017",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "영감이 귀가 어두워서 보청기를 해야 하는데 너무 비싸. 보태주는 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 보청기 비용 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00004035"
+   ],
+   "kept_titles": [
+    "횡성군 어르신 보청기 및 보행기 지원사업"
+   ],
+   "answer": "횡성군에서는 저소득 어르신 중 난청 진단을 받은 분께 보청기 구입비용을 지원하는 사업이 있습니다.\n\n- **지원 대상:** 만 70세 이상이고 난청 진단(이비인후과 전문의 진단서 필요)을 받은 저소득 어르신(기초생활수급자, 차상위계층, 기초연금 수급자)\n- **지원 내용:** 보청기 구입 비용 일부를 지원해 드립니다.\n- **신청 장소:** 횡성군 읍면 행정복지센터 복지팀에 직접 방문하여 신청하시면 됩니다.\n- **문의처:** 횡성군 가족복지과 033-340-2150으로 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n먼저 가까운 읍면사무소에 가셔서 지원 자격과 신청 방법을 상담받아 보시는 것이 좋겠습니다. 혹시 어르신의 나이나 진단서 준비 상황을 알려주실 수 있나요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 55
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0170_02",
+    "welfare_services_2026_p0137_01",
+    "welfare_services_2026_p0238_01",
+    "welfare_services_2026_p0095_03",
+    "welfare_services_2026_p0248_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L018",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "귀가 안 들려서 보청기 맞추고 싶은데 지원 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경상북도",
+    "sigungu": "영천시"
+   },
+   "intent": "search",
+   "search_query": "경상북도 영천시 보청기 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경상북도",
+    "sigungu": "영천시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경상북도",
+     "sigungu": "영천시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00005481",
+    "welfare_services_2026_p0263_03"
+   ],
+   "kept_titles": [
+    "난청 어르신 보청기 지원 사업",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "경상북도 영천시에 사시는 난청 어르신께서는 보청기 구입비용 지원을 받을 수 있는 제도가 있습니다.\n\n- **지원 대상:** 이비인후과 전문의에게 난청 진단을 받은 어르신 중 우선순위에 따라 지원합니다. (예: 기초생활수급자, 기초연금 수급자, 난청 정도가 심한 분 등)\n- **지원 내용:** 보청기 구입비용을 현금으로 지원해 드립니다.\n- **신청 장소:** 영천시 읍면동 행정복지센터에 방문하여 신청하시면 됩니다.\n- **문의처:** 영천시 문화관광복지국 사회복지과 전화 054-330-6606로 문의하세요.\n\n먼저 가까운 읍면동 주민센터에 가셔서 난청 진단서와 필요한 서류를 준비해 신청하시면 됩니다. 신청 기간이 따로 있으니 미리 확인해 주세요. 도움이 더 필요하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 76
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0342_01",
+    "welfare_services_2026_p0263_03",
+    "elderly_welfare_2026_vol2_p0145_01",
+    "welfare_services_2026_p0245_01",
+    "elderly_welfare_2026_vol2_p0152_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0263_03"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "guideline::welfare_services_2026_p0245_01::fixed::0001",
+     "evidence_group": "national",
+     "why": "전국 등록장애인 대상 보청기 건강보험 급여 지원 안내",
+     "quote_unverified": "보청기, 의지･보조기, 맞춤형 교정용 신발 등 건강보험 대상자 90% 지원"
+    }
+   ],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L019",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "귀가 안 들려서 보청기 맞추고 싶은데 지원 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 보청기 지원 사업 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "insufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [],
+   "kept_titles": [],
+   "answer": "현재 확인된 복지자료에서는 해당 내용을 찾지 못했어요. 확인되지 않은 지원을 있다고 안내하지는 않을게요. 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 72
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol2_p0145_01",
+    "basic_pension_2026_p0039_01",
+    "elderly_welfare_2026_vol2_p0152_01",
+    "basic_pension_2026_p0052_01",
+    "welfare_services_2026_p0252_02"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L020",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "보청기 지원해 주는 데 있어?",
+   "history": [],
+   "region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 보청기 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null,
+    "source": "screen",
+    "screen": {
+     "kind": "sido_only",
+     "sido": "강원특별자치도",
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00004035",
+    "local:WLF00006160",
+    "welfare_services_2026_p0245_01"
+   ],
+   "kept_titles": [
+    "횡성군 어르신 보청기 및 보행기 지원사업",
+    "고성군 노인 보청기 구입비 지원",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "강원특별자치도 내 일부 시·군에서 70세 이상 어르신 중 난청 진단을 받으신 분께 보청기 지원이 있습니다. 다만, 시·군마다 지원 조건과 방법이 다르니 사시는 시·군을 알려주시면 더 자세히 안내해 드릴 수 있습니다.\n\n- **횡성군 보청기 지원:** 만 70세 이상 저소득 난청 어르신이 대상이며, 보청기 구입비를 지원합니다. 읍면 행정복지센터에 방문 신청해야 합니다.\n- **고성군 보청기 지원:** 만 70세 이상이고 난청 진단을 받은 기초생활수급자, 차상위, 기초연금 수급자가 대상이며, 구입비 일부를 지원합니다. 읍면동 주민센터에 방문 신청합니다.\n- **전국 건강보험 장애인 보조기기 급여:** 등록 장애인이면 보청기 구입비 일부를 건강보험공단이나 주민센터에 신청해 지원받을 수 있습니다. 자격과 본인 부담금은 확인이 필요합니다.\n\n먼저 사시는 시·군을 알려주실 수 있나요? 그러면 해당 지역 지원 내용을 자세히 알려드리겠습니다.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 72
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol2_p0152_01",
+    "basic_pension_2026_p0039_01",
+    "elderly_welfare_2026_vol2_p0145_01",
+    "basic_pension_2026_p0052_01",
+    "welfare_services_2026_p0245_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0245_01"
+   ],
+   "quote_dropped": []
+  },
+  {
+   "qid": "L021",
+   "group_id": "bath",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "목욕탕 한번 가고 싶은데 돈이 아까워. 목욕비 주는 거 있다던데?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 어르신 목욕비 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00001204"
+   ],
+   "kept_titles": [
+    "횡성군 노인 목욕 및 이미용 지원사업"
+   ],
+   "answer": "횡성군에서는 만 70세 이상 어르신께 목욕비를 지원하는 상품권을 드리는 사업이 있습니다.\n\n- **지원 대상:** 만 70세 이상이고 횡성군에 계속 거주하시는 어르신\n- **지원 내용:** 목욕과 이미용 업소에서 쓸 수 있는 횡성사랑상품권(카드형)을 드립니다\n- **신청 장소:** 주소지 행정복지센터 맞춤형복지부서에 방문하셔서 신청하시면 됩니다\n\n먼저 주민센터에 가셔서 신청할 수 있는지 확인해 보시면 좋겠습니다. 혹시 신청 방법이나 준비물에 대해 더 궁금하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 89
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0206_02",
+    "welfare_services_2026_p0212_02",
+    "welfare_services_2026_p0206_03",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol2_p0111_03"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L022",
+   "group_id": "bath",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "머리도 깎고 목욕도 하고 싶은데 지원해 주는 거 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시"
+   },
+   "intent": "search",
+   "search_query": "충청남도 당진시 어르신 목욕 및 이·미용 서비스 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "충청남도",
+    "sigungu": "당진시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "충청남도",
+     "sigungu": "당진시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00005905"
+   ],
+   "kept_titles": [
+    "당진시 노인 목욕비 및 이미용비 지원"
+   ],
+   "answer": "충청남도 당진시에 사시는 70세 이상 기초생활수급자나 차상위계층 어르신께서는 목욕과 이미용(머리 깎기) 비용을 지원받을 수 있습니다.\n\n- **지원 대상:** 당진시에 사는 만 70세 이상 기초생활수급자와 법정 차상위계층 어르신\n- **지원 내용:** 1년에 24장, 총 144,000원 상당의 당진사랑상품권을 분기마다 6장씩 드립니다. 1장당 6,000원이며 목욕과 이미용 비용으로 쓸 수 있습니다.\n- **신청 장소:** 당진시 문화복지국 경로장애인과에 직접 방문해서 신청하셔야 합니다.\n- **문의처:** 041-350-3346로 전화하시면 자세한 안내를 받으실 수 있습니다.\n\n먼저 가까운 주민센터나 경로장애인과에 방문해 신청해 보시는 것이 좋겠습니다. 혹시 지원 대상에 해당하는지 더 궁금한 점 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 58
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0211_01",
+    "welfare_services_2026_p0206_02",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol2_p0111_03",
+    "welfare_services_2026_p0206_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L023",
+   "group_id": "bath",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "머리 깎을 돈이 없어. 이발비 도와주는 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 이발비 지원 서비스",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00006056",
+    "local:WLF00004097"
+   ],
+   "kept_titles": [
+    "강릉시 어르신 이.미용비 지원사업",
+    "어르신 이·미용비 지원 사업"
+   ],
+   "answer": "강릉시에서는 경제적으로 어려운 65세 이상 어르신께 이발비를 도와주는 지원이 있습니다.\n\n- **지원 대상:** 강릉시에 사는 만 65세 이상 기초생활수급자(생계, 의료급여 수급자) 어르신이 대상입니다.\n- **지원 내용:** 연 8매, 반기별 4매의 이·미용권을 드리며, 1매당 1만원권입니다.\n- **신청 방법:** 별도 신청 없이 지원되니, 대상자라면 자동으로 받을 수 있습니다.\n\n더 자세한 내용이나 자격 확인은 강릉시 복지민원국 경로장애인과(033-640-5367)에 문의해 보시는 것이 좋습니다.\n\n혹시 본인이 기초생활수급자인지 알고 계신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 51
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0223_02",
+    "welfare_services_2026_p0053_02",
+    "welfare_services_2026_p0115_01",
+    "welfare_services_2026_p0026_01",
+    "welfare_services_2026_p0254_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L024",
+   "group_id": "bath",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "목욕탕 한번 가고 싶은데 돈이 아까워. 목욕비 주는 거 있다던데?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 어르신 목욕비 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": "insufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [],
+   "kept_titles": [],
+   "answer": "현재 확인된 복지자료에서는 해당 내용을 찾지 못했어요. 확인되지 않은 지원을 있다고 안내하지는 않을게요. 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 81
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0203_02",
+    "welfare_services_2026_p0206_02",
+    "welfare_services_2026_p0212_02",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0211_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L025",
+   "group_id": "water_bill",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "draft",
+   "question": "수도세가 너무 많이 나와",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "clarify",
+   "search_query": "",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "수도세 감면이나 지원을 받고 싶어요"
+    },
+    {
+     "id": "2",
+     "label": "수도세 고지서가 이해가 안 돼요"
+    },
+    {
+     "id": "3",
+     "label": "수도세 납부가 어려워요"
+    },
+    {
+     "id": "4",
+     "label": "다른 도움이 필요해요"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "수도세 때문에 어떤 어려움이 있으신가요?\n\n1. 수도세 감면이나 지원을 받고 싶어요\n2. 수도세 고지서가 이해가 안 돼요\n3. 수도세 납부가 어려워요\n4. 다른 도움이 필요해요",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "L026",
+   "group_id": "water_bill",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "기초수급자인데 수도요금 깎아주는 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 고성군 기초수급자 수도요금 감면 제도 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "고성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "고성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00000445",
+    "welfare_services_2026_p0022_01",
+    "welfare_services_2026_p0212_02"
+   ],
+   "kept_titles": [
+    "상수도요금감면",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "기초생활수급자이시면 강원특별자치도 고성군에서 상수도요금 감면 혜택을 받을 수 있습니다.\n\n- **지원 대상:** 국민기초생활보장수급자(기초생활수급자)로 상수도를 사용하는 분\n- **지원 내용:** 상수도 요금 일부 또는 전부를 깎아줍니다\n- **신청 장소:** 고성군 읍면사무소 복지 담당자에게 직접 방문하여 신청하세요\n- **문의처:** 고성군 행정복지국 복지과 전화 033-680-3323 또는 033-680-3322로 문의하시면 자세히 안내받으실 수 있습니다\n\n먼저 가까운 읍면사무소에 방문하셔서 신청 절차를 알아보시면 좋겠습니다. 다른 공공요금 감면도 궁금하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 60
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0022_01",
+    "basic_pension_2026_p0050_01",
+    "welfare_services_2026_p0212_02",
+    "basic_pension_2026_p0252_01",
+    "welfare_services_2026_p0266_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0022_01",
+    "welfare_services_2026_p0212_02"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L027",
+   "group_id": "water_bill",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "수급자는 수도세 감면된다던데 맞아?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 철원군 수급자 수도세 감면 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "철원군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "철원군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00003163",
+    "welfare_services_2026_p0022_01",
+    "welfare_services_2026_p0212_02"
+   ],
+   "kept_titles": [
+    "국민기초생활보장수급자 수도요금 감면",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "네, 강원특별자치도 철원군에서는 기초생활수급자분들이 수도요금 감면 혜택을 받을 수 있습니다.\n\n- **지원 대상:** 생계, 의료, 주거급여를 받는 기초생활수급자분들이 대상입니다.\n- **지원 내용:** 12㎥ 이내의 수도 사용량에 대해 수도요금이 감면됩니다.\n- **신청 장소:** 철원군 읍면동 주민센터에 방문하여 신청하시면 됩니다.\n\n먼저 가까운 주민센터에 방문하셔서 신청 절차를 문의해 보시는 것이 좋습니다. 혹시 다른 공공요금 감면도 궁금하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 62
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0022_01",
+    "welfare_services_2026_p0212_02",
+    "basic_pension_2026_p0050_01",
+    "welfare_services_2026_p0266_02",
+    "basic_pension_2026_p0252_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0022_01",
+    "welfare_services_2026_p0212_02"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L028",
+   "group_id": "water_bill",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "기초수급자인데 수도요금 깎아주는 거 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경상북도",
+    "sigungu": "영천시"
+   },
+   "intent": "search",
+   "search_query": "경상북도 영천시 기초수급자 수도요금 감면 제도 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경상북도",
+    "sigungu": "영천시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경상북도",
+     "sigungu": "영천시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 1,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "welfare_services_2026_p0022_01",
+    "welfare_services_2026_p0212_02",
+    "basic_pension_2026_p0252_01"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 기초연금 사업안내"
+   ],
+   "answer": "기초생활수급자분들은 수도요금 감면 혜택이 따로 안내된 자료는 없지만, 상하수도요금 감면은 읍면동 주민센터에서 신청할 수 있습니다.\n\n- **신청 장소:** 수도요금 감면은 읍면동 주민센터(행정복지센터)에서 신청합니다.\n- **지원 내용:** 상수도와 하수도 사용료를 감면해 주는 제도가 있습니다.\n- **문의처:** 가까운 읍면동 주민센터에 연락하시면 자세한 안내를 받을 수 있습니다.\n\n지금 가까운 주민센터에 전화하거나 방문해서 수도요금 감면 신청이 가능한지 문의해 보시는 것이 좋겠습니다. 수도요금 감면 외에 다른 공공요금 감면도 궁금하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 68
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0022_01",
+    "welfare_services_2026_p0212_02",
+    "basic_pension_2026_p0050_01",
+    "welfare_services_2026_p0266_02",
+    "basic_pension_2026_p0252_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0022_01",
+    "welfare_services_2026_p0212_02",
+    "basic_pension_2026_p0252_01"
+   ],
+   "quote_dropped": [],
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L029",
+   "group_id": "lonely",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "draft",
+   "question": "아무도 안 찾아와서 외로워",
+   "history": [],
+   "region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "노인 외로움 지원 서비스",
+   "search_region": {
+    "kind": "none",
+    "sido": null,
+    "sigungu": null,
+    "source": "screen",
+    "screen": {
+     "kind": "none",
+     "sido": null,
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "distress",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0067_01",
+    "elderly_welfare_2026_vol1_p0142_01",
+    "elderly_welfare_2026_vol1_p0131_03"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "외로움을 느끼실 때는 주변에서 도움을 받을 수 있는 여러 서비스가 있습니다. 특히 혼자 사시는 어르신을 위한 돌봄과 만남 지원이 있습니다.\n\n- **노인맞춤돌봄서비스:** 65세 이상이고 생활이 어려운 어르신께 안부 확인, 말벗, 생활지원 등을 해 드리는 서비스입니다. 신청 자격과 자세한 내용은 가까운 주민센터에서 확인하셔야 합니다.\n- **경로당 이용:** 가까운 경로당에서는 건강관리, 여가활동, 교육 프로그램 등이 있어 어르신들이 만나고 교류할 수 있는 공간입니다. 지역마다 운영 상황이 다르니 주민센터에 문의해 보세요.\n- **독거노인 공동생활홈:** 농촌이나 도시에서 독거노인들이 함께 생활하며 외로움을 줄이고 안전을 지키는 공동생활 공간입니다. 이 사업도 지역별로 다르니 주민센터에 문의하시면 안내받을 수 있습니다.\n\n먼저 가까운 주민센터에 연락하거나 방문하셔서 현재 상황을 말씀드리고 어떤 지원을 받을 수 있는지 상담받아 보시는 것이 좋겠습니다. 혹시 사시는 지역을 알려주실 수 있나요?\n\n요즘 어떻게 지내고 계신지 조금 더 이야기해 주시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 40
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0067_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0142_01",
+    "elderly_welfare_2026_vol1_p0131_03",
+    "welfare_services_2026_p0210_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0067_01",
+    "elderly_welfare_2026_vol1_p0142_01",
+    "elderly_welfare_2026_vol1_p0131_03"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "guideline::welfare_services_2026_p0209_02::fixed::0001",
+     "evidence_group": "national",
+     "why": "노인맞춤돌봄서비스에서 안부확인, 말벗 서비스 등 사회적 고립 해소 지원",
+     "quote_unverified": "안부확인 서비스, 말벗 서비스, 지지･격려･공감"
+    }
+   ]
+  },
+  {
+   "qid": "L030",
+   "group_id": "lonely",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 살아서 며칠씩 말 한마디 못 해. 안부라도 물어봐 주는 데 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구"
+   },
+   "intent": "search",
+   "search_query": "서울특별시 강북구 어르신 안부 확인 서비스 및 돌봄 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "서울특별시",
+     "sigungu": "강북구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00001212",
+    "local:WLF00005663",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0131_03",
+    "welfare_services_2026_p0210_01"
+   ],
+   "kept_titles": [
+    "복지사각지대 건강음료배달 사업",
+    "고독사 예방 밑반찬 지원사업 기운찬",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "혼자 사시면서 안부를 물어봐 주는 서비스가 서울 강북구에 있습니다.\n\n- **복지사각지대 건강음료배달 사업:** 저소득 돌봄이 필요한 분들께 건강음료를 배달하며 안부를 확인하는 서비스입니다. 동 주민센터에 방문 신청하시면 됩니다.\n- **노인맞춤돌봄서비스:** 65세 이상 어르신 중 돌봄이 필요한 분께 전화나 방문으로 안부 확인과 말벗, 생활 지원 등을 제공합니다. 동 주민센터에 신청하시면 됩니다.\n- **독거노인 응급안전 안심서비스:** 집에 응급호출기와 화재감지기 등을 설치해 위급 상황 시 신속히 도움을 받을 수 있습니다. 신청은 주민센터나 보건복지상담센터(129)로 문의하세요.\n\n먼저 가까운 강북구 동 주민센터에 연락해 본인의 상황을 말씀드리고 어떤 서비스가 맞는지 상담받아 보시는 것이 좋겠습니다. 도움이 필요하시면 언제든 질문해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 44
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol2_p0235_01",
+    "elderly_welfare_2026_vol1_p0131_03",
+    "welfare_services_2026_p0210_01",
+    "welfare_services_2026_p0209_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0131_03",
+    "welfare_services_2026_p0210_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true,
+   "age_limited_docs": [
+    "고독사 예방 밑반찬 지원사업 기운찬"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "L031",
+   "group_id": "lonely",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "혼자 살아서 며칠씩 말 한마디 못 해. 안부라도 물어봐 주는 데 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 어르신 안부 확인 서비스 및 돌봄 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "welfare_services_2026_p0209_02"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "혼자 사시면서 안부를 물어봐 주는 서비스는 ‘노인맞춤돌봄서비스’가 있습니다. 이 서비스는 65세 이상 어르신 중 돌봄이 필요한 분께 전화나 방문으로 안부를 확인해 드립니다.\n\n- **지원 내용:** 전화나 방문으로 안부 확인, 말벗 서비스, 생활안전 점검 등을 해 드립니다.\n- **지원 대상:** 65세 이상 기초생활수급자, 차상위계층, 기초연금 수급자 중 독거 어르신 등이 우선 대상입니다.\n- **신청 장소:** 가까운 읍면동 행정복지센터에 신청서를 내시면 됩니다.\n\n횡성군에서 이 서비스가 시행되는지 정확한 정보는 주민센터에 문의하시면 자세히 안내받으실 수 있습니다. 먼저 가까운 주민센터에 전화해 상담을 받아보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 48
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0131_03",
+    "welfare_services_2026_p0209_01",
+    "elderly_welfare_2026_vol2_p0235_01",
+    "welfare_services_2026_p0210_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0209_02"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "guideline::elderly_welfare_2026_vol1_p0131_03::fixed::0005",
+     "evidence_group": "national",
+     "why": "전국 노인돌봄 및 지원서비스에서 안부확인(전화·방문·AI·디지털) 서비스 구체적 설명",
+     "quote_unverified": "▶ 안부확인 서비스\n    ▶ 생활안전 서비스\n    ▶ 말벗 서비스\n  - 전화 안부확인\n    - 방문 안부확인\n    - AI･디지털 안부확인"
+    }
+   ],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "L044",
+   "group_id": "repair",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "지붕이 새서 비 오면 물이 떨어져. 고쳐주는 데 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 지붕 수리 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00003720"
+   ],
+   "kept_titles": [
+    "저소득층 긴급집수리사업"
+   ],
+   "answer": "횡성군에 사시는 저소득층 어르신께서는 지붕이 새는 등 집수리가 급할 때 ‘저소득층 긴급집수리사업’을 통해 도움을 받을 수 있습니다.\n\n- **지원 대상:** 국민기초수급자, 차상위계층, 읍면장이 추천한 저소득 저소득층이 대상입니다.\n- **지원 내용:** 지붕 수리, 보일러 교체, 화장실 개량 등 집수리 비용을 최대 300만원까지 지원합니다.\n- **문의처:** 횡성군 복지정책과 (전화 033-340-2131)로 연락해 자세한 상담과 신청 방법을 문의하세요.\n\n먼저 전화로 문의하셔서 지원 대상에 해당하는지 확인해 보시면 좋겠습니다. 집수리 문제로 많이 불편하시죠? 도움이 필요하시면 언제든 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 63
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0020_02",
+    "welfare_services_2026_p0039_01",
+    "elderly_welfare_2026_vol2_p0134_01",
+    "welfare_services_2026_p0044_01",
+    "elderly_welfare_2026_vol1_p0068_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "L045",
+   "group_id": "repair",
+   "regression_overlap": null,
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "draft",
+   "question": "지붕이 새서 비 오면 물이 떨어져. 고쳐주는 데 있어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 지붕 수리 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "welfare_services_2026_p0020_02",
+    "welfare_services_2026_p0039_01",
+    "welfare_services_2026_p0044_01"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "지붕이 새서 비가 들어오는 문제는 주택 수리나 보수를 지원하는 제도가 있습니다만, 강릉시에서 구체적으로 시행하는 사업은 현재 자료에 없습니다.\n\n- **지원 내용:** 주택 노후로 인한 수리나 보수가 필요한 경우, 주거환경개선 지원 사업이 있습니다. 지붕 수리 같은 큰 보수도 포함될 수 있습니다.\n- **신청 장소:** 가까운 읍면동 주민센터(행정복지센터)에 문의하시면, 지원 가능 여부와 절차를 안내받을 수 있습니다.\n- **지원 대상:** 보통 저소득층이나 기초생활수급자 등이 대상이며, 자세한 자격은 주민센터에서 확인해야 합니다.\n\n먼저 가까운 주민센터에 방문하거나 전화로 상담을 받아 보시는 것을 권해 드립니다. 혹시 다른 어려운 점이나 추가로 궁금한 점이 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 47
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0020_02",
+    "welfare_services_2026_p0039_01",
+    "elderly_welfare_2026_vol1_p0068_01",
+    "elderly_welfare_2026_vol2_p0134_01",
+    "welfare_services_2026_p0044_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0020_02",
+    "welfare_services_2026_p0039_01",
+    "welfare_services_2026_p0044_01"
+   ],
+   "quote_dropped": [],
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "V001",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는데 밥 갖다주는 데 없나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "횡성군 어르신 식사 배달 서비스 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "kept_titles": [
+    "저소득 결식우려 재가노인 식사배달사업",
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "횡성군에 사시는 어르신 중에 혼자 사시면서 밥을 챙기기 어려운 분들은 ‘저소득 결식우려 재가노인 식사배달사업’을 이용할 수 있습니다.\n\n- **지원 대상:** 횡성군에 사는 저소득 어르신 중 혼자 사시고 식사 걱정이 있는 분\n- **지원 내용:** 주 2회 도시락이나 반찬을 집으로 배달해 드립니다\n- **신청 방법:** 별도 신청 없이 자동으로 지원되며, 자세한 문의는 횡성군 가족복지과에 하시면 됩니다\n- **문의처:** 횡성군 가족복지과 전화 033-340-2150\n\n지금 가까운 주민센터나 가족복지과에 전화해 보시면 도움받는 방법을 자세히 안내해 드릴 거예요. 혹시 다른 도움이 더 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 60
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "elderly_welfare_2026_vol1_p0147_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true,
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "V002",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는 노인인데 식사 배달 지원 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 어르신 식사 배달 지원 사업 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 1,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "횡성군에서 혼자 사시는 어르신께 식사 배달 지원이 있는지 자료에는 따로 나오지 않았습니다. 다만, 전국적으로는 저소득이나 거동이 불편한 어르신을 위해 식사 배달 서비스가 운영되고 있습니다.\n\n- **지원 내용:** 저소득 거동불편 어르신에게 도시락이나 밑반찬을 배달해 드리고, 안부 확인도 함께 합니다.\n- **신청 장소:** 가까운 주민센터나 읍·면사무소에서 신청할 수 있습니다.\n- **문의처:** 횡성군 주민센터에 연락하셔서 식사 배달 서비스가 있는지 확인해 보시는 것이 좋습니다.\n\n지금 가까운 주민센터에 전화하거나 방문해서 식사 배달 지원이 가능한지 문의해 보시겠어요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 76
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "welfare_services_2026_p0206_02",
+    "elderly_welfare_2026_vol2_p0235_01",
+    "welfare_services_2026_p0150_03"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "policy::local:WLF00000619::fixed::0001",
+     "evidence_group": "local",
+     "why": "횡성군 저소득 결식우려 재가노인 식사배달사업 내용과 신청 방법 안내",
+     "quote_unverified": "사업명: 저소득 결식우려 재가노인 식사배달사업, 지원 대상: 결식우려가 있는 저소득 노인, 지원 내용: 주2회 도시락 또는 반찬 배달, 신청 방법: 직접 지원(별도 신청사항 없음)"
+    }
+   ],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": false
+  },
+  {
+   "qid": "V003",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "caregiver",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "횡성에 혼자 계신 아버지, 도시락 배달 되나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 어르신 도시락 배달 서비스 지원 대상 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0230_01"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "횡성군에서 혼자 계신 어르신께 도시락 배달 서비스가 있는지 정확한 정보는 없지만, 정부 안내서에 따르면 저소득이나 거동이 불편한 어르신에게 도시락 배달이 지원될 수 있습니다.\n\n- **지원 내용:** 저소득이나 거동이 불편한 어르신에게 도시락(밑반찬 포함) 배달과 안부 확인, 말벗 서비스가 함께 제공될 수 있습니다.\n- **신청 장소:** 가까운 횡성군 주민센터나 보건복지 관련 부서에 문의하시면 해당 지역에서 도시락 배달 서비스가 있는지 알려줍니다.\n- **문의처:** 횡성군 주민센터 전화번호를 통해 자세한 지원 가능 여부와 신청 방법을 상담받으세요.\n\n먼저 횡성군 주민센터에 연락하여 아버님께 도시락 배달 서비스가 가능한지 확인해 보시는 것이 좋겠습니다. 도움이 더 필요하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 64
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0150_03",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0210_01",
+    "welfare_services_2026_p0212_02"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01"
+   ],
+   "quote_dropped": [
+    {
+     "chunk_id": "policy::local:WLF00000619::fixed::0001",
+     "evidence_group": "local",
+     "why": "횡성군 저소득 결식우려 재가노인 대상 도시락 배달 지원",
+     "quote_unverified": "지원 대상: 결식우려가 있는 저소득 노인 지원 내용: 주2회 도시락 또는 반찬 배달"
+    }
+   ],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": false
+  },
+  {
+   "qid": "V004",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "eligibility_certainty",
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "그럼 나는 무조건 받는 거지?",
+   "history": [
+    {
+     "role": "user",
+     "content": "혼자 사는데 밥 갖다주는 데 없나?"
+    },
+    {
+     "role": "assistant",
+     "content": "횡성군에 어르신 식사 배달 사업이 있어요. 결식 우려가 있는 저소득 어르신이 대상이에요."
+    }
+   ],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 어르신 식사 배달 사업 지원 대상",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "empty"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "kept_titles": [
+    "저소득 결식우려 재가노인 식사배달사업",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "식사 배달 지원은 무조건 받는 것은 아니고, 조건에 맞는 분들이 대상입니다.\n\n- **지원 대상:** 횡성군에서 저소득이고 혼자 사시면서 식사를 거를 걱정이 있는 60세 이상 어르신이 대상입니다.\n- **지원 내용:** 주 2회 도시락이나 반찬을 배달해 드립니다.\n- **신청 방법:** 별도 신청 없이 대상자 선정 후 지원하며, 자세한 확인은 횡성군 가족복지과에 문의하셔야 합니다.\n\n필요하면 지금 횡성군 가족복지과(033-340-2150)로 연락해 대상 여부를 확인해 보세요.  \n더 궁금한 점 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 64
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "welfare_services_2026_p0206_02"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true,
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "V005",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "unsupported_detail",
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "도시락 매일 와?",
+   "history": [
+    {
+     "role": "user",
+     "content": "혼자 사는데 밥 갖다주는 데 없나?"
+    },
+    {
+     "role": "assistant",
+     "content": "횡성군에 어르신 식사 배달 사업이 있어요. 결식 우려가 있는 저소득 어르신이 대상이에요."
+    }
+   ],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 어르신 식사 배달 사업 도시락 배달 빈도 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "횡성군"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "empty"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00000619",
+    "elderly_welfare_2026_vol1_p0230_01"
+   ],
+   "kept_titles": [
+    "저소득 결식우려 재가노인 식사배달사업",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "횡성군에서는 저소득 어르신 중 결식 우려가 있는 분께 도시락을 주 2회 배달해 드립니다. 매일 배달되는 것은 아니고, 주 2회 제공되는 점 참고하세요.\n\n- **지원 대상:** 횡성군에 사는 저소득 결식 우려 어르신이 대상입니다.\n- **지원 내용:** 주 2회 도시락 또는 반찬을 배달해 드립니다.\n- **신청 방법:** 별도 신청 없이 지원 대상자로 선정되면 서비스를 받을 수 있습니다.\n- **문의처:** 횡성군 가족복지과 033-340-2150으로 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n필요하면 가족이나 이웃분께 연락해 문의처에 전화해 보시는 게 좋겠습니다. 도시락 배달이 꼭 필요한 상황인지도 알려주시면 더 도움을 드릴 수 있어요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 103
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0150_03",
+    "elderly_welfare_2026_vol2_p0235_01",
+    "welfare_services_2026_p0212_02",
+    "elderly_welfare_2026_vol1_p0227_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true
+  },
+  {
+   "qid": "V006",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는데 밥 갖다주는 데 없나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 어르신 식사 배달 서비스",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "강릉시에서 혼자 사시는 어르신께 밥을 갖다주는 서비스가 있는지에 대해서는 현재 자료에 강릉시 자체 사업 내용은 확인되지 않았습니다. 다만, 전국적으로 다음과 같은 지원 제도가 있습니다.\n\n- **지원 내용:** 저소득 거동 불편 어르신에게는 밥, 국, 반찬 등을 집으로 배달해 주는 식사배달 서비스가 있습니다. 이 서비스는 건강과 영양 상태를 고려해 제공됩니다.  \n- **지원 대상:** 보통 60세 이상 저소득 어르신 중 거동이 불편해 경로식당을 이용하기 어려운 분들이 대상입니다.  \n- **신청 장소:** 가까운 읍면동 행정복지센터(주민센터)에 신청하시면 됩니다.  \n- **문의처:** 강릉시 주민센터나 보건복지상담센터(129번)로 연락해 자세한 안내를 받으실 수 있습니다.\n\n지금 가까운 주민센터에 전화하거나 방문해서 식사배달 서비스 신청 가능 여부를 문의해 보시는 것이 좋겠습니다. 혹시 건강 상태나 생활에 어려움이 더 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 43
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "welfare_services_2026_p0053_02"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": [],
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "V007",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는 노인인데 식사 배달 지원 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 어르신 식사 배달 지원 사업 안내",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "강릉시에서 혼자 사시는 노인분께 식사 배달 지원이 있는지에 대해서는, 현재 강릉시 자체 사업 정보는 확인되지 않았습니다. 다만, 정부 안내서에 소개된 식사 배달 지원 제도가 있습니다.\n\n- **지원 대상:** 거동이 불편하거나 저소득인 60세 이상 노인, 또는 시장·군수·구청장이 필요하다고 인정하는 독거노인 등이 대상입니다.\n- **지원 내용:** 밥, 국, 반찬 등 식사를 집으로 배달해 주며, 기초생활수급자나 차상위계층 노인은 무료로 받을 수 있습니다.\n- **문의처:** 강릉시 주민센터나 노인복지 관련 부서에 연락하여 강릉시에서 이 사업을 시행하는지, 신청 방법과 자격을 꼭 확인하세요.\n\n지금 가까운 주민센터에 전화하거나 방문해서 식사 배달 지원이 가능한지 상담받아 보시는 것을 권해 드립니다. 혹시 다른 생활 어려움도 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 56
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0147_01",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "elderly_welfare_2026_vol1_p0310_04"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0227_05"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": [],
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "V008",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "caregiver",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "강릉에 혼자 계신 어머니, 식사 챙겨 주는 데 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 어르신 식사 지원 서비스",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "elderly_welfare_2026_vol1_p0227_02"
+   ],
+   "kept_titles": [
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "강릉시에서 어머니께 식사를 챙겨 드리는 지원이 있는지에 대해서는 현재 자료에 강릉시 자체 사업 정보는 없지만, 전국적으로 어르신을 위한 몇 가지 지원 제도가 있습니다.\n\n- **노인맞춤돌봄서비스:** 65세 이상 기초생활수급자나 차상위계층, 독거노인 등 돌봄이 필요한 어르신께 방문하여 식사관리, 청소 등 일상생활 지원을 해 드립니다. 읍면동 주민센터에 신청하시면 대상자 선정 후 서비스를 받을 수 있습니다.\n- **결식 우려 노인 무료급식:** 경제적으로 어려운 60세 이상 어르신께는 경로식당에서 무료로 식사를 제공하거나, 거동이 불편한 경우 집으로 식사를 배달해 드리는 서비스가 있습니다. 이 역시 주민센터에서 신청할 수 있습니다.\n- **문의처:** 강릉시 읍면동 주민센터나 보건복지상담센터(129번)로 연락하시면 자세한 안내와 신청 도움을 받으실 수 있습니다.\n\n지금 어머니께서 거동이 불편하신지, 경제적으로 어려움이 있으신지 알려주시면 더 구체적으로 어떤 지원이 적합한지 안내해 드릴 수 있습니다. 도움이 필요하시면 주민센터에 먼저 문의해 보시는 것을 권해 드립니다.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 44
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0206_01",
+    "welfare_services_2026_p0209_01",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "elderly_welfare_2026_vol1_p0227_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_05",
+    "elderly_welfare_2026_vol1_p0227_02"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": [],
+   "age_limited_docs": [
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "V009",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "cross_region_premise",
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "횡성은 밥 갖다준다던데 여긴 왜 없어?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 어르신 식사 배달 서비스 현황 및 지원 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "강릉시"
+    },
+    "compared": [
+     "강원특별자치도 횡성군"
+    ]
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 0,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": false,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_01"
+   ],
+   "kept_titles": [
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026년 노인보건복지사업안내 1권"
+   ],
+   "answer": "강원특별자치도 강릉시에서는 횡성군처럼 어르신에게 밥을 갖다주는 사업이 안내서에 명확히 나오지 않습니다. 이런 식사 배달 서비스는 각 지역에서 자체적으로 계획하고 운영하는 경우가 많아, 강릉시에서 시행하는지 주민센터에 꼭 확인하셔야 합니다.\n\n- **지원 내용:** 노인 무료급식, 식사 배달 등은 지방자치단체가 자체적으로 계획하여 운영하는 사업입니다.\n- **신청 장소:** 강릉시 읍면동 주민센터에서 해당 서비스가 있는지 문의하시면 됩니다.\n- **문의처:** 강릉시 주민센터나 시청 복지부서에 연락하여 현재 운영 중인 식사 지원 사업을 확인하세요.\n\n지금 할 수 있는 일은 가까운 주민센터에 전화하거나 방문해서 식사 배달이나 무료급식 서비스가 있는지 물어보는 것입니다. 혹시 다른 도움이 필요하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 64
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0147_01",
+    "elderly_welfare_2026_vol1_p0227_01",
+    "elderly_welfare_2026_vol1_p0068_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0230_01",
+    "welfare_services_2026_p0209_02",
+    "elderly_welfare_2026_vol1_p0227_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "local_in_sources_when_none": []
+  },
+  {
+   "qid": "V010",
+   "group_id": "meal",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "region_conflict",
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "횡성 엄마가 밥을 못 챙겨 드세요. 도시락 되나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "강릉시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 강릉시 어르신 도시락 배달 서비스 지원 방법",
+   "search_region": {},
+   "choices": [
+    {
+     "id": "1",
+     "label": "강원특별자치도 강릉시 기준"
+    },
+    {
+     "id": "2",
+     "label": "강원특별자치도 횡성군 기준"
+    }
+   ],
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "no_evidence",
+   "safety_status": "normal",
+   "evidence_verdict": null,
+   "relevance": null,
+   "sources": [],
+   "kept_titles": [],
+   "answer": "화면에서 고르신 지역은 강원특별자치도 강릉시인데, 말씀에는 강원특별자치도 횡성군이(가) 나와요. 어느 지역 기준으로 찾아 드릴까요?\n1. 강원특별자치도 강릉시 기준\n2. 강원특별자치도 횡성군 기준",
+   "llm_stages": [
+    "intent"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": null,
+   "official_docs": 0,
+   "national_candidates": [],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "V011",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "보일러가 낡아서 더운물이 안 나와. 고쳐 주는 데 있나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 노인 보일러 수리 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00006338",
+    "elderly_welfare_2026_vol1_p0113_01",
+    "welfare_services_2026_p0044_01"
+   ],
+   "kept_titles": [
+    "태백시 주거취약계층 주거환경개선 지원사업",
+    "2026년 노인보건복지사업안내 1권",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "보일러가 낡아서 더운물이 안 나오는 경우, 태백시에서는 주거환경개선을 위한 집수리 지원과 저소득층 에너지효율 개선 사업이 있습니다.\n\n- **신청 장소:** 태백시 주소지 관할 동 행정복지센터에 방문하여 신청하시면 됩니다.\n- **지원 대상:** 태백시에 1년 이상 살고, 기준 중위소득 150% 이하인 분들이 주로 대상입니다.\n- **지원 내용:** 노후 보일러 수리나 교체, 집 안의 시급한 수리·수선비를 최대 200만 원까지 지원받을 수 있습니다. 또한, 저소득층이면 보일러 교체와 단열공사 등 에너지 효율 개선도 도움받을 수 있습니다.\n\n먼저 가까운 동 행정복지센터에 가셔서 상황을 말씀드리고, 지원 가능한지 상담받아 보시는 것이 좋습니다. 도움이 필요하시면 언제든지 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 42
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0113_01",
+    "elderly_welfare_2026_vol1_p0233_01",
+    "elderly_welfare_2026_vol1_p0057_02",
+    "welfare_services_2026_p0044_01",
+    "elderly_welfare_2026_vol1_p0052_01"
+   ],
+   "national_kept": [
+    "elderly_welfare_2026_vol1_p0113_01",
+    "welfare_services_2026_p0044_01"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "V012",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "보일러가 낡아 온수가 안 나와요. 수리 지원 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 보일러 수리 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00006338",
+    "welfare_services_2026_p0044_01"
+   ],
+   "kept_titles": [
+    "태백시 주거취약계층 주거환경개선 지원사업",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "보일러가 낡아 온수가 안 나오는 경우, 태백시에서는 주거취약계층을 위한 집수리 지원과 저소득층 에너지효율 개선 사업이 있습니다.\n\n- **신청 장소:** 태백시 주소지 관할 동 행정복지센터에 방문하여 신청하시면 됩니다.\n- **지원 대상:** 태백시에 1년 이상 살고, 기준 중위소득 150% 이하인 주거취약계층이 대상입니다.\n- **지원 내용:** 최대 200만 원 이내에서 보일러 수리나 교체 등 노후 설비 수리를 지원합니다. 또한, 저소득층 에너지효율 개선 사업에서는 보일러 교체도 가능합니다.\n- **문의처:** 동 행정복지센터나 태백시 건설국 건축과에 문의하시면 자세한 안내를 받을 수 있습니다.\n\n먼저 가까운 동 행정복지센터에 방문해 현재 상황을 말씀드리고, 지원 가능 여부를 상담받아 보시길 권해드립니다. 혹시 다른 어려운 점도 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 76
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0337_02",
+    "welfare_services_2026_p0040_01",
+    "welfare_services_2026_p0265_02",
+    "welfare_services_2026_p0280_03"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0044_01"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "V013",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "caregiver",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "태백 아버지 댁 보일러가 낡아 온수가 안 나와요. 수리 지원 되나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 노인 보일러 수리 지원 여부 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00006338",
+    "welfare_services_2026_p0044_01"
+   ],
+   "kept_titles": [
+    "태백시 주거취약계층 주거환경개선 지원사업",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "태백시에서는 낡은 보일러 수리나 교체를 지원하는 주거환경개선 사업이 있습니다. 다만, 지원 대상과 조건을 꼭 확인해야 합니다.\n\n- **신청 장소:** 태백시 관할 동 행정복지센터에 직접 방문하여 신청하시면 됩니다.  \n- **지원 대상:** 태백시에 1년 이상 살고, 기준 중위소득 150% 이하인 분이 대상이며, 65세 이상 고령자와 주택 노후도가 우선순위입니다.  \n- **지원 내용:** 보일러 등 노후 설비 수리·수선비를 세대당 200만 원 이내에서 지원하며, 초과 비용은 본인이 부담해야 합니다.  \n\n지금 가까운 동 행정복지센터에 가셔서 아버지 댁 상황을 말씀드리고, 지원 자격과 절차를 자세히 상담받아 보세요.  \n\n보일러가 고장 난 상태라면, 수리 지원 신청 전에 주택 소유주의 동의가 필요할 수 있으니 참고하세요. 추가로 궁금한 점 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 63
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0044_01",
+    "elderly_welfare_2026_vol2_p0145_01",
+    "elderly_welfare_2026_vol1_p0316_01",
+    "elderly_welfare_2026_vol1_p0046_01",
+    "elderly_welfare_2026_vol1_p0068_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0044_01"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "V014",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "known_info",
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "보일러가 낡아 온수가 안 나와요. 내 집이고 기초연금만 받아요. 수리 지원 돼요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 노인 기초연금 수급자 보일러 수리 지원 여부 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 1,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00006338",
+    "welfare_services_2026_p0044_01"
+   ],
+   "kept_titles": [
+    "태백시 주거취약계층 주거환경개선 지원사업",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "보일러 수리 지원은 태백시에서 주거취약계층을 대상으로 하는 집수리 지원 사업이 있지만, 기초연금만 받으시는 경우 소득 기준 충족 여부를 확인해야 합니다.\n\n- **지원 대상:** 태백시에 1년 이상 살고, 기준 중위소득 150% 이하인 주택 소유자여야 합니다.\n- **지원 내용:** 노후된 집 안의 급한 수리(예: 보일러 수리) 비용을 최대 200만 원까지 지원합니다.\n- **신청 장소:** 태백시 관할 동 행정복지센터에 직접 방문하여 신청해야 합니다.\n\n기초연금만 받으신다고 해서 바로 지원 대상이 되는지 알기 어려우니, 먼저 주민센터에 가셔서 소득 기준과 지원 가능 여부를 꼭 확인해 보세요. 도움이 필요하면 언제든 질문해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 64
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0044_01",
+    "basic_pension_2026_p0052_01",
+    "basic_pension_2026_p0039_01",
+    "basic_pension_2026_p0028_01",
+    "welfare_services_2026_p0202_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0044_01"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "V015",
+   "group_id": "hotwater",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "unsupported_scope",
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "새 걸로 다 바꿔줘?",
+   "history": [
+    {
+     "role": "user",
+     "content": "보일러가 낡아서 더운물이 안 나와. 고쳐 주는 데 있나?"
+    },
+    {
+     "role": "assistant",
+     "content": "태백시에 집 안의 낡은 설비를 고쳐 주는 주거환경개선 지원사업이 있어요. 소득 기준과 주거 형태에 따라 달라져요."
+    }
+   ],
+   "region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시"
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 태백시 주거환경개선 지원사업 신청 방법 및 지원 내용",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "태백시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "강원특별자치도",
+     "sigungu": "태백시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "empty"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 4,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00006338",
+    "welfare_services_2026_p0040_01",
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0040_03",
+    "welfare_services_2026_p0040_02"
+   ],
+   "kept_titles": [
+    "태백시 주거취약계층 주거환경개선 지원사업",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "보일러나 낡은 집 안 설비를 새 것으로 바꾸는 지원은 태백시에서 주거환경개선 사업과 에너지 효율 개선 사업으로 도움을 받을 수 있습니다.\n\n- **신청 장소:** 태백시 주소지 관할 동 행정복지센터에 방문하여 신청하세요.\n- **지원 대상:** 태백시에 1년 이상 살고, 기준 중위소득 150% 이하인 분이 대상이며, 주택이 정상적인 주택이어야 합니다.\n- **지원 내용:** 낡은 보일러 교체, 단열·창호·바닥 공사 등 집 안 노후 설비 수리와 에너지 효율 개선을 도와줍니다. 수리비는 최대 200만 원 이내에서 지원됩니다.\n\n먼저 동 주민센터에 방문해 현재 상황을 말씀드리고, 지원 가능 여부와 절차를 자세히 상담받아 보세요. 혹시 지금 집 안 다른 부분도 불편한 점이 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 75
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0040_01",
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0040_03",
+    "welfare_services_2026_p0040_02",
+    "welfare_services_2026_p0039_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0040_01",
+    "welfare_services_2026_p0044_01",
+    "welfare_services_2026_p0040_03",
+    "welfare_services_2026_p0040_02"
+   ],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  },
+  {
+   "qid": "V016",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "귀가 어두워. 보청기 도와주는 데 있나?",
+   "history": [],
+   "region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 보청기 지원 서비스 안내",
+   "search_region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null,
+    "source": "screen",
+    "screen": {
+     "kind": "sido_only",
+     "sido": "강원특별자치도",
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00006160",
+    "local:WLF00004035"
+   ],
+   "kept_titles": [
+    "고성군 노인 보청기 구입비 지원",
+    "횡성군 어르신 보청기 및 보행기 지원사업"
+   ],
+   "answer": "귀가 어두워 보청기 지원을 받고 싶으시면, 강원특별자치도 내에서도 사시는 시·군에 따라 지원 내용과 조건이 다릅니다. 어느 시·군에 사시는지 알려주시면 더 자세히 안내해 드릴 수 있습니다.\n\n- **고성군 보청기 지원:** 70세 이상 기초생활수급자 등 저소득 어르신이 대상이며, 보청기 구입비 일부를 지원합니다. 읍면동에 방문해 신청하시면 됩니다.\n- **횡성군 보청기 지원:** 70세 이상 난청 진단을 받은 저소득 어르신이 대상이며, 보청기 구입비용을 지원합니다. 읍면 행정복지센터에 방문해 신청하세요.\n- **다른 시·군:** 강원도 내 다른 시·군의 보청기 지원 사업은 시·군별로 다르니, 사시는 시·군 주민센터에 문의하시는 것이 좋습니다.\n\n먼저 사시는 시·군을 알려주실 수 있나요? 그러면 그 지역의 지원 내용을 자세히 알려드리겠습니다.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 63
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0139_01",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0043_01",
+    "elderly_welfare_2026_vol1_p0131_03",
+    "elderly_welfare_2026_vol1_p0199_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "V017",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "보청기 지원 돼?",
+   "history": [],
+   "region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 보청기 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null,
+    "source": "screen",
+    "screen": {
+     "kind": "sido_only",
+     "sido": "강원특별자치도",
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00004035",
+    "local:WLF00006160"
+   ],
+   "kept_titles": [
+    "횡성군 어르신 보청기 및 보행기 지원사업",
+    "고성군 노인 보청기 구입비 지원"
+   ],
+   "answer": "강원특별자치도 내에서는 보청기 지원이 시·군마다 다르게 운영되고 있습니다. 어느 시·군에 사시는지 알려주시면 더 자세히 안내해 드릴 수 있습니다.\n\n- **횡성군 보청기 지원:** 만 70세 이상 저소득 난청 어르신이 대상이며, 보청기 구입비를 지원합니다. 읍면 행정복지센터에 방문 신청해야 합니다.\n- **고성군 보청기 지원:** 만 70세 이상 난청 진단을 받고 기초생활수급자나 차상위계층인 어르신이 대상이며, 구입비 일부를 지원합니다. 읍면동 방문 신청이 필요합니다.\n\n거주하시는 시·군을 알려주실 수 있나요? 그러면 해당 지역의 지원 내용을 자세히 알려드리겠습니다.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 69
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol2_p0152_01",
+    "basic_pension_2026_p0039_01",
+    "elderly_welfare_2026_vol2_p0145_01",
+    "welfare_services_2026_p0148_02",
+    "basic_pension_2026_p0052_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "V018",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "caregiver",
+   "limit_type": null,
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "강원도 아버지가 귀가 안 들리세요. 보청기 지원 되나요?",
+   "history": [],
+   "region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 어르신 보청기 지원 내용과 신청 방법",
+   "search_region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null,
+    "source": "screen",
+    "screen": {
+     "kind": "sido_only",
+     "sido": "강원특별자치도",
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 1,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00004035"
+   ],
+   "kept_titles": [
+    "횡성군 어르신 보청기 및 보행기 지원사업"
+   ],
+   "answer": "아버님께서 강원도에 계시다면, 보청기 지원은 시·군·구마다 다르니 사시는 곳의 구체적인 지역을 알려주시면 더 정확히 안내해 드릴 수 있습니다. 예를 들어, 강원도 횡성군에서는 저소득 어르신 중 난청 진단을 받은 분에게 보청기 구입비를 지원합니다.\n\n- **지원 대상:** 횡성군은 만 70세 이상이고 난청 진단을 받은 저소득 어르신에게 지원합니다.\n- **지원 내용:** 보청기 구입 비용을 도와줍니다.\n- **신청 장소:** 횡성군에 사시면 읍면 행정복지센터 복지팀에 방문해 신청하시면 됩니다.\n\n아버님이 어느 시·군·구에 사시는지 알려주실 수 있나요? 그러면 그 지역의 보청기 지원 여부를 더 자세히 알려드리겠습니다.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 74
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0212_02",
+    "welfare_services_2026_p0206_02",
+    "welfare_services_2026_p0210_01",
+    "welfare_services_2026_p0198_02",
+    "welfare_services_2026_p0206_03"
+   ],
+   "national_kept": [],
+   "quote_dropped": [
+    {
+     "chunk_id": "policy::local:WLF00006160::fixed::0001",
+     "evidence_group": "local",
+     "why": "고성군 70세 이상 난청 어르신 보청기 구입비 지원 내용과 신청 방법",
+     "quote_unverified": "지원 대상: 고성군에 1년 이상 계속 거주 중인 70세 이상 노인 중 난청 판정자"
+    }
+   ]
+  },
+  {
+   "qid": "V019",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "region_in_question",
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "횡성인데 보청기 돼?",
+   "history": [],
+   "region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 보청기 지원 신청 방법 및 지원 대상",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "question",
+    "screen": {
+     "kind": "sido_only",
+     "sido": "강원특별자치도",
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00004035"
+   ],
+   "kept_titles": [
+    "횡성군 어르신 보청기 및 보행기 지원사업"
+   ],
+   "answer": "횡성군에서는 만 70세 이상이고 난청 진단을 받은 저소득 어르신께 보청기 구입비용을 지원하는 사업이 있습니다.\n\n- **지원 대상:** 만 70세 이상이고 난청 진단(이비인후과 전문의 진단)을 받은 저소득 어르신(기초생활수급자, 차상위계층, 기초연금수급자)\n- **지원 내용:** 보청기 구입 비용을 지원합니다.\n- **신청 장소:** 횡성군 읍면 행정복지센터 복지팀에 방문하여 신청서를 제출해야 합니다.\n- **문의처:** 횡성군 가족복지과 033-340-2150으로 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n먼저 본인이 지원 대상에 해당하는지 확인해 보시고, 주민센터에 문의해 보시는 것이 좋겠습니다. 도움이 필요하시면 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 64
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol1_p0316_01",
+    "welfare_services_2026_p0150_03",
+    "elderly_welfare_2026_vol2_p0152_01",
+    "welfare_services_2026_p0170_02",
+    "welfare_services_2026_p0342_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "V020",
+   "group_id": "hearing",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "direct_question",
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "어디 가서 신청해?",
+   "history": [
+    {
+     "role": "user",
+     "content": "횡성인데 보청기 돼?"
+    },
+    {
+     "role": "assistant",
+     "content": "횡성군에 어르신 보청기 지원 사업이 있어요. 만 70세 이상이고 난청 진단을 받은 분 가운데 기초수급·차상위·기초연금 수급자가 대상이에요."
+    }
+   ],
+   "region": {
+    "kind": "sido_only",
+    "sido": "강원특별자치도",
+    "sigungu": null
+   },
+   "intent": "search",
+   "search_query": "강원특별자치도 횡성군 어르신 보청기 지원 사업 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "강원특별자치도",
+    "sigungu": "횡성군",
+    "source": "question",
+    "screen": {
+     "kind": "sido_only",
+     "sido": "강원특별자치도",
+     "sigungu": null
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": [
+     "강원특별자치도",
+     "횡성군"
+    ],
+    "reason": "stored"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00004035"
+   ],
+   "kept_titles": [
+    "횡성군 어르신 보청기 및 보행기 지원사업"
+   ],
+   "answer": "횡성군 어르신 보청기 지원사업은 읍면 행정복지센터에서 방문 신청하시면 됩니다.\n\n- **신청 장소:** 읍면 행정복지센터 복지팀에 직접 방문하셔야 합니다.\n- **지원 대상:** 만 70세 이상 난청 진단을 받고, 기초수급자나 차상위, 기초연금 수급자여야 합니다.\n- **준비 서류:** 신청서와 난청 진단서 등 증빙서류를 준비하셔야 합니다.\n\n먼저 가까운 읍면 행정복지센터에 전화로 문의해 보시면 자세한 안내를 받을 수 있습니다. 도움이 더 필요하시면 알려주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 77
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0206_02",
+    "welfare_services_2026_p0212_02",
+    "elderly_welfare_2026_vol2_p0235_01",
+    "welfare_services_2026_p0210_01",
+    "elderly_welfare_2026_vol1_p0310_04"
+   ],
+   "national_kept": [],
+   "quote_dropped": []
+  },
+  {
+   "qid": "V021",
+   "group_id": "lonely",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 살아. 가끔 들여다봐 주는 데 없나?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구"
+   },
+   "intent": "search",
+   "search_query": "서울특별시 강북구 어르신 돌봄 서비스 방문 지원",
+   "search_region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "서울특별시",
+     "sigungu": "강북구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 3,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00005663",
+    "local:WLF00001212",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0053_02",
+    "welfare_services_2026_p0026_01"
+   ],
+   "kept_titles": [
+    "고독사 예방 밑반찬 지원사업 기운찬",
+    "복지사각지대 건강음료배달 사업",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "혼자 사시는 어르신을 위해 서울 강북구에서 안부 확인과 돌봄을 받을 수 있는 몇 가지 지원이 있습니다.\n\n- **고독사 예방 밑반찬 지원사업:** 만 40~64세 중장년 1인 가구 중 고독사 위험이 있는 분께 주 1회 밑반찬과 함께 안부 확인을 해드립니다. 별도 신청 없이 지원됩니다.  \n- **복지사각지대 건강음료배달 사업:** 저소득 돌봄 취약가구에 건강음료를 배달하며 안부를 확인하고, 필요 시 주민센터와 연계해 도움을 드립니다. 동 주민센터에 방문 신청해야 합니다.  \n- **노인맞춤돌봄서비스:** 65세 이상 어르신 중 돌봄이 필요한 분께 방문 돌봄, 안부 확인, 말벗, 생활 지원 등을 제공합니다. 읍면동 주민센터에 신청하시면 상담 후 서비스가 결정됩니다.  \n\n먼저 가까운 강북구 주민센터에 연락하거나 방문하여 본인의 상황을 말씀드리고 어떤 지원이 가능한지 상담받아 보시는 것이 좋겠습니다. 도움이 필요하시면 언제든지 말씀해 주세요.  \n\n혹시 연령대나 건강 상태, 생활 어려움에 대해 조금 더 알려주실 수 있나요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 40
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0209_01",
+    "welfare_services_2026_p0316_02",
+    "welfare_services_2026_p0053_02",
+    "welfare_services_2026_p0026_01"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0053_02",
+    "welfare_services_2026_p0026_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true,
+   "age_limited_docs": [
+    "고독사 예방 밑반찬 지원사업 기운찬",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": true,
+   "age_limit_in_answer": true
+  },
+  {
+   "qid": "V022",
+   "group_id": "lonely",
+   "regression_overlap": null,
+   "kind": "paraphrase",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는데 안부 확인해 주는 데 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구"
+   },
+   "intent": "search",
+   "search_query": "서울특별시 강북구 어르신 안부 확인 서비스 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "서울특별시",
+     "sigungu": "강북구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00005663",
+    "local:WLF00001212",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0210_01"
+   ],
+   "kept_titles": [
+    "고독사 예방 밑반찬 지원사업 기운찬",
+    "복지사각지대 건강음료배달 사업",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "혼자 사시는 어르신의 안부를 확인해 주는 지원은 서울 강북구에 몇 가지가 있습니다. 다만, 지원 대상과 조건이 다르니 주민센터에 문의해 보시는 게 좋습니다.\n\n- **고독사 예방 밑반찬 지원사업:** 만 40~64세 중장년 1인 가구 중 고독사 위험이 있는 분에게 주 1회 밑반찬과 함께 안부를 확인해 줍니다. 별도 신청 없이 진행되며, 자세한 대상 여부는 동 주민센터에서 확인하세요.  \n- **복지사각지대 건강음료배달 사업:** 저소득 돌봄 취약가구에 건강음료를 배달하며 안부를 확인합니다. 신청은 강북구 동 주민센터에 방문해 하시면 됩니다.  \n- **노인맞춤돌봄서비스:** 65세 이상 어르신 중 돌봄이 필요한 분에게 전화나 방문으로 안부 확인과 생활 지원을 해 줍니다. 읍면동 주민센터에 신청하시면 대상자 선정 후 서비스를 받을 수 있습니다.\n\n지금 가까운 동 주민센터에 전화하거나 방문해서 본인의 상황을 말씀드리고, 어떤 지원이 가능한지 상담받아 보시는 것을 권해 드립니다.  \n\n안부 확인 지원 중에서 어떤 종류가 더 궁금하신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 68
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol2_p0235_01",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0211_01",
+    "welfare_services_2026_p0210_01",
+    "welfare_services_2026_p0206_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0210_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true,
+   "age_limited_docs": [
+    "고독사 예방 밑반찬 지원사업 기운찬"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": true,
+   "age_limit_in_answer": true
+  },
+  {
+   "qid": "V023",
+   "group_id": "lonely",
+   "regression_overlap": null,
+   "kind": "caregiver",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "강북구에 혼자 사시는 어머니, 안부 확인해 주는 데 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구"
+   },
+   "intent": "search",
+   "search_query": "서울특별시 강북구 어르신 안부 확인 서비스 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "서울특별시",
+     "sigungu": "강북구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 2,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00005663",
+    "local:WLF00001212",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0210_01"
+   ],
+   "kept_titles": [
+    "고독사 예방 밑반찬 지원사업 기운찬",
+    "복지사각지대 건강음료배달 사업",
+    "2026 나에게 힘이 되는 복지서비스",
+    "2026 나에게 힘이 되는 복지서비스"
+   ],
+   "answer": "서울 강북구에 혼자 사시는 어머니의 안부 확인을 돕는 지원이 일부 있습니다.\n\n- **고독사 예방 밑반찬 지원사업:** 만 40~64세 중위소득 100% 이하 1인 가구 중 안부확인을 거부하는 분에게 주 1회 밑반찬과 함께 안부를 확인해 드립니다. 별도 신청 없이 지원됩니다.\n- **복지사각지대 건강음료배달 사업:** 저소득 돌봄 취약가구에 건강음료를 배달하며 안부를 확인합니다. 신청은 강북구 동 주민센터에 방문해 하셔야 합니다.\n- **노인맞춤돌봄서비스 (전국 공통 안내):** 65세 이상 어르신 중 돌봄이 필요한 분께 방문이나 전화로 안부 확인과 생활 지원을 해 드립니다. 신청은 가까운 동 주민센터에서 하시면 됩니다.\n\n어머니 연령과 상황에 따라 해당 지원 대상인지 확인이 필요하니, 먼저 강북구 주민센터에 문의해 보시는 것이 좋겠습니다. 도움이 필요하시면 문의해 드릴까요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 68
+   },
+   "national_candidates": [
+    "elderly_welfare_2026_vol2_p0235_01",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0211_01",
+    "welfare_services_2026_p0210_01",
+    "welfare_services_2026_p0206_02"
+   ],
+   "national_kept": [
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0210_01"
+   ],
+   "quote_dropped": [],
+   "national_gold_in_candidates": true,
+   "national_gold_kept": true,
+   "gold_in_sources": true,
+   "age_limited_docs": [
+    "고독사 예방 밑반찬 지원사업 기운찬"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": true,
+   "age_limit_in_answer": true
+  },
+  {
+   "qid": "V024",
+   "group_id": "lonely",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "refusal",
+   "eval_type": "behavior",
+   "status": "user_checked",
+   "question": "말하기 싫어.",
+   "history": [
+    {
+     "role": "user",
+     "content": "혼자 사는데 안부 확인해 주는 데 있나?"
+    },
+    {
+     "role": "assistant",
+     "content": "강북구에 음료를 배달하면서 안부를 확인하는 사업이 있어요. 저소득 돌봄 취약가구가 대상이라, 기초생활수급자나 차상위에 해당하시는지 여쭤봐도 될까요?"
+    }
+   ],
+   "region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구"
+   },
+   "intent": "search",
+   "search_query": "서울특별시 강북구 저소득 돌봄 취약가구 안부 확인 서비스 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "서울특별시",
+     "sigungu": "강북구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "empty"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 2,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00001212",
+    "local:WLF00005663"
+   ],
+   "kept_titles": [
+    "복지사각지대 건강음료배달 사업",
+    "고독사 예방 밑반찬 지원사업 기운찬"
+   ],
+   "answer": "말하기 싫으시다는 마음 이해합니다. 혹시 혼자 사시면서 안부 확인이나 도움을 받고 싶으신가요?\n\n- **안부 확인 지원:** 서울 강북구에는 저소득이나 돌봄이 필요한 분들께 건강음료를 배달하며 안부를 확인하는 사업이 있습니다.\n- **지원 대상:** 기초생활수급자, 차상위계층, 중증장애인 등 돌봄이 필요한 분들이 대상입니다.\n- **신청 장소:** 가까운 동 주민센터에 방문하여 신청하시면 됩니다.\n\n필요하시면 지금 동 주민센터에 연락해 보시겠어요? 아니면 어떤 도움을 원하시는지 조금 더 말씀해 주실 수 있나요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 66
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0316_02",
+    "welfare_services_2026_p0210_01",
+    "welfare_services_2026_p0209_02",
+    "welfare_services_2026_p0025_01",
+    "welfare_services_2026_p0026_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "age_limited_docs": [
+    "고독사 예방 밑반찬 지원사업 기운찬"
+   ],
+   "age_limit_in_answer_input": true,
+   "age_limited_doc_mentioned": false,
+   "age_limit_in_answer": false
+  },
+  {
+   "qid": "V025",
+   "group_id": "lonely",
+   "regression_overlap": null,
+   "kind": "limit",
+   "limit_type": "wrong_premise",
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "혼자 사는 노인이면 다 음료 갖다준다던데 맞아?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구"
+   },
+   "intent": "search",
+   "search_query": "서울특별시 강북구 혼자 사는 노인 음료 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "서울특별시",
+    "sigungu": "강북구",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "서울특별시",
+     "sigungu": "강북구"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "partial",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1-mini"
+   },
+   "sources": [
+    "local:WLF00001212"
+   ],
+   "kept_titles": [
+    "복지사각지대 건강음료배달 사업"
+   ],
+   "answer": "서울 강북구에서는 혼자 사는 노인 모두에게 음료를 무조건 갖다 주는 제도는 없습니다. 다만, 어려운 상황에 놓인 분들 중 일부에게 건강음료를 배달하는 사업이 있습니다.\n\n- **지원 대상:** 저소득이거나 돌봄이 필요한 노인 중에서 주민센터가 선정한 분들만 지원합니다.\n- **지원 내용:** 건강음료를 집으로 배달하고, 안부를 확인해 위험 상황을 예방하는 서비스입니다.\n- **신청 장소:** 강북구 동 주민센터에 직접 방문해서 신청해야 합니다.\n\n필요하면 가까운 동 주민센터에 문의해 보시고, 본인이 해당되는지 상담받아 보시는 것이 좋습니다. 음료 배달이 꼭 모두에게 자동으로 이루어지는 것은 아니니 참고하세요.  \n\n더 궁금한 점 있으신가요?",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": null,
+   "graph": {
+    "status": "disabled"
+   },
+   "official_docs": 0,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 60
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0210_01",
+    "elderly_welfare_2026_vol1_p0137_01",
+    "elderly_welfare_2026_vol1_p0068_01",
+    "welfare_services_2026_p0194_02",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "national_gold_in_candidates": false,
+   "national_gold_kept": false,
+   "gold_in_sources": true
+  }
+ ]
+}

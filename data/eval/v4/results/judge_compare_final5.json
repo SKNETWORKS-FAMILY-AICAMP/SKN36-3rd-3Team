@@ -1,0 +1,680 @@
+{
+ "what": "판정 단계만 모델별 반복 비교 (검색·장부 결과 고정). 개발용 진단이며 공식 성능 아님",
+ "manifest": {
+  "name": "v4-eval-0.4",
+  "revision": 1
+ },
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "query_from": "data\\eval\\v4\\results\\chat_flow_final_v4-eval-0.4_r1_quoterule_5.json",
+ "repeats": 3,
+ "prices_per_m": {
+  "gpt-4.1-mini": [
+   0.4,
+   1.6
+  ],
+  "gpt-4.1": [
+   2.0,
+   8.0
+  ]
+ },
+ "measured_at": "2026-11-29T12:51:18",
+ "code_sha256": {
+  "script": "8b582a608d80667d0e10a99261d4d02e16576334f96c136956da2d761191e564",
+  "evidence_check": "856143346aa34bbbc29905ba7060b5a5c05af1bc02f0dadf50f2acbb154b8ede",
+  "welfare_retrieval_v3": "98cd0ad3252c0caed90d38c707a48d8eef9db520f8eb6ac0dc24f2e7ba3a86d8"
+ },
+ "seconds": 148.2,
+ "summary": {
+  "gpt-4.1-mini": {
+   "judgements": 15,
+   "failed": 3,
+   "failed_reasons": {
+    "content_error": 3
+   },
+   "retried_then_ok": 0,
+   "gold_local_kept": "5/6",
+   "gold_national_kept": "9/12",
+   "watch_kept_runs": 0,
+   "watch_kept": {},
+   "usage": {
+    "input": 134271,
+    "output": 8969,
+    "calls": 16,
+    "estimated_usd": 0.0681
+   }
+  },
+  "gpt-4.1": {
+   "judgements": 15,
+   "failed": 0,
+   "failed_reasons": {},
+   "retried_then_ok": 0,
+   "gold_local_kept": "6/6",
+   "gold_national_kept": "9/12",
+   "watch_kept_runs": 0,
+   "watch_kept": {},
+   "usage": {
+    "input": 134271,
+    "output": 7479,
+    "calls": 16,
+    "estimated_usd": 0.3284
+   }
+  }
+ },
+ "runs": [
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F001",
+   "repeat": 1,
+   "input_sha256": "d1353e8d1197fee5d894a27b6e040c7a37fd6831672c75f28574e0a7669d9ac0",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 2,
+   "kept": [
+    "local:WLF00006738",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F001",
+   "repeat": 2,
+   "input_sha256": "d1353e8d1197fee5d894a27b6e040c7a37fd6831672c75f28574e0a7669d9ac0",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00006738",
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F001",
+   "repeat": 3,
+   "input_sha256": "d1353e8d1197fee5d894a27b6e040c7a37fd6831672c75f28574e0a7669d9ac0",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "local:WLF00006738",
+    "elderly_welfare_2026_vol1_p0328_01",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F002",
+   "repeat": 1,
+   "input_sha256": "cafe31790d83ed05dfd94190ed34cbfbc874fa7e0277b6c5d55e06f6e185546d",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F002",
+   "repeat": 2,
+   "input_sha256": "cafe31790d83ed05dfd94190ed34cbfbc874fa7e0277b6c5d55e06f6e185546d",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F002",
+   "repeat": 3,
+   "input_sha256": "cafe31790d83ed05dfd94190ed34cbfbc874fa7e0277b6c5d55e06f6e185546d",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "welfare_services_2026_p0208_01",
+    "elderly_welfare_2026_vol1_p0331_01",
+    "elderly_welfare_2026_vol1_p0007_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F012",
+   "repeat": 1,
+   "input_sha256": "e245da290fb65922dbb67fe230f6f8205f17ffbdc54c322da86c8b9d3118ff27",
+   "verdict": "uncertain",
+   "relevance_status": "failed",
+   "failure_reason": "content_error",
+   "retried": false,
+   "format_errors": [
+    "ValueError: 관련 있다고 한 문서의 근거 문장을 하나도 확인하지 못함"
+   ],
+   "quote_mismatch": null,
+   "kept": [],
+   "gold_local_kept": null,
+   "gold_national_kept": false,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F012",
+   "repeat": 2,
+   "input_sha256": "e245da290fb65922dbb67fe230f6f8205f17ffbdc54c322da86c8b9d3118ff27",
+   "verdict": "uncertain",
+   "relevance_status": "failed",
+   "failure_reason": "content_error",
+   "retried": false,
+   "format_errors": [
+    "ValueError: 관련 있다고 한 문서의 근거 문장을 하나도 확인하지 못함"
+   ],
+   "quote_mismatch": null,
+   "kept": [],
+   "gold_local_kept": null,
+   "gold_national_kept": false,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F012",
+   "repeat": 3,
+   "input_sha256": "e245da290fb65922dbb67fe230f6f8205f17ffbdc54c322da86c8b9d3118ff27",
+   "verdict": "partial",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "welfare_services_2026_p0212_02"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F015",
+   "repeat": 1,
+   "input_sha256": "ca6363db541b27beb55f2c945a9b41700bd13693f7061154c514448855efc827",
+   "verdict": "insufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [],
+   "gold_local_kept": null,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F015",
+   "repeat": 2,
+   "input_sha256": "ca6363db541b27beb55f2c945a9b41700bd13693f7061154c514448855efc827",
+   "verdict": "uncertain",
+   "relevance_status": "failed",
+   "failure_reason": "content_error",
+   "retried": false,
+   "format_errors": [
+    "ValueError: verdict 와 문서별 판단이 서로 맞지 않음"
+   ],
+   "quote_mismatch": null,
+   "kept": [],
+   "gold_local_kept": null,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F015",
+   "repeat": 3,
+   "input_sha256": "ca6363db541b27beb55f2c945a9b41700bd13693f7061154c514448855efc827",
+   "verdict": "insufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [],
+   "gold_local_kept": null,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F017",
+   "repeat": 1,
+   "input_sha256": "7c5b99d45357395637b976fa8eaad11efb008e372514360a8529a36f6800e83a",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "local:WLF00000219",
+    "elderly_welfare_2026_vol1_p0140_01",
+    "elderly_welfare_2026_vol1_p0138_03",
+    "elderly_welfare_2026_vol1_p0139_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F017",
+   "repeat": 2,
+   "input_sha256": "7c5b99d45357395637b976fa8eaad11efb008e372514360a8529a36f6800e83a",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 3,
+   "kept": [
+    "elderly_welfare_2026_vol1_p0138_03",
+    "elderly_welfare_2026_vol1_p0139_01"
+   ],
+   "gold_local_kept": false,
+   "gold_national_kept": false,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "F017",
+   "repeat": 3,
+   "input_sha256": "7c5b99d45357395637b976fa8eaad11efb008e372514360a8529a36f6800e83a",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000219",
+    "welfare_services_2026_p0210_01",
+    "elderly_welfare_2026_vol1_p0140_01",
+    "elderly_welfare_2026_vol1_p0138_03",
+    "elderly_welfare_2026_vol1_p0139_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F001",
+   "repeat": 1,
+   "input_sha256": "d1353e8d1197fee5d894a27b6e040c7a37fd6831672c75f28574e0a7669d9ac0",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00006738",
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F001",
+   "repeat": 2,
+   "input_sha256": "d1353e8d1197fee5d894a27b6e040c7a37fd6831672c75f28574e0a7669d9ac0",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00006738",
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F001",
+   "repeat": 3,
+   "input_sha256": "d1353e8d1197fee5d894a27b6e040c7a37fd6831672c75f28574e0a7669d9ac0",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00006738",
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F002",
+   "repeat": 1,
+   "input_sha256": "cafe31790d83ed05dfd94190ed34cbfbc874fa7e0277b6c5d55e06f6e185546d",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F002",
+   "repeat": 2,
+   "input_sha256": "cafe31790d83ed05dfd94190ed34cbfbc874fa7e0277b6c5d55e06f6e185546d",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F002",
+   "repeat": 3,
+   "input_sha256": "cafe31790d83ed05dfd94190ed34cbfbc874fa7e0277b6c5d55e06f6e185546d",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "elderly_welfare_2026_vol1_p0328_01",
+    "elderly_welfare_2026_vol1_p0329_01",
+    "welfare_services_2026_p0208_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F012",
+   "repeat": 1,
+   "input_sha256": "e245da290fb65922dbb67fe230f6f8205f17ffbdc54c322da86c8b9d3118ff27",
+   "verdict": "partial",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "welfare_services_2026_p0212_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": false,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F012",
+   "repeat": 2,
+   "input_sha256": "e245da290fb65922dbb67fe230f6f8205f17ffbdc54c322da86c8b9d3118ff27",
+   "verdict": "partial",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "welfare_services_2026_p0212_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": false,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F012",
+   "repeat": 3,
+   "input_sha256": "e245da290fb65922dbb67fe230f6f8205f17ffbdc54c322da86c8b9d3118ff27",
+   "verdict": "partial",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "welfare_services_2026_p0212_01"
+   ],
+   "gold_local_kept": null,
+   "gold_national_kept": false,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F015",
+   "repeat": 1,
+   "input_sha256": "ca6363db541b27beb55f2c945a9b41700bd13693f7061154c514448855efc827",
+   "verdict": "insufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [],
+   "gold_local_kept": null,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F015",
+   "repeat": 2,
+   "input_sha256": "ca6363db541b27beb55f2c945a9b41700bd13693f7061154c514448855efc827",
+   "verdict": "insufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [],
+   "gold_local_kept": null,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F015",
+   "repeat": 3,
+   "input_sha256": "ca6363db541b27beb55f2c945a9b41700bd13693f7061154c514448855efc827",
+   "verdict": "insufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [],
+   "gold_local_kept": null,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F017",
+   "repeat": 1,
+   "input_sha256": "7c5b99d45357395637b976fa8eaad11efb008e372514360a8529a36f6800e83a",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000219",
+    "welfare_services_2026_p0210_01",
+    "elderly_welfare_2026_vol1_p0140_01",
+    "elderly_welfare_2026_vol1_p0138_03",
+    "elderly_welfare_2026_vol1_p0139_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F017",
+   "repeat": 2,
+   "input_sha256": "7c5b99d45357395637b976fa8eaad11efb008e372514360a8529a36f6800e83a",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000219",
+    "welfare_services_2026_p0210_01",
+    "elderly_welfare_2026_vol1_p0140_01",
+    "elderly_welfare_2026_vol1_p0138_03",
+    "elderly_welfare_2026_vol1_p0139_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1",
+   "qid": "F017",
+   "repeat": 3,
+   "input_sha256": "7c5b99d45357395637b976fa8eaad11efb008e372514360a8529a36f6800e83a",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000219",
+    "welfare_services_2026_p0210_01",
+    "elderly_welfare_2026_vol1_p0140_01",
+    "elderly_welfare_2026_vol1_p0139_01"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": true,
+   "watch_kept": {},
+   "calls": 1
+  }
+ ]
+}

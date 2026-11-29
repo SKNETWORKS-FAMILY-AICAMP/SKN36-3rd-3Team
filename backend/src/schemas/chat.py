@@ -1,7 +1,7 @@
 from uuid import UUID
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class ChatRegion(BaseModel):
@@ -22,6 +22,17 @@ class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000, description="사용자 질문")
     session_id: UUID | None = Field(default=None, description="이전 대화를 이어갈 때 사용하는 세션 ID")
     region: ChatRegion | None = Field(default=None, description="선택 지역. 생략하면 기존 전국 검색과 동일")
+    # 4차: 앞 응답에서 받은 대화별 확정 지역 기록을 그대로 돌려보낸다. 서버가 다시 검사하므로 형식이 틀리면 쓰지 않을 뿐 오류로 막지 않는다.
+    conversation_region: dict[str, Any] | None = Field(default=None, description="앞 응답의 conversation_region 그대로")
+
+    @field_validator("conversation_region", mode="before")
+    @classmethod
+    def drop_unusable_record(cls, value: Any) -> Any:
+        if value is None:
+            return None
+        if not isinstance(value, dict) or len(value) > 10 or len(str(value)) > 600:
+            return None   # 쓸 수 없는 기록은 '기록 없음'으로 본다 (서버가 상황에 따라 지역을 다시 묻는다)
+        return value
 
 
 class ChatResponse(BaseModel):
@@ -31,3 +42,12 @@ class ChatResponse(BaseModel):
     safety_status: str = "normal"
     answer_status: str
     choices: list[Any] = Field(default_factory=list)
+    # 4차(v3): 시도에 등록됐지만 적용 지역이 확인되지 않은 정책. 답변 근거가 아닌 별도 목록.
+    region_unverified: list[dict[str, Any]] = Field(default_factory=list)
+    # 4차(v3): 신청 정보 장부(Neo4j) 사용 여부. ok / incomplete / unavailable(부분 응답) / disabled, 3차는 None.
+    graph_status: str | None = None
+    # 대화별 확정 지역 처리. keep(그대로) / set(바꿈) / clear(따로 고른 지역 없음). 기억 기능이 꺼진 경로는 None.
+    # (3차 검색 모드에서도 값은 오지만 지역을 바꾸지 않으므로 늘 '따로 고른 지역 없음'이다.)
+    conversation_region_action: Literal["keep", "set", "clear"] | None = None
+    # set/clear 일 때 화면이 다음 요청에 돌려보낼 기록. keep 이면 화면은 갖고 있던 기록을 그대로 둔다.
+    conversation_region: dict[str, Any] | None = None

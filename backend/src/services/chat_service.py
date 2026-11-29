@@ -8,11 +8,13 @@ def process_chat(
     question: str,
     session_id: UUID | None = None,
     region: ChatRegion | None = None,
+    conversation_region: dict | None = None,
 ) -> dict:
     return ask_welfare(
         question=question,
         session_id=str(session_id) if session_id else None,
         region=region.model_dump() if region is not None else None,
+        conversation_region=conversation_region,
         mock=False,
         memory_enabled=True,
     )

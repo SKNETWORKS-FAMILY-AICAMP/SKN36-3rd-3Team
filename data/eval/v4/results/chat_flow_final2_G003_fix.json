@@ -1,0 +1,178 @@
+{
+ "what": "4차 채팅 전체 흐름 소규모 측정 (의도 확인·묶음별 검색·근거 판정·답변, 실제 LLM). 공식 성능 아님. 답변은 사람이 확인해야 함",
+ "manifest": {
+  "name": "v4-eval-0.5",
+  "revision": 1
+ },
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "collection": "welfare_chunks_v3_6efc3b7671b3",
+ "model": "gpt-4.1-mini",
+ "region_memory": "record",
+ "region_memory_note": "고정된 이전 대화로 만든 평가 입력. 모든 사용자 말을 검색한 차례로 가정해 기록을 다시 만듦. 실제 세션의 저장·유실·화면 변경 검증과는 별개",
+ "measured_at": "2026-11-29T15:22:04",
+ "code_sha256": {
+  "script": "bfce17d5e799cfed378662567d1ef9ab836829919d8e79b23d11f46eeb8b2470",
+  "evidence_prompt": "95e7735207a3de6380c0c2256d122a30e564a5fb3e18da722805893e9e4cb103",
+  "intent_prompt": "43ecc0cba9b7faa6bb6c22347d75cf498117f0fa4c50336564e62c5b74144fb6",
+  "evidence_check": "8dd2333e2a128fe4352f4f5d5ce620ada7cafab311e280d7cb2134f72329fd7c",
+  "welfare_retrieval_v3": "f50a7115461192b61886ab19776e69c1f979fa4646eeab2dac39f200b91b1fb5"
+ },
+ "usage": {
+  "input": 11252,
+  "output": 891,
+  "calls": 4,
+  "preflight_calls": 1,
+  "fallback_input": 6755,
+  "fallback_output": 402,
+  "fallback_calls": 2,
+  "fallback_preflight_calls": 1,
+  "estimated_usd": 0.0227,
+  "price_basis": {
+   "input": 0.4,
+   "output": 1.6
+  },
+  "judge_fallback_model": "gpt-4.1",
+  "fallback_price_basis": {
+   "input": 2.0,
+   "output": 8.0
+  },
+  "seconds": 26.7
+ },
+ "summary": {
+  "questions": 1,
+  "answer_status": {
+   "success": 1
+  },
+  "gold_in_sources": "1/1",
+  "no_local_when_none": "0/0",
+  "age_limit_in_answer": "0/0",
+  "age_limit_not_applicable": [],
+  "national_gold_in_candidates": "0/0",
+  "national_gold_kept_after_judge": "0/0",
+  "national_setup_not_applied": [],
+  "llm_errors": {},
+  "judge_fallback_used": {
+   "G003": {
+    "reason": "local_quote_dropped",
+    "result": "judged",
+    "model": "gpt-4.1"
+   }
+  },
+  "by_group": {
+   "veteran": {
+    "questions": 1,
+    "gold_in_sources_n": 1,
+    "gold_in_sources": 1
+   }
+  },
+  "by_regression_overlap": {
+   "no_overlap": {
+    "questions": 1,
+    "gold_in_sources_n": 1,
+    "gold_in_sources": 1
+   }
+  }
+ },
+ "per_question": [
+  {
+   "qid": "G003",
+   "group_id": "veteran",
+   "regression_overlap": [],
+   "kind": "base",
+   "limit_type": null,
+   "eval_type": "retrieval",
+   "status": "user_checked",
+   "question": "아버지가 6·25 참전용사셨는데 작년에 돌아가셨어요. 어머니가 받으실 수 있는 수당이 있나요?",
+   "history": [],
+   "region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "이천시"
+   },
+   "intent": "search",
+   "search_query": "경기도 이천시 6·25 참전용사 배우자 수당 지원 내용 및 신청 방법",
+   "search_region": {
+    "kind": "region",
+    "sido": "경기도",
+    "sigungu": "이천시",
+    "source": "screen",
+    "screen": {
+     "kind": "region",
+     "sido": "경기도",
+     "sigungu": "이천시"
+    },
+    "compared": []
+   },
+   "choices": null,
+   "conversation_region_input": {
+    "status": "known",
+    "region": null,
+    "reason": "new_session"
+   },
+   "answer_status": "success",
+   "safety_status": "normal",
+   "evidence_verdict": "sufficient",
+   "relevance": {
+    "status": "judged",
+    "kept": {
+     "local": 1,
+     "national": 0,
+     "reference": 0
+    },
+    "local_policy_found": true,
+    "quote_mismatch": 0,
+    "quote_partly_rephrased": 0,
+    "quote_parenthetical_omitted": 0,
+    "judge_model": "gpt-4.1",
+    "fallback": {
+     "reason": "local_quote_dropped",
+     "result": "judged",
+     "model": "gpt-4.1"
+    }
+   },
+   "sources": [
+    "local:WLF00000891"
+   ],
+   "kept_titles": [
+    "사망 참전유공자 배우자 복지수당"
+   ],
+   "answer": "아버님이 6·25 참전용사셨고 돌아가셨다면, 어머니께서는 경기도 이천시에서 사망 참전유공자 배우자 복지수당을 신청할 수 있습니다.\n\n- **지원 대상:** 사망한 6·25 참전유공자의 배우자분이 대상입니다.\n- **지원 내용:** 매달 10만원의 복지수당을 받으실 수 있습니다.\n- **신청 장소:** 경기도 이천시 내 해당 읍면동 주민센터에 방문하여 신청하시면 됩니다.\n- **문의처:** 경기도 이천시 복지환경국 복지정책과 031-645-3504로 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n먼저 가까운 읍면동 주민센터에 방문하셔서 신청서를 작성해 보시는 것이 좋겠습니다. 도움이 더 필요하시면 말씀해 주세요.",
+   "llm_stages": [
+    "intent",
+    "evidence",
+    "evidence_fallback",
+    "answer"
+   ],
+   "llm_error": null,
+   "judge_fallback": {
+    "reason": "local_quote_dropped",
+    "result": "judged",
+    "model": "gpt-4.1"
+   },
+   "graph": {
+    "status": "ok",
+    "missing": []
+   },
+   "official_docs": 1,
+   "national_rank": {
+    "method": "vector+keyword",
+    "keyword_index": "ready",
+    "keyword_only": 0
+   },
+   "national_exclusions": {
+    "status": "applied",
+    "skipped": 58
+   },
+   "national_candidates": [
+    "welfare_services_2026_p0274_01",
+    "welfare_services_2026_p0273_02",
+    "welfare_services_2026_p0275_03",
+    "welfare_services_2026_p0283_01",
+    "welfare_services_2026_p0274_02"
+   ],
+   "national_kept": [],
+   "quote_dropped": [],
+   "gold_in_sources": true
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "what": "판정 단계만 모델별 반복 비교 (검색·장부 결과 고정). 개발용 진단이며 공식 성능 아님",
+ "manifest": {
+  "name": "v4-eval-0.5",
+  "revision": 1
+ },
+ "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+ "query_from": "data\\eval\\v4\\results\\chat_flow_final2_v4-eval-0.5_r1.json",
+ "repeats": 3,
+ "fallback_model": "gpt-4.1",
+ "prices_per_m": {
+  "gpt-4.1-mini": [
+   0.4,
+   1.6
+  ],
+  "gpt-4.1": [
+   2.0,
+   8.0
+  ]
+ },
+ "measured_at": "2026-11-29T15:01:49",
+ "code_sha256": {
+  "script": "ce8e810f1885ddad616dc6c7bbc44761f44f4b15f073307392ad82c42667297d",
+  "evidence_check": "8dd2333e2a128fe4352f4f5d5ce620ada7cafab311e280d7cb2134f72329fd7c",
+  "welfare_retrieval_v3": "f50a7115461192b61886ab19776e69c1f979fa4646eeab2dac39f200b91b1fb5"
+ },
+ "seconds": 31.5,
+ "summary": {
+  "gpt-4.1-mini": {
+   "judgements": 3,
+   "failed": 0,
+   "failed_reasons": {},
+   "retried_then_ok": 0,
+   "fallback_used": {
+    "judged": 3
+   },
+   "gold_local_kept": "2/3",
+   "gold_national_kept": "0/0",
+   "watch_kept_runs": 0,
+   "watch_kept": {},
+   "usage": {
+    "input": 20223,
+    "output": 1826,
+    "calls": 4,
+    "estimated_usd": 0.011
+   }
+  },
+  "gpt-4.1 (fallback)": {
+   "usage": {
+    "input": 20223,
+    "output": 1263,
+    "calls": 4,
+    "estimated_usd": 0.0506
+   }
+  }
+ },
+ "runs": [
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "G003",
+   "repeat": 1,
+   "input_sha256": "8c5801365cfd11131a666bec4d62993c13ccf5b5cb73f42ddb589de1c2173b56",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": {
+    "reason": "local_quote_dropped",
+    "result": "judged",
+    "model": "gpt-4.1"
+   },
+   "judge_model": "gpt-4.1",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000891"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "G003",
+   "repeat": 2,
+   "input_sha256": "8c5801365cfd11131a666bec4d62993c13ccf5b5cb73f42ddb589de1c2173b56",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": {
+    "reason": "local_quote_dropped",
+    "result": "judged",
+    "model": "gpt-4.1"
+   },
+   "judge_model": "gpt-4.1",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 1,
+   "kept": [
+    "welfare_services_2026_p0275_03"
+   ],
+   "gold_local_kept": false,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "qid": "G003",
+   "repeat": 3,
+   "input_sha256": "8c5801365cfd11131a666bec4d62993c13ccf5b5cb73f42ddb589de1c2173b56",
+   "verdict": "sufficient",
+   "relevance_status": "judged",
+   "fallback": {
+    "reason": "local_quote_dropped",
+    "result": "judged",
+    "model": "gpt-4.1"
+   },
+   "judge_model": "gpt-4.1",
+   "failure_reason": null,
+   "retried": false,
+   "format_errors": [],
+   "quote_mismatch": 0,
+   "kept": [
+    "local:WLF00000891"
+   ],
+   "gold_local_kept": true,
+   "gold_national_kept": null,
+   "watch_kept": {},
+   "calls": 1
+  }
+ ]
+}

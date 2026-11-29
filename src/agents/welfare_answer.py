@@ -8,8 +8,14 @@ from typing import Any, Callable
 
 from .state import WelfareState
 from src.generation.prompts import SYSTEM_PROMPT
+from src.generation.llm import LLM_UNAVAILABLE_ANSWER, llm_failure
 from .region_context import selected_region, region_guidance
+from .safety import distress_guidance
 from .welfare_retrieval import select_context_docs
+from .welfare_retrieval_v3 import (
+    GRAPH_UNAVAILABLE_NOTICE, V3_CONTEXT_LIMIT, answer_group_label, graph_notice_needed, is_v3_result, v3_answer_guidance,
+    v3_region_fields,
+)
 
 
 def source_from_doc(doc: dict[str, Any]) -> dict[str, Any] | None:
@@ -37,6 +43,8 @@ def source_from_doc(doc: dict[str, Any]) -> dict[str, Any] | None:
         "page_start": md.get("page_start"),
         "page_end": md.get("page_end"),
         "region_verified": bool(md.get("region_verified", False)),
+        # 4차 전국 안내서: 같은 절의 조각 두 개를 붙인 문서면 조각마다 ID·쪽을 남긴다 (보충 조각에서 답을 얻어도 출처가 보이게).
+        **({"parts": list(doc["parts"])} if doc.get("parts") else {}),
     }
 
 
@@ -91,7 +99,7 @@ def make_answer_node(
             }
 
         # 5. Qdrant에서 검색한 정책 및 PDF 본문
-        context_docs = select_context_docs(docs, limit=8)
+        context_docs = select_context_docs(docs, limit=V3_CONTEXT_LIMIT if is_v3_result(result) else 8)
         pieces = [
             {
                 "text": str(doc.get("text", ""))[:2000],
@@ -105,6 +113,16 @@ def make_answer_node(
             }
             for doc in context_docs
         ]
+        if is_v3_result(result):
+            # 4차: 문서마다 어느 묶음(지역 정책·전국 자료·참고 후보)이고 어느 지역 것인지 함께 넘긴다.
+            # 적용 지역이 확정되지 않은 자료(unverified_candidates)는 넘기지 않는다.
+            for piece, doc in zip(pieces, context_docs):
+                piece["evidence_group"] = answer_group_label(doc.get("evidence_group"))
+                # 안내서 자료의 지역 키 'national' 도 '전국 공통'으로 읽히므로 답변 LLM 에는 넘기지 않는다.
+                piece["region"] = [] if doc.get("evidence_group") == "national" else (doc.get("region_keys") or [])
+                piece["region_status"] = (doc.get("metadata") or {}).get("scope_status")
+                if doc.get("official"):
+                    piece["official"] = doc["official"]   # 같은 버전 장부(Neo4j)의 공개 값
 
         # 6. Neo4j 정책 관계 정보
         # 신청 자격이 검증된 사실로 취급하지 않는다.
@@ -193,6 +211,11 @@ def make_answer_node(
             ][:5],
         }
 
+        if is_v3_result(result):
+            # 시도까지만 고른 경우, 3차의 "지역을 다시 묻지 말라"와 부딪치지 않게 지역 지침을 바꾼다.
+            prompt_data["selected_region"], prompt_data["region_instructions"] = v3_region_fields(
+                result, prompt_data["selected_region"], prompt_data["region_instructions"])
+
         prompt = json.dumps(
             prompt_data,
             ensure_ascii=False,
@@ -220,11 +243,14 @@ def make_answer_node(
 
         # 11. 정서적 어려움이 감지된 경우
         if state.get("safety_status") == "distress":
+            # 사유(외로움·사별·학대 의심·증상 등)마다 먼저 확인할 것이 다르다.
             prompt += (
-                "\n사용자가 정서적 어려움을 나타냈으므로, "
-                "먼저 짧게 공감하고 이용 가능한 지원 정보만 "
-                "근거와 함께 안내하세요."
+                "\n사용자가 어려움을 나타냈으므로 정책 안내보다 확인이 먼저입니다. "
+                + distress_guidance(state.get("safety_reason"))
             )
+
+        if is_v3_result(result):
+            prompt += v3_answer_guidance(result)
 
         # 12. LLM 호출
         try:
@@ -234,15 +260,13 @@ def make_answer_node(
                 raise ValueError("LLM 빈 응답")
 
         except Exception as exc:
-            # 내부 API 오류 또는 API 키 정보 노출 방지
+            # 내부 API 오류 또는 API 키 정보 노출 방지 (기록에는 오류 종류만 남긴다)
             return {
-                "answer": (
-                    "답변을 생성하는 중 문제가 발생했습니다. "
-                    "잠시 후 다시 시도해 주세요."
-                ),
+                "answer": LLM_UNAVAILABLE_ANSWER,
                 "answer_status": "error",
                 "sources": [],
                 "generation_error_type": type(exc).__name__,
+                "llm_error": llm_failure("welfare_answer", exc),
             }
 
         # 13. 사용자에게 보여줄 출처 목록
@@ -253,9 +277,15 @@ def make_answer_node(
             if (source := source_from_doc(doc)) is not None
         ]
 
+        answer = answer.strip()
+        if graph_notice_needed(result, context_docs):
+            # 부분 응답(2026-11-28 사용자 결정): 장부를 못 봤거나 답변에 쓴 정책이 장부에서 빠졌으면
+            # LLM 문구에 맡기지 않고 항상 덧붙인다.
+            answer = answer + "\n\n" + GRAPH_UNAVAILABLE_NOTICE
+
         # 14. 최종 답변 반환
         return {
-            "answer": answer.strip(),
+            "answer": answer,
             "answer_status": "success",
             "sources": sources,
         }
