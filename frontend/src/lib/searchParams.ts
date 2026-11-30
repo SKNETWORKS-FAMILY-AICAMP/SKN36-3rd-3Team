@@ -53,7 +53,7 @@ export function parseSearchParams(params: URLSearchParams): ParsedSearch {
 
 /** 지역 선택을 사람이 읽는 한 줄로 (예: "서울특별시 서대문구", "전국 공통") */
 export function formatRegion(region: RegionSelection | null): string {
-  if (!region) return '지역을 선택해 주세요'
+  if (!region) return '지역 고르기 (선택)'
   if (region.kind === 'nationwide') return '지역 고르지 않음'
   return region.sigunguName ? `${region.sidoName} ${region.sigunguName}` : `${region.sidoName} 전체`
 }

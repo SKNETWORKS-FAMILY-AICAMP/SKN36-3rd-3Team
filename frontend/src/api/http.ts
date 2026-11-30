@@ -1,5 +1,5 @@
 /** FastAPI HTTP adapter. No mock answers or invented policy details. */
-import type { AnswerStatus, AskResult, ChatReply, ChatSource, ConversationRegionRecord, ConversationRegionUpdate, FollowUp, GuidelineItem, PolicyDetail, RegionsData, RegionSelection, SafetyStatus, ScopeNotice } from '../types/view'
+import type { AnswerStatus, AskResult, Badge, Contact, ChatReply, ChatSource, ConversationRegionRecord, ConversationRegionUpdate, FollowUp, GuidelineItem, PolicyDetail, RegionsData, RegionSelection, SafetyStatus, ScopeNotice, Tone } from '../types/view'
 import { ApiError, QUESTION_MAX_LENGTH } from '../types/view'
 import { REGIONS } from './fixtures'
 
@@ -106,8 +106,7 @@ export async function chat(
     sessionId: string | null
     region?: RegionSelection | null
     /** 같은 대화에서 앞서 받은 대화별 지역 기록 (그대로 돌려보냄) */
-    conversationRegion?: ConversationRegionRecord | null
-  },
+    conversationRegion?: ConversationRegionRecord | null  },
   options: RequestOptions = {},
 ): Promise<ChatReply> {
   const question = input.question.trim()
@@ -119,9 +118,10 @@ export async function chat(
     body: JSON.stringify({
       question,
       session_id: input.sessionId,
+      // 안 고름(null)은 보내지 않아 서버가 '고르지 않음'(none)으로 본다. 전국을 직접 고른 경우만 nationwide
       region: input.region?.kind === 'region'
         ? { kind: 'region', sido_name: input.region.sidoName, sigungu_name: input.region.sigunguName }
-        : { kind: 'nationwide' },
+        : input.region?.kind === 'nationwide' ? { kind: 'nationwide' } : null,
       conversation_region: input.sessionId ? input.conversationRegion ?? null : null,
     }),
     signal: options.signal,
@@ -142,6 +142,7 @@ export async function chat(
     sources: Array.isArray(result.sources) ? result.sources.map(toSource).filter((s): s is ChatSource => s !== null) : [],
     followUp: toFollowUp(result, answerStatus),
     conversationRegion: toConversationRegion(result, str(result.session_id)),
+    regionHint: result.region_hint === true,
   }
 }
 
@@ -222,8 +223,102 @@ export async function getRegions(options: RequestOptions = {}): Promise<RegionsD
   return data
 }
 
-/** No policy-detail endpoint yet; never show mock policies as real data. */
-export async function getPolicy(_policyId: string, options: RequestOptions = {}): Promise<PolicyDetail> {
-  if (options.signal?.aborted) throw new DOMException('요청이 취소되었습니다.', 'AbortError')
-  throw new ApiError('not_implemented', '정책 상세조회 API가 아직 구현되지 않았어요. 검색 답변의 출처를 확인해 주세요.', false)
+function strList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string' && v.length > 0) : []
+}
+const TONES = new Set<Tone>(['warn', 'info', 'ok'])
+function toBadges(value: unknown): Badge[] {
+  if (!Array.isArray(value)) return []
+  return value.flatMap((v) => {
+    const b = obj(v)
+    const label = str(b?.label)
+    const tone = str(b?.tone) as Tone | null
+    return label && tone && TONES.has(tone) ? [{ label, tone }] : []
+  })
+}
+function toContacts(value: unknown): Contact[] {
+  if (!Array.isArray(value)) return []
+  return value.flatMap((v) => {
+    const c = obj(v)
+    const label = str(c?.label)
+    const tel = str(c?.tel)
+    // 걸 수 있는 번호(숫자·하이픈, 숫자 3개 이상)만 전화 버튼으로 만든다 ('---' 같은 값은 버림)
+    return label && tel && /^[0-9-]{3,20}$/.test(tel) && (tel.match(/\d/g)?.length ?? 0) >= 3 ? [{ label, tel }] : []
+  })
+}
+function toGuidelines(value: unknown): GuidelineItem[] {
+  if (!Array.isArray(value)) return []
+  return value.flatMap((v) => {
+    const g = obj(v)
+    const documentId = str(g?.documentId)
+    const documentTitle = str(g?.documentTitle)
+    const pageStart = num(g?.pageStart)
+    const pageEnd = num(g?.pageEnd)
+    const approval = str(g?.approval)
+    if (!g || !documentId || !documentTitle || pageStart === null || pageEnd === null || (approval !== 'approved' && approval !== 'pending')) return []
+    return [{
+      kind: 'guideline' as const, documentId, documentTitle, sectionTitle: str(g.sectionTitle), pageStart, pageEnd,
+      pageExact: g.pageExact === true, approval, snippet: str(g.snippet) || '', badges: toBadges(g.badges), sourceUrl: safeUrl(g.sourceUrl),
+    }]
+  })
+}
+
+/** 정책 상세 (GET /api/policies/{id}). 서버 값만 옮기고, 모르는 값은 비워 둔다(지어내지 않음). */
+export async function getPolicy(policyId: string, options: RequestOptions = {}): Promise<PolicyDetail> {
+  let raw: JsonObj | null
+  try {
+    raw = obj(await requestJson(`/api/policies/${encodeURIComponent(policyId)}`, { signal: options.signal }))
+  } catch (error) {
+    if (error instanceof ApiError && error.code === 'backend_unavailable') {
+      throw new ApiError('backend_unavailable', '정책 정보를 불러오지 못했어요. 잠시 후 다시 눌러 주세요.', true)
+    }
+    throw error
+  }
+  const malformed = () => new ApiError('backend_unavailable', '정책 정보를 알아볼 수 없는 모양으로 받았어요. 잠시 후 다시 눌러 주세요.', true)
+  const id = str(raw?.policyId)
+  const title = str(raw?.title)
+  // 요청한 정책과 다른 정책이 오면 보여 주지 않는다 (다른 정책의 신청 방법·전화번호를 안내하면 안 됨)
+  if (!raw || !id || !title || id !== policyId) throw malformed()
+  // 글자 칸은 글자 또는 비어 있음(null)만, 상태 칸은 정해진 모양만. 틀린 값을 '정상' 기본값으로 바꾸지 않는다
+  const textKeys = ['summary', 'sidoName', 'sigunguName', 'keyFigure', 'targetText', 'selectionCriteriaText', 'benefitText', 'applicationText',
+    'department', 'contactNote', 'sourceUrl', 'startDate', 'endDate', 'scopeStatus', 'registeredSido']
+  if (textKeys.some((k) => raw[k] !== undefined && raw[k] !== null && typeof raw[k] !== 'string')) throw malformed()
+  if (raw.bodyIncomplete !== undefined && typeof raw.bodyIncomplete !== 'boolean') throw malformed()
+  if (raw.appliesTo !== undefined && !Array.isArray(raw.appliesTo)) throw malformed()
+  if (raw.contacts !== undefined && !Array.isArray(raw.contacts)) throw malformed()
+  const hl = obj(raw.highlights)
+  const forms = Array.isArray(raw.relatedForms) ? raw.relatedForms.flatMap((v) => {
+    const f = obj(v)
+    const name = str(f?.name)
+    const url = safeUrl(f?.url)
+    return name && url ? [{ name, url }] : []
+  }) : []
+  return {
+    isExample: false,
+    policyId: id,
+    title,
+    summary: str(raw.summary),
+    sidoName: str(raw.sidoName),
+    sigunguName: str(raw.sigunguName),
+    badges: toBadges(raw.badges),
+    highlights: { who: str(hl?.who), what: str(hl?.what), how: str(hl?.how) },
+    keyFigure: str(raw.keyFigure),
+    targetText: str(raw.targetText),
+    selectionCriteriaText: str(raw.selectionCriteriaText),
+    benefitText: str(raw.benefitText),
+    applicationText: str(raw.applicationText),
+    department: str(raw.department),
+    contacts: toContacts(raw.contacts),
+    contactNote: str(raw.contactNote),
+    relatedForms: forms,
+    sourceUrl: safeUrl(raw.sourceUrl),
+    startDate: str(raw.startDate),
+    endDate: str(raw.endDate),
+    sources: toGuidelines(raw.sources),
+    referenceCandidates: toGuidelines(raw.referenceCandidates),
+    appliesTo: strList(raw.appliesTo),
+    scopeStatus: str(raw.scopeStatus),
+    registeredSido: str(raw.registeredSido),
+    bodyIncomplete: raw.bodyIncomplete === true,
+  }
 }

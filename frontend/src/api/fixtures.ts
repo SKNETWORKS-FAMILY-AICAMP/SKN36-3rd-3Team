@@ -14,7 +14,7 @@
 import type { Badge, Contact, GuidelineItem, PolicyDetail, PolicyItem, RegionsData } from '../types/view'
 
 /** 정책 1건의 예시 원본. 상세(PolicyDetail) + 검색에 필요한 추가 정보 */
-export type PolicyFixture = Omit<PolicyDetail, 'isExample' | 'badges' | 'sources' | 'referenceCandidates'> & {
+export type PolicyFixture = Omit<PolicyDetail, 'isExample' | 'badges' | 'sources' | 'referenceCandidates' | 'appliesTo' | 'scopeStatus' | 'registeredSido' | 'bodyIncomplete'> & {
   /** 질문에 이 단어가 들어 있으면 결과에 포함 */
   keywords: string[]
   /** 카드에 보일 한 줄 근거 */
@@ -437,6 +437,10 @@ export function toPolicyDetail(p: PolicyFixture): PolicyDetail {
     badges: badgesFor(p),
     sources: [],
     referenceCandidates: GUIDELINES.filter((g) => g.relatedPolicyIds.includes(p.policyId)).map(stripGuidelineExtras),
+    appliesTo: [],
+    scopeStatus: null,
+    registeredSido: null,
+    bodyIncomplete: false,
   }
 }
 

@@ -10,7 +10,7 @@ import json
 from typing import Any
 
 from src.generation.llm import LLM_UNAVAILABLE_ANSWER, call_llm, llm_failure
-from .region_context import selected_region, region_guidance
+from .region_context import intent_region_guidance, selected_region
 
 
 INTENT_PROMPT = """
@@ -164,7 +164,7 @@ def classify_intent(
         "previous_conversation": recent_history,
         "current_question": question,
         "selected_region": selected_region(region),
-        "region_instructions": region_guidance(region),
+        "region_instructions": intent_region_guidance(region),
     }
 
     # 분류 모델 오류 시 잘못된 정책을 추천하지 않고
