@@ -23,6 +23,8 @@ import ErrorBox from '../components/ErrorBox'
 import GuidelineCard from '../components/GuidelineCard'
 import Header from '../components/Header'
 import PhoneButton from '../components/PhoneButton'
+import { DocumentsBox, TargetBlock } from '../components/PolicyGuideParts'
+import { regionLabel } from '../lib/policyText'
 import { ApiError, type PolicyDetail as PolicyDetailType } from '../types/view'
 
 type State =
@@ -92,7 +94,7 @@ export default function PolicyDetail() {
 }
 
 function DetailBody({ data }: { data: PolicyDetailType }) {
-  const regionText = data.sidoName ? `${data.sidoName}${data.sigunguName ? ` ${data.sigunguName}` : ' 전체'}` : '전국 공통'
+  const region = regionLabel(data)
   const contacts = data.contacts.length > 0 ? data.contacts : [DEFAULT_CONTACT]
   const hasRawText = Boolean(data.targetText || data.selectionCriteriaText || data.benefitText || data.applicationText)
   // 신청 요약이 없는데 신청 원문은 있으면 원문을 처음부터 펼쳐 둡니다 (신청 방법을 숨기지 않기 위해)
@@ -102,7 +104,12 @@ function DetailBody({ data }: { data: PolicyDetailType }) {
     <>
       {/* 1. 요약 카드 */}
       <section className="rounded-card border border-line bg-surface p-5 shadow-sm">
-        <p className="text-sm font-semibold text-primary-dark">📍 {regionText}</p>
+        {(region.text || region.note) && (
+          <p className="text-sm font-semibold text-primary-dark">
+            {region.text && <>📍 {region.text}</>}
+            {region.note && <span className="ml-1 font-normal text-muted">· {region.note}</span>}
+          </p>
+        )}
         <h2 className="mt-1 text-2xl font-bold leading-tight">{data.title}</h2>
         {data.summary && <p className="mt-2 text-lg leading-relaxed">{data.summary}</p>}
         {data.keyFigure && (
@@ -122,12 +129,30 @@ function DetailBody({ data }: { data: PolicyDetailType }) {
       {/* 2. 한눈에 보기 */}
       <section className="mt-4 rounded-card border border-line bg-surface p-5">
         <h3 className="text-xl font-bold">한눈에 보기</h3>
+        {data.bodyIncomplete && (
+          <p className="mt-3 rounded-button bg-accent-soft px-3 py-2 text-base font-semibold leading-snug text-accent-dark">
+            원문 일부를 불러오지 못했어요. 복지로 공식 안내나 전화로 확인해 주세요.
+          </p>
+        )}
+        {/* 검수된 '누가' 요약이 없으면 지원 대상 원문 일부를 보여 줍니다 (요약이라 부르지 않음) */}
+        {!data.highlights.who && data.targetText && (
+          <div className="mt-3">
+            <TargetBlock targetText={data.targetText} selectionCriteriaText={data.selectionCriteriaText} />
+          </div>
+        )}
         <dl className="mt-3 flex flex-col gap-3">
-          <HighlightRow emoji="👤" label="누가" text={data.highlights.who} emptyText="대상 요약이 아직 없어요. 아래 원문이나 기관에서 확인해 주세요." />
+          {(data.highlights.who || !data.targetText) && (
+            <HighlightRow emoji="👤" label="누가" text={data.highlights.who} emptyText="대상 요약이 아직 없어요. 아래 원문이나 기관에서 확인해 주세요." />
+          )}
           <HighlightRow emoji="🎁" label="무엇을" text={data.highlights.what} emptyText="지원 내용 요약이 아직 없어요. 아래 원문이나 기관에서 확인해 주세요." />
           <HighlightRow emoji="📝" label="어떻게" text={data.highlights.how} emptyText="신청 방법은 아래 원문이나 기관에서 확인해 주세요." />
         </dl>
       </section>
+
+      {/* 2-1. 서류 안내 (원문 일부, 찾았을 때만) */}
+      <div className="mt-4 empty:hidden">
+        <DocumentsBox applicationText={data.applicationText} />
+      </div>
 
       {/* 3. 전화 */}
       <section className="mt-6">

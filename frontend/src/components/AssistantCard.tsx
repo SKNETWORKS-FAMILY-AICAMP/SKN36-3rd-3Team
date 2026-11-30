@@ -12,14 +12,18 @@
  * - 참고 자료 링크는 http/https 만 링크로 만들고, 그 밖은 글자로만 보여 줍니다.
  * - "소리로 듣기" 버튼: success·no_evidence·safety_response 답변 본문만 읽습니다(출처 목록·error 는 읽지 않음).
  */
+import { useState } from 'react'
 import type { ChatReply, ChatSource } from '../types/view'
 import { speechText } from '../lib/answerText'
 import AnswerText from './AnswerText'
+import ApplyGuideSheet, { type GuideTarget } from './ApplyGuideSheet'
 import PhoneButton from './PhoneButton'
 import SpeakButton from './SpeakButton'
 
 type Props = {
   reply: ChatReply
+  /** 지역 없이 답한 카드에서 '지역 고르고 다시 찾기'를 누르면 부르는 함수 (대화 화면이 지역 창을 엶) */
+  onPickRegion?: () => void
   /** 포커스를 받을 제목에 부모가 ref 를 줍니다 */
   headingRef?: (el: HTMLHeadingElement | null) => void
 }
@@ -60,7 +64,22 @@ function ExampleNotice({ show }: { show: boolean }) {
   )
 }
 
-export default function AssistantCard({ reply, headingRef }: Props) {
+/** 신청 방법을 볼 수 있는 정책 출처 (같은 정책 조각이 여러 개면 하나로). 개발용 가짜 답변이면 만들지 않음 */
+const GUIDE_MAX = 3
+function guideTargets(reply: ChatReply): GuideTarget[] {
+  if (reply.isExample) return []
+  const seen = new Set<string>()
+  const out: GuideTarget[] = []
+  for (const s of reply.sources) {
+    if (s.sourceType !== 'policy' || !s.parentId || seen.has(s.parentId)) continue
+    seen.add(s.parentId)
+    out.push({ policyId: s.parentId, title: s.title })
+  }
+  return out.slice(0, GUIDE_MAX)
+}
+
+export default function AssistantCard({ reply, headingRef, onPickRegion }: Props) {
+  const [guide, setGuide] = useState<GuideTarget | null>(null)
   if (reply.answerStatus === 'safety_response') {
     return (
       <section className="rounded-card border-[3px] border-danger bg-surface p-5 shadow-sm">
@@ -100,6 +119,39 @@ export default function AssistantCard({ reply, headingRef }: Props) {
       </h2>
       <AnswerText text={reply.answer} className="mt-2" />
       {!isError && <SpeakButton text={speechText(reply.answer)} />}
+
+      {reply.regionHint && onPickRegion && !isError && (
+        <button
+          type="button"
+          onClick={onPickRegion}
+          className="mt-4 flex min-h-14 w-full items-center gap-2 rounded-button border-2 border-primary bg-primary-soft px-4 py-2 text-left text-lg font-bold text-primary-dark hover:bg-surface"
+        >
+          <span aria-hidden>📍</span>
+          <span className="min-w-0 flex-1">지역 고르고 다시 찾기</span>
+          <span aria-hidden className="text-xl">›</span>
+        </button>
+      )}
+
+      {!isError && guideTargets(reply).length > 0 && (
+        <div className="mt-4 flex flex-col gap-2">
+          {guideTargets(reply).map((t) => (
+            <button
+              key={t.policyId}
+              type="button"
+              onClick={() => setGuide(t)}
+              className="flex min-h-14 w-full items-center gap-2 rounded-button border-2 border-primary bg-surface px-4 py-2 text-left text-lg font-bold text-primary-dark hover:bg-primary-soft"
+            >
+              <span aria-hidden>📝</span>
+              <span className="min-w-0 flex-1">
+                <span className="block">신청 방법 자세히 보기</span>
+                <span className="block text-base font-semibold text-ink">{t.title}</span>
+              </span>
+              <span aria-hidden className="text-xl">›</span>
+            </button>
+          ))}
+          <ApplyGuideSheet target={guide} onClose={() => setGuide(null)} />
+        </div>
+      )}
 
       {reply.sources.length > 0 && (
         <div className="mt-4">

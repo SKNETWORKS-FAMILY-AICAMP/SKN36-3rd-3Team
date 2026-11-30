@@ -170,12 +170,15 @@ def wrap_intent_for_region_answers(intent_node: Callable, region_keys: Callable[
 
     def node(state: dict) -> dict:
         from src.retrieval import region_rules as R
-        from src.retrieval.region_mentions import asked_region, resolve
+        from src.retrieval.region_mentions import asked_region, hinted_region, region_only_reply, resolve
 
         history = [h for h in state.get("history") or [] if isinstance(h, dict)]
         last = history[-1] if history else {}
         text_of = lambda t: str(t.get("content") or t.get("text") or "")  # noqa: E731
-        if last.get("role") == "assistant" and asked_region(text_of(last)):
+        answering = last.get("role") == "assistant" and (
+            asked_region(text_of(last))
+            or (hinted_region(text_of(last)) and region_only_reply(state["question"], load())))
+        if answering:
             try:
                 screen = R.selection_from_request(state.get("region"))
             except R.RegionError:
@@ -197,12 +200,17 @@ def _resolve_from_text(state: WelfareState, selection: Any, index: Any) -> tuple
     3) 지금 질문에 지역이 없으면 최근 사용자 말(최근 6개 메시지 안)에서 찾되, 좁히기만 하고 묻지는 않는다.
     """
     from src.retrieval import region_rules as R
-    from src.retrieval.region_mentions import Resolution, asked_region, confirmed_from_history, resolve
+    from src.retrieval.region_mentions import (
+        Resolution, asked_region, confirmed_from_history, hinted_region, region_only_reply, resolve,
+    )
 
     history = [h for h in state.get("history") or [] if isinstance(h, dict)]
     text_of = lambda t: str(t.get("content") or t.get("text") or "")  # noqa: E731
     last = history[-1] if history else {}
-    answering = last.get("role") == "assistant" and asked_region(text_of(last))
+    # 지역을 되물었거나, 지역 없이 답하며 '사는 곳을 말해 달라'고 안내한 뒤 지역만 짧게 답했으면 지역 답변으로 받는다
+    answering = last.get("role") == "assistant" and (
+        asked_region(text_of(last))
+        or (hinted_region(text_of(last)) and region_only_reply(state["question"], index)))
     conv = state.get("conversation_region")
     if conv is None:
         # 대화별 지역 기록을 쓰지 않는 호출(시험·평가 스크립트): 예전처럼 대화 글에서 고른 지역을 찾는다.
@@ -459,6 +467,25 @@ def graph_status(result: dict[str, Any] | None) -> str | None:
 
 
 GRAPH_UNAVAILABLE_NOTICE = "※ 신청 방법과 전화번호는 지금 확인하지 못했어요. 주민센터나 담당 기관에 꼭 물어보세요."
+
+# 지역 선택은 선택 사항(2026-11-29 사용자 요청). 질문·대화로도 지역을 정하지 못해 지역 정책 없이 답했을 때만 붙인다.
+REGION_HINT_NOTICE = "※ 사시는 시·군·구를 말씀해 주시거나 '지역 고르기'를 누르시면, 그 지역에서 받을 수 있는 혜택도 찾아 드려요."
+
+
+def region_hint_needed(out: dict[str, Any]) -> bool:
+    """지역 없이 답한 경우에만 True: 최종 검색 지역이 '고르지 않음'(none)이고, 성공·못 찾음 답변이며, 되묻기가 아닐 때.
+
+    - 기준은 요청의 region 이 아니라 질문·대화 기록까지 반영한 **최종 검색 지역**이다 (질문에서 지역을 읽었으면 붙이지 않음).
+    - 전국을 직접 고른 경우(nationwide)는 답변 지시문이 이미 사는 지역을 묻게 하므로 붙이지 않는다.
+    - 긴급·오류·되묻기(선택지 있음)·의도 확인 단계 응답에는 붙이지 않는다.
+    """
+    if out.get("answer_status") not in ("success", "no_evidence") or out.get("choices"):
+        return False
+    if out.get("safety_status") not in (None, "normal", "distress"):
+        return False
+    selection = ((out.get("retrieval_result") or {}).get("selection")) or {}
+    return selection.get("kind") == "none"
+
 
 
 def region_clarify_node(state: WelfareState) -> WelfareState:

@@ -36,6 +36,36 @@ OLD_CLARIFY_MARKS = ("어느 지역 기준으로 찾아 드릴까요?",)
 def asked_region(text: str) -> bool:
     """이 시스템 답변이 지역을 되물은 말인가 (새 문구·예전 문구 모두)."""
     return any(mark in str(text) for mark in (CLARIFY_MARK, *OLD_CLARIFY_MARKS))
+
+
+# 지역 없이 답한 뒤 붙이는 안내(welfare_retrieval_v3.REGION_HINT_NOTICE)의 앞부분. 되물은 말은 아니지만,
+# 바로 뒤에 사용자가 지역만 짧게 답하면("횡성군이요") 그 지역으로 원래 질문을 다시 찾는다.
+HINT_MARK = "사시는 시·군·구를 말씀해 주시거나"
+_REPLY_FILLER = re.compile(r"[이가은는에요요\s,.!~·]|기준|으로|로|살아|살고|있어|사는|데|예|네|입니다|이에요|예요|거기|쪽|동네")
+_NEW_QUESTION = re.compile(r"[?？]|뭐|무엇|있어\?|돼\?|되나|되요|돼요|있나|없나|알려|어디|얼마|어떻게|신청|지원|받")
+
+
+def hinted_region(text: str) -> bool:
+    """이 시스템 답변 끝에 '사는 시·군·구를 말해 주면 찾아 준다' 안내가 붙어 있는가."""
+    return HINT_MARK in str(text)
+
+
+def region_only_reply(text: str, index: "RegionIndex") -> bool:
+    """사용자 말이 지역만 짧게 답한 것인가 ("횡성군이요", "강원 횡성 기준으로요"). 새 질문이면 False.
+
+    지역 이름 자리를 빼고 채움말을 지운 뒤 **남은 글자가 없을 때만** True. 질문하는 말(뭐·있어?·신청·지원 등)이 있으면 새 질문으로 본다.
+    """
+    mentions = find_mentions(text, index)
+    if not mentions or _NEW_QUESTION.search(text):
+        return False
+    rest, last = [], 0
+    for m in sorted(mentions, key=lambda m: m.start):
+        rest.append(text[last:m.start])
+        last = m.end
+    rest.append(text[last:])
+    leftover = _REPLY_FILLER.sub("", "".join(rest))
+    # 남는 글자가 하나라도 있으면('횡성 틀니') 새 주제일 수 있으므로 지역 답변으로 보지 않는다 (기존 의도 확인으로)
+    return leftover == ""
 _HERE = re.compile(r"여기|여긴|이곳|이 동네|우리 동네|이 지역|우리 지역|사는 곳")
 _CHANGE = re.compile(r"말고|아니고|아니라|대신|기준")   # 지역을 바꾸려는 말. 있으면 비교로 보지 않는다.
 _REFUSE = re.compile(r"말고|아니고|아니라|아니요|아뇨|아닌데|싫|없어요|모르")   # 지역을 묻는 말에 대한 거절·부정
@@ -44,7 +74,8 @@ _PEOPLE = ("엄마", "아빠", "어머니", "아버지", "부모", "아들", "�
 # 짧은 이름(시·군·구를 뺀 "횡성") 뒤에 올 수 있는 말. 흔한 낱말과 겹치는 이름은 위치를 뜻하는 말이나 사람이 올 때만 지역으로 본다.
 _STRONG_AFTER = ("에서", "에", "인데", "사는", "살아", "살고", "산다", "사시", "계신", "거주", "쪽", "지역") + _PEOPLE
 _COMMON_WORD_SIDO = {"경기"}   # 시도 별칭 가운데 흔한 낱말과 겹치는 것 ("경기 회복")
-_WEAK_AFTER = _STRONG_AFTER + ("이에요", "이야", "이고", "은", "는", "도", "의", " ", ",", ".", "?", "!")
+# "횡성군이요", "동해시예요", "횡성군입니다"처럼 지역만 짧게 답하는 말끝도 받는다 (지역 없이 답한 뒤 사는 곳을 말하는 경우)
+_WEAK_AFTER = _STRONG_AFTER + ("이에요", "이요", "예요", "요", "입니다", "이야", "이고", "은", "는", "도", "의", " ", ",", ".", "?", "!")
 # 지역 꼴의 말 ("분당구에 사는데", "주문진읍에 살아"). 이름 목록에 없으면 '확인하지 못한 지역'으로 남긴다.
 _PLACE_LIKE = re.compile(r"(?<![가-힣])([가-힣]{2,6}(?:구|읍|면|동|시|군))(?=\s*(?:에서|에|인데|사는|살아|살고|산다|사시|계신|거주))")
 _NOT_PLACES = {"도시", "대도시", "소도시", "신도시", "광역시", "특별시", "지역구", "선거구", "관할구", "자치구", "시군구",

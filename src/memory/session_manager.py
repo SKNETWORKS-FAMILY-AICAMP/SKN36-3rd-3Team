@@ -54,6 +54,8 @@ def run_chat_session(
         # 4차(v3)에서만 채워진다. 적용 지역이 확인되지 않은 정책의 별도 목록.
         "region_unverified": result.get("region_unverified", []),
         "graph_status": result.get("graph_status"),
+        # 지역 없이 답했을 때 화면이 '지역 고르기' 버튼을 보여 주도록
+        "region_hint": bool(result.get("region_hint")),
         # 4차: 대화별 확정 지역. 화면은 action 이 set/clear 일 때 conversation_region 을 그대로 보관한다.
         "conversation_region_action": result.get("conversation_region_action"),
         "conversation_region": result.get("conversation_region"),

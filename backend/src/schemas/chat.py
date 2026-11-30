@@ -46,6 +46,8 @@ class ChatResponse(BaseModel):
     region_unverified: list[dict[str, Any]] = Field(default_factory=list)
     # 4차(v3): 신청 정보 장부(Neo4j) 사용 여부. ok / incomplete / unavailable(부분 응답) / disabled, 3차는 None.
     graph_status: str | None = None
+    # 지역 선택 없이 답했을 때(최종 검색 지역 none) True. 화면은 '지역 고르기' 버튼을 보여 준다.
+    region_hint: bool = False
     # 대화별 확정 지역 처리. keep(그대로) / set(바꿈) / clear(따로 고른 지역 없음). 기억 기능이 꺼진 경로는 None.
     # (3차 검색 모드에서도 값은 오지만 지역을 바꾸지 않으므로 늘 '따로 고른 지역 없음'이다.)
     conversation_region_action: Literal["keep", "set", "clear"] | None = None
