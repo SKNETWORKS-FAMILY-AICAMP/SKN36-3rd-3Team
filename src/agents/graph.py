@@ -18,6 +18,7 @@ from functools import lru_cache
 from typing import Any, Callable
 
 from .state import WelfareState
+from .timing import request_trace, timed_node
 
 from .safety import (
     safety_node,
@@ -59,6 +60,18 @@ from .welfare_retrieval_v3 import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+def _add_timed_node(graph: Any, name: str, fn: Callable) -> None:
+    """노드를 등록하면서 단계별 시간 기록(src/agents/timing.py)을 붙인다. 동작은 그대로."""
+    graph.add_node(name, timed_node(name, fn))
+
+
+@lru_cache(maxsize=2)
+def shared_graph_lookup(data_version: str):
+    """데이터 버전별 Neo4j 장부 조회 객체 하나를 서버 전체가 함께 쓴다 (드라이버는 첫 조회 때 생김)."""
+    from src.retrieval.graph_v3 import GraphLookup, load_graph_settings
+    return GraphLookup(load_graph_settings(data_version))
 
 
 def build_graph(
@@ -116,8 +129,8 @@ def build_graph(
         v3_settings = load_settings()
         v3_region_keys = region_keys or default_region_keys(v3_settings)
         if graph_lookup is None:
-            from src.retrieval.graph_v3 import GraphLookup, load_graph_settings
-            graph_lookup = GraphLookup(load_graph_settings(v3_settings.data_version))
+            # 서버 시작 때 데우기(src/agents/warmup.py)와 같은 장부 조회 객체를 쓴다 (Neo4j 연결을 다시 만들지 않게)
+            graph_lookup = shared_graph_lookup(v3_settings.data_version)
 
     # 2. 답변 생성 LLM 준비
     if llm_call is None:
@@ -135,50 +148,59 @@ def build_graph(
     # 노드 등록
     # -----------------------------------
 
-    graph.add_node(
+    _add_timed_node(
+        graph,
         "safety",
         safety_node,
     )
 
-    graph.add_node(
+    _add_timed_node(
+        graph,
         "urgent_response",
         urgent_response_node,
     )
 
     # 확인 먼저(distress) 단계에서 상담 전화를 답변 끝에 붙이는 마무리 노드
-    graph.add_node(
+    _add_timed_node(
+        graph,
         "safety_note",
         safety_note_node,
     )
 
-    graph.add_node(
+    _add_timed_node(
+        graph,
         "intent_check",
         # 4차: 지역을 물은 뒤 사용자가 지역 이름으로 답하면 의도 확인을 건너뛰고 원래 질문으로 검색한다.
         wrap_intent_for_region_answers(make_intent_node(mock=mock), v3_region_keys) if use_v3 else make_intent_node(mock=mock),
     )
 
-    graph.add_node(
+    _add_timed_node(
+        graph,
         "intent_response",
         intent_response_node,
     )
 
     if use_v3:
         # 4차: 고른 지역의 정책·전국 자료를 따로 찾는 검색. 지역을 풀 수 없으면 지역 확인으로 끝낸다.
-        graph.add_node(
+        _add_timed_node(
+            graph,
             "welfare_retrieval",
             make_grouped_retrieval_node(grouped_search, settings=v3_settings, region_keys=v3_region_keys),
         )
-        graph.add_node(
+        _add_timed_node(
+            graph,
             "region_clarify",
             region_clarify_node,
         )
         # 검색 후보에 같은 버전 장부(Neo4j)의 신청 안내·담당 부서·출처를 붙인다. 실패하면 부분 응답.
-        graph.add_node(
+        _add_timed_node(
+            graph,
             "graph_enrich",
             make_graph_enrich_node(graph_lookup),
         )
     else:
-        graph.add_node(
+        _add_timed_node(
+            graph,
             "welfare_retrieval",
             make_retrieval_node(
                 retriever,
@@ -186,7 +208,8 @@ def build_graph(
             ),
         )
 
-    graph.add_node(
+    _add_timed_node(
+        graph,
         "evidence_check",
         make_evidence_node(
             mock=mock,
@@ -197,12 +220,14 @@ def build_graph(
         ),
     )
 
-    graph.add_node(
+    _add_timed_node(
+        graph,
         "insufficient_evidence",
         insufficient_evidence_node,
     )
 
-    graph.add_node(
+    _add_timed_node(
+        graph,
         "welfare_answer",
         make_answer_node(
             llm_call,
@@ -323,7 +348,13 @@ def _default_graph(mock: bool):
     return build_graph(mock=mock)
 
 
-def ask_welfare(
+def ask_welfare(question: str, session_id: str | None = None, **kwargs: Any) -> dict:
+    """FastAPI에서 호출하는 노인복지 챗봇 함수. 요청 전체·단계별 시간을 서버 로그에 남긴다(원문 없음)."""
+    with request_trace():
+        return _ask_welfare_impl(question, session_id, **kwargs)
+
+
+def _ask_welfare_impl(
     question: str,
     session_id: str | None = None,
     *,
