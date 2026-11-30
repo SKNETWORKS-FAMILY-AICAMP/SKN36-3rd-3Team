@@ -22,8 +22,9 @@ import BigButton from '../components/BigButton'
 import ErrorBox from '../components/ErrorBox'
 import GuidelineCard from '../components/GuidelineCard'
 import Header from '../components/Header'
+import Paragraphs from '../components/Paragraphs'
 import PhoneButton from '../components/PhoneButton'
-import { DocumentsBox, TargetBlock } from '../components/PolicyGuideParts'
+import { DocumentsBox, RestrictionBox, TargetBlock } from '../components/PolicyGuideParts'
 import { regionLabel } from '../lib/policyText'
 import { ApiError, type PolicyDetail as PolicyDetailType } from '../types/view'
 
@@ -111,7 +112,7 @@ function DetailBody({ data }: { data: PolicyDetailType }) {
           </p>
         )}
         <h2 className="mt-1 text-2xl font-bold leading-tight">{data.title}</h2>
-        {data.summary && <p className="mt-2 text-lg leading-relaxed">{data.summary}</p>}
+        <Paragraphs text={data.summary} className="mt-2" />
         {data.keyFigure && (
           <p className="mt-3 rounded-button bg-accent-soft p-3 text-2xl font-bold leading-snug text-accent-dark">
             {data.keyFigure}
@@ -148,6 +149,11 @@ function DetailBody({ data }: { data: PolicyDetailType }) {
           <HighlightRow emoji="📝" label="어떻게" text={data.highlights.how} emptyText="신청 방법은 아래 원문이나 기관에서 확인해 주세요." />
         </dl>
       </section>
+
+      {/* 2-0. 함께 받기·다시 받기 제한 (원문 그대로, 있을 때만) */}
+      <div className="mt-4 empty:hidden">
+        <RestrictionBox items={data.benefitRestrictions} />
+      </div>
 
       {/* 2-1. 서류 안내 (원문 일부, 찾았을 때만) */}
       <div className="mt-4 empty:hidden">
@@ -283,7 +289,7 @@ function RawBlock({ title, text }: { title: string; text: string | null }) {
   return (
     <div>
       <h4 className="text-base font-bold text-muted">{title}</h4>
-      <p className="mt-1 whitespace-pre-line text-lg leading-relaxed">{text}</p>
+      <Paragraphs text={text} className="mt-1" />
     </div>
   )
 }

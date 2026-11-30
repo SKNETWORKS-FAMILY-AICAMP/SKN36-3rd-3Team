@@ -100,6 +100,13 @@ class RelatedForm(UIModel):
     url: str
 
 
+class BenefitRestriction(UIModel):
+    """함께 받기·다시 받기 제한 문장 (원문 그대로). field 는 원문 칸 이름, kind 는 중복 불가/받는 사람 제외/감액/기타."""
+    field: str
+    quote: str
+    kind: str
+
+
 class Highlights(UIModel):
     who: str | None = None
     what: str | None = None
@@ -137,3 +144,5 @@ class PolicyDetail(UIModel):
     registered_sido: str | None = None
     # 여러 조각으로 나뉜 본문을 정확히 이어 붙이지 못해 본문 칸을 비운 경우
     body_incomplete: bool = False
+    # 4차: 다른 지원과 함께 받기·다시 받기 제한 문장 (LLM 추출 + 원문 대조 통과분, 원문 그대로)
+    benefit_restrictions: list[BenefitRestriction] = Field(default_factory=list)

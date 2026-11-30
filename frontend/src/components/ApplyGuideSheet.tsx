@@ -10,9 +10,10 @@ import { getPolicy, isAbortError } from '../api'
 import { DEFAULT_CONTACT } from '../api/fixtures'
 import { ApiError, type PolicyDetail } from '../types/view'
 import BottomSheet from './BottomSheet'
+import Paragraphs from './Paragraphs'
 import PhoneButton from './PhoneButton'
 import { regionLabel } from '../lib/policyText'
-import { DocumentsBox, TargetBlock } from './PolicyGuideParts'
+import { DocumentsBox, RestrictionBox, TargetBlock } from './PolicyGuideParts'
 import SectionHeading from './SectionHeading'
 
 export type GuideTarget = { policyId: string; title: string }
@@ -90,6 +91,7 @@ function GuideBody({ data }: { data: PolicyDetail }) {
       )}
 
       <TargetBlock targetText={data.targetText} selectionCriteriaText={data.selectionCriteriaText} />
+      <RestrictionBox items={data.benefitRestrictions} />
       <DocumentsBox applicationText={data.applicationText} />
 
       <section>
@@ -97,7 +99,7 @@ function GuideBody({ data }: { data: PolicyDetail }) {
         {data.applicationText ? (
           <details open className="mt-2 rounded-button border border-line bg-surface">
             <summary className="flex min-h-12 cursor-pointer items-center px-4 text-base font-bold text-primary-dark">신청 방법 원문</summary>
-            <p className="whitespace-pre-line px-4 pb-4 text-lg leading-relaxed">{data.applicationText}</p>
+            <Paragraphs text={data.applicationText} className="px-4 pb-4" />
           </details>
         ) : (
           <p className="mt-1 text-lg leading-relaxed">{data.bodyIncomplete ? '원문을 불러오지 못했어요.' : '신청 방법이 원문에 없어요.'} 아래 전화로 물어보세요.</p>

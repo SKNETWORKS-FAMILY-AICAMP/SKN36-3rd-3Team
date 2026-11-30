@@ -12,8 +12,9 @@ import re
 from typing import Any, Callable
 
 from backend.src.schemas.policies import (
-    AskRequest, AskResult, Badge, Contact, Fallback, GuidelineItem, PolicyDetail, PolicyItem, ScopeNotice,
+    AskRequest, AskResult, Badge, BenefitRestriction, Contact, Fallback, GuidelineItem, PolicyDetail, PolicyItem, ScopeNotice,
 )
+from backend.src.services.benefit_restrictions import restrictions_for
 from src.retrieval import region_rules as R
 from src.retrieval.config import RetrievalConfigError, RetrievalSettings, V3_RELEASE_STATUS, load_settings
 
@@ -238,6 +239,10 @@ def get_policy_detail_v3(policy_id: str, *, client: Any = None, settings: Retrie
     if application and sections.get("신청 방식"):
         application = f"{application} (신청 방식: {sections['신청 방식']})"
 
+    texts = {"target_text": sections.get("지원 대상"), "selection_criteria_text": sections.get("선정 기준"),
+             "benefit_text": sections.get("지원 내용"), "application_text": sections.get("신청 방법")}
+    restrictions = [BenefitRestriction(**it) for it in restrictions_for(policy_id, settings.data_version, texts)]
+
     return PolicyDetail(
         policy_id=policy_id,
         title=str(md.get("title") or sections.get("사업명") or "정책명 확인 필요"),
@@ -258,4 +263,5 @@ def get_policy_detail_v3(policy_id: str, *, client: Any = None, settings: Retrie
         registered_sido=md.get("sido_name") if unknown_scope else None,
         # 청크를 정확히 이어 붙이지 못했으면 본문 칸을 비우고 그 사실을 알린다.
         body_incomplete=body is None,
+        benefit_restrictions=restrictions,
     )
