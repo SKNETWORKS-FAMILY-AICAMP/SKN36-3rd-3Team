@@ -4,6 +4,7 @@
  */
 import { requiredDocuments, targetExcerpt } from '../lib/policyText'
 import type { BenefitRestriction } from '../types/view'
+import Paragraphs from './Paragraphs'
 import SectionHeading from './SectionHeading'
 
 /** 원문을 접어 두는 칸. 값이 없으면 숨김 */
@@ -12,7 +13,7 @@ function RawText({ title, text }: { title: string; text: string | null }) {
   return (
     <div>
       <h4 className="text-base font-bold text-muted">{title}</h4>
-      <p className="mt-1 whitespace-pre-line text-lg leading-relaxed">{text}</p>
+      <Paragraphs text={text} className="mt-1" />
     </div>
   )
 }

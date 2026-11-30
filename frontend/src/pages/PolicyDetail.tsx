@@ -22,6 +22,7 @@ import BigButton from '../components/BigButton'
 import ErrorBox from '../components/ErrorBox'
 import GuidelineCard from '../components/GuidelineCard'
 import Header from '../components/Header'
+import Paragraphs from '../components/Paragraphs'
 import PhoneButton from '../components/PhoneButton'
 import { DocumentsBox, RestrictionBox, TargetBlock } from '../components/PolicyGuideParts'
 import { regionLabel } from '../lib/policyText'
@@ -111,7 +112,7 @@ function DetailBody({ data }: { data: PolicyDetailType }) {
           </p>
         )}
         <h2 className="mt-1 text-2xl font-bold leading-tight">{data.title}</h2>
-        {data.summary && <p className="mt-2 text-lg leading-relaxed">{data.summary}</p>}
+        <Paragraphs text={data.summary} className="mt-2" />
         {data.keyFigure && (
           <p className="mt-3 rounded-button bg-accent-soft p-3 text-2xl font-bold leading-snug text-accent-dark">
             {data.keyFigure}
@@ -288,7 +289,7 @@ function RawBlock({ title, text }: { title: string; text: string | null }) {
   return (
     <div>
       <h4 className="text-base font-bold text-muted">{title}</h4>
-      <p className="mt-1 whitespace-pre-line text-lg leading-relaxed">{text}</p>
+      <Paragraphs text={text} className="mt-1" />
     </div>
   )
 }

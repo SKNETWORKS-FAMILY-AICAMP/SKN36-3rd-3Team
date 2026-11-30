@@ -7,7 +7,7 @@
  * 고정 사례가 하나라도 틀리면 종료 코드 1.
  */
 import { readFileSync, existsSync } from 'node:fs'
-import { requiredDocuments, targetExcerpt } from '../src/lib/policyText.ts'
+import { requiredDocuments, targetExcerpt, textParagraphs } from '../src/lib/policyText.ts'
 
 let failed = 0
 function expect(name: string, ok: boolean, detail = ''): void {
@@ -99,4 +99,32 @@ if (existsSync(path)) {
   }
 }
 console.log(failed ? `\n고정 사례 ${failed}개 실패` : '\n고정 사례 모두 통과')
+// (종료는 맨 아래)
+
+// ---------- 문단 나누기 (textParagraphs) ----------
+{
+  const eq = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+  const p1 = textParagraphs('❏ 난청은 노년기의 문제임.\n ❏ 보청기는 효과적임.\n ❏ 이에 지원함.')
+  expect('줄바꿈에서 문단', eq(p1, ['❏ 난청은 노년기의 문제임.', '❏ 보청기는 효과적임.', '❏ 이에 지원함.']), JSON.stringify(p1))
+  const p2 = textParagraphs('○ 신청기한 : 1년 이내○ 필요서류 : 사망진단서  ○ (지원대상) 65세 이상')
+  expect('붙어 온 글머리 기호에서 문단', eq(p2, ['○ 신청기한 : 1년 이내', '○ 필요서류 : 사망진단서', '○ (지원대상) 65세 이상']), JSON.stringify(p2))
+  const p3 = textParagraphs('○○시 거주자 □□동 주민센터 신청')
+  expect("'○○시' 같은 가린 이름은 안 나눔", eq(p3, ['○○시 거주자 □□동 주민센터 신청']), JSON.stringify(p3))
+  const p4 = textParagraphs('❍ 지원대상 : 만 70세 이상 1. 거주요건 : 1년 이상 거주 2) 자격요건 : 수급자 2024. 1. 1. 부터')
+  expect('❍ 기호·번호 칸 이름에서 문단, 날짜는 안 나눔', eq(p4, ['❍ 지원대상 : 만 70세 이상', '1. 거주요건 : 1년 이상 거주', '2) 자격요건 : 수급자 2024. 1. 1. 부터']), JSON.stringify(p4))
+  expect('빈 값', eq(textParagraphs(null), []) && eq(textParagraphs('  \n '), []))
+  if (existsSync(path)) {
+    const rows = readFileSync(path, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
+    let changed = 0, split = 0
+    for (const r of rows) for (const f of ['summary', 'target_text', 'selection_criteria_text', 'benefit_text', 'application_text']) {
+      const t: string = r[f] || ''
+      if (!t) continue
+      const ps = textParagraphs(t)
+      // 글자를 잃지 않았는지 (공백만 빼고 같아야 함)
+      if (ps.join('').replace(/\s/g, '') !== t.replace(/\s/g, '')) changed++
+      if (ps.length > 1) split++
+    }
+    expect(`문단 나누기가 글자를 바꾸지 않음 (문단 2개 이상 ${split}칸)`, changed === 0, `${changed}칸 글자 달라짐`)
+  }
+}
 process.exit(failed ? 1 : 0)

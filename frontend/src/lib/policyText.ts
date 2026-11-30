@@ -179,3 +179,26 @@ export function regionLabel(data: PolicyDetail): { text: string | null; note: st
   if (data.registeredSido) return { text: `${data.registeredSido} 등록`, note: '적용 지역 확인이 필요해요' }
   return { text: v3 ? null : '전국 공통', note: null }
 }
+
+/**
+ * 원문을 읽기 좋게 문단으로 나눈다 (글자는 바꾸지 않고, 앞뒤 공백만 정리).
+ * - 원문의 줄바꿈에서 나눈다 (설명 글은 줄바꿈이 있다).
+ * - 줄바꿈 없이 붙어 온 원문은 글머리 기호(❏ ❍ □ ○ ■ ◎ ◆ ◇ ▶ ▷ ●)와 번호 붙은 칸 이름('1. 거주요건 :') 앞에서 나눈다.
+ *   ①② 같은 번호는 문장 속 참조('위 ①에 해당')와 구별이 어려워 나누지 않는다.
+ *   기호 뒤에 띄어쓰기·괄호가 올 때만 나눈다 ('○○시'처럼 이름을 가린 글자는 나누지 않음).
+ */
+const PARA_MARK = '❏❍□○■◎◆◇▶▷●'
+// 글머리 기호 앞, 또는 '1. 거주요건 :'·'2) 신청방법 :' 처럼 번호 붙은 칸 이름 앞 (날짜 '2024. 1. 1.'은 뒤에 칸 이름이 없어 안 나눔)
+const PARA_BREAK = new RegExp(
+  String.raw`\s*(?<![${PARA_MARK}])(?=[${PARA_MARK}][\s([「<])|\s+(?=\d{1,2}[.)]\s?[가-힣][가-힣\s]{1,9}[:：])`,
+  'g',
+)
+
+export function textParagraphs(text: string | null | undefined): string[] {
+  if (!text) return []
+  return text
+    .split(/\r\n?|\n/)
+    .flatMap((line) => line.split(PARA_BREAK))
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+}
