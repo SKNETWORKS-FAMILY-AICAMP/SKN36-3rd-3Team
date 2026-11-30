@@ -59,11 +59,19 @@ def primary_model() -> str:
 
 
 def _invoke(llm, system_text: str, user_text: str) -> str:
+    import time
     from langchain_core.messages import SystemMessage, HumanMessage
-    response = llm.invoke([SystemMessage(content=system_text), HumanMessage(content=user_text)])
-    if not isinstance(response.content, str):
-        raise TypeError("텍스트 LLM 응답이 아닙니다.")
-    return response.content.strip()
+    from src.agents.timing import record_llm_call
+    started, ok = time.monotonic(), False
+    try:
+        response = llm.invoke([SystemMessage(content=system_text), HumanMessage(content=user_text)])
+        if not isinstance(response.content, str):
+            raise TypeError("텍스트 LLM 응답이 아닙니다.")
+        ok = True
+        return response.content.strip()
+    finally:
+        # 단계별 시간 기록 (모델 이름과 초만. 질문·답변 원문은 남기지 않음)
+        record_llm_call(str(getattr(llm, "model_name", None) or "?"), time.monotonic() - started, ok)
 
 
 def call_llm(system_text: str, user_text: str) -> str:
