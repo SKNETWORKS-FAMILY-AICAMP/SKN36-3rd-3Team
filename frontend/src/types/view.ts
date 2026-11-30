@@ -200,6 +200,8 @@ export type ChatReply = {
   followUp?: FollowUp | null
   /** 4차 서버만: 대화별 확정 지역 처리. 없으면 보관한 기록을 건드리지 않습니다 */
   conversationRegion?: ConversationRegionUpdate | null
+  /** 지역 없이 답했을 때(서버 region_hint) true → 카드에 '지역 고르고 다시 찾기' 버튼 */
+  regionHint?: boolean
 }
 
 /**

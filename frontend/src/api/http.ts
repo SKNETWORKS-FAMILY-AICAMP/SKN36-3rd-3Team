@@ -106,8 +106,7 @@ export async function chat(
     sessionId: string | null
     region?: RegionSelection | null
     /** 같은 대화에서 앞서 받은 대화별 지역 기록 (그대로 돌려보냄) */
-    conversationRegion?: ConversationRegionRecord | null
-  },
+    conversationRegion?: ConversationRegionRecord | null  },
   options: RequestOptions = {},
 ): Promise<ChatReply> {
   const question = input.question.trim()
@@ -119,9 +118,10 @@ export async function chat(
     body: JSON.stringify({
       question,
       session_id: input.sessionId,
+      // 안 고름(null)은 보내지 않아 서버가 '고르지 않음'(none)으로 본다. 전국을 직접 고른 경우만 nationwide
       region: input.region?.kind === 'region'
         ? { kind: 'region', sido_name: input.region.sidoName, sigungu_name: input.region.sigunguName }
-        : { kind: 'nationwide' },
+        : input.region?.kind === 'nationwide' ? { kind: 'nationwide' } : null,
       conversation_region: input.sessionId ? input.conversationRegion ?? null : null,
     }),
     signal: options.signal,
@@ -142,6 +142,7 @@ export async function chat(
     sources: Array.isArray(result.sources) ? result.sources.map(toSource).filter((s): s is ChatSource => s !== null) : [],
     followUp: toFollowUp(result, answerStatus),
     conversationRegion: toConversationRegion(result, str(result.session_id)),
+    regionHint: result.region_hint === true,
   }
 }
 
