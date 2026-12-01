@@ -18,7 +18,7 @@ services:
     # 환경 변수 설정 (Neo4j의 동작을 제어)
     environment:
       # 인증 정보: 사용자명/비밀번호 (기본값: neo4j/test1234)
-      - NEO4J_AUTH=neo4j/test1234
+      - NEO4J_AUTH="neo4j/${NEO4J_V3_PASSWORD:?NEO4J_V3_PASSWORD is required}"
       # 설치할 플러그인 (APOC: 그래프 알고리즘 및 유틸리티 함수 제공, GDS: Graph Data Science)
       - NEO4J_PLUGINS=["apoc", "graph-data-science"]
       # APOC 및 GDS 플러그인의 모든 함수를 제한 없이 사용 가능하도록 설정
@@ -74,6 +74,37 @@ services:
     volumes:
       - qdrant_storage:/qdrant/storage
     restart: always
+
+  ############################################################
+  # Django
+  ############################################################
+  django:
+    build:
+      context: ./django_backend
+      dockerfile: Dockerfile
+
+    image: welfare-django:dev
+    container_name: welfare-django
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8001:8001"
+
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?DJANGO_SECRET_KEY is required}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-False}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+
+      POSTGRES_DB: ${POSTGRES_DB:-welfare_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+
+      DJANGO_DB_HOST: postgres
+      DJANGO_DB_PORT: "5432"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:
