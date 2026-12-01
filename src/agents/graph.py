@@ -362,6 +362,7 @@ def _ask_welfare_impl(
     memory_enabled: bool | None = None,
     region: dict[str, Any] | None = None,
     conversation_region: Any = None,
+    profile: dict[str, Any] | None = None,
 ) -> dict:
     """FastAPI에서 호출하는 노인복지 챗봇 함수.
 
@@ -409,7 +410,7 @@ def _ask_welfare_impl(
                 screen = None   # 화면 지역을 풀 수 없으면 검색 단계가 지역 확인으로 끝낸다. 기록은 건드리지 않는다.
             conv = (CR.read_client_state(conversation_region, request_session_id=session_id, screen=screen)
                     if screen is not None else None)
-            out = _default_graph(mock).invoke({**state, "region": region, "conversation_region": conv})
+            out = _default_graph(mock).invoke({**state, "region": region, "conversation_region": conv, "profile": profile})
             action, record = (CR.finish(conv, out.get("retrieval_result"), session_id=state["session_id"], screen=screen)
                               if conv is not None else ("keep", None))
             hint = region_hint_needed(out)
@@ -417,7 +418,8 @@ def _ask_welfare_impl(
                 out = {**out, "answer": f"{str(out.get('answer') or '').rstrip()}\n\n{REGION_HINT_NOTICE}"}
             return {**out, "region_unverified": public_unverified(out),
                     "graph_status": graph_status(out.get("retrieval_result")),
-                    "conversation_region_action": action, "conversation_region": record, "region_hint": hint}
+                    "conversation_region_action": action, "conversation_region": record, "region_hint": hint,
+                    "profile_used": bool(out.get("profile_used"))}
 
         return run_chat_session(
             question,
@@ -431,6 +433,7 @@ def _ask_welfare_impl(
             "question": question,
             "session_id": session_id,
             "region": region,
+            "profile": profile,
         }
     )
 
@@ -438,6 +441,7 @@ def _ask_welfare_impl(
     return {
     "answer": f"{result['answer'].rstrip()}\n\n{REGION_HINT_NOTICE}" if hint else result["answer"],
     "region_hint": hint,
+    "profile_used": bool(result.get("profile_used")),
     "sources": result.get("sources", []),
     "safety_status": result.get("safety_status", "normal"),
     "answer_status": result["answer_status"],

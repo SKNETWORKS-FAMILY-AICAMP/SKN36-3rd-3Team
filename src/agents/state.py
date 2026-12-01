@@ -18,6 +18,9 @@ class WelfareState(TypedDict, total=False):
     region: dict[str, Any] | None
     # 4차: 대화별 확정 지역 기록 (src/retrieval/conversation_region.py). 없으면 대화 글에서 찾는 예전 방식.
     conversation_region: dict[str, Any] | None
+    # 우리 집 정보 (선택). 검색·판정에는 쓰지 않음 (src/agents/profile_context.py)
+    profile: dict[str, Any] | None
+    profile_used: bool
 
     safety_status: SafetyStatus
     safety_reason: str
