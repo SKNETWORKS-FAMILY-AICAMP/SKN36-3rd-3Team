@@ -1,0 +1,30 @@
+# Django integration — merge with existing root .gitignore
+# Python virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Django local database and collected static files
+/django_backend/db.sqlite3
+/django_backend/db.sqlite3-journal
+/django_backend/staticfiles/
+
+# Neo4j runtime files (keep import sources and setup scripts)
+/database/neo4j/data/
+/database/neo4j/logs/
+/database/neo4j/plugins/*.jar
+
+# Local database backups
+*.dump
+*.dump.gz
+
+# Frontend generated files
+node_modules/
+/frontend/dist/
