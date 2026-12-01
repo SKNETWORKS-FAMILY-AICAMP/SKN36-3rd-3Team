@@ -120,6 +120,12 @@ export default function AssistantCard({ reply, headingRef, onPickRegion }: Props
       <AnswerText text={reply.answer} className="mt-2" />
       {!isError && <SpeakButton text={speechText(reply.answer)} />}
 
+      {reply.profileUsed && !isError && (
+        <p className="mt-3 rounded-button bg-surface px-3 py-2 text-base leading-snug text-muted">
+          🏠 우리 집 정보도 함께 보냈어요. 답변에 맞는 내용이 있을 때만 참고해요. 받을 수 있는지는 주민센터에서 꼭 확인해 주세요.
+        </p>
+      )}
+
       {reply.regionHint && onPickRegion && !isError && (
         <button
           type="button"

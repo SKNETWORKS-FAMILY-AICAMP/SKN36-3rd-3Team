@@ -252,6 +252,7 @@ def make_intent_node(mock: bool = False):
                 "clarification_question": "",
             }
 
+        # 우리 집 정보는 넘기지 않는다: 이 단계가 검색어를 만들므로 가구 정보가 검색어를 바꾸지 않게 (profile_context 참고)
         return classify_intent(
             question=state["question"],
             history=state.get("history", []),

@@ -1,5 +1,5 @@
 /** FastAPI HTTP adapter. No mock answers or invented policy details. */
-import type { AnswerStatus, AskResult, Badge, Contact, ChatReply, ChatSource, ConversationRegionRecord, ConversationRegionUpdate, FollowUp, GuidelineItem, PolicyDetail, RegionsData, RegionSelection, SafetyStatus, ScopeNotice, Tone } from '../types/view'
+import type { AnswerStatus, AskResult, Badge, Contact, ChatReply, ChatSource, ConversationRegionRecord, ConversationRegionUpdate, FollowUp, GuidelineItem, PolicyDetail, RegionsData, RegionSelection, SafetyStatus, ScopeNotice, Tone, UserProfile } from '../types/view'
 import { ApiError, QUESTION_MAX_LENGTH } from '../types/view'
 import { REGIONS } from './fixtures'
 
@@ -106,7 +106,10 @@ export async function chat(
     sessionId: string | null
     region?: RegionSelection | null
     /** 같은 대화에서 앞서 받은 대화별 지역 기록 (그대로 돌려보냄) */
-    conversationRegion?: ConversationRegionRecord | null  },
+    conversationRegion?: ConversationRegionRecord | null
+    /** 우리 집 정보 (선택). 서버는 검색에 쓰지 않고, 다른 사람 이야기면 쓰지 않음 */
+    profile?: UserProfile | null
+  },
   options: RequestOptions = {},
 ): Promise<ChatReply> {
   const question = input.question.trim()
@@ -123,6 +126,14 @@ export async function chat(
         ? { kind: 'region', sido_name: input.region.sidoName, sigungu_name: input.region.sigunguName }
         : input.region?.kind === 'nationwide' ? { kind: 'nationwide' } : null,
       conversation_region: input.sessionId ? input.conversationRegion ?? null : null,
+      profile: input.profile
+        ? {
+            household: input.profile.household,
+            household_size: input.profile.householdSize,
+            birth_year: input.profile.birthYear,
+            income_statuses: input.profile.incomeStatuses,
+          }
+        : null,
     }),
     signal: options.signal,
   }))
@@ -143,6 +154,7 @@ export async function chat(
     followUp: toFollowUp(result, answerStatus),
     conversationRegion: toConversationRegion(result, str(result.session_id)),
     regionHint: result.region_hint === true,
+    profileUsed: result.profile_used === true,
   }
 }
 

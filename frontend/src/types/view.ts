@@ -202,6 +202,16 @@ export type ChatReply = {
   conversationRegion?: ConversationRegionUpdate | null
   /** 지역 없이 답했을 때(서버 region_hint) true → 카드에 '지역 고르고 다시 찾기' 버튼 */
   regionHint?: boolean
+  /** 답변이 '우리 집 정보'를 참고했으면 true */
+  profileUsed?: boolean
+}
+
+/** '우리 집 정보' (모두 선택). 검색에는 쓰지 않고 조건 설명·되묻기 줄이기에만 씀 */
+export type UserProfile = {
+  household: 'alone' | 'elderly_couple' | 'with_family' | 'with_grandchild' | null
+  householdSize: number | null
+  birthYear: number | null
+  incomeStatuses: Array<'basic_livelihood' | 'near_poverty' | 'basic_pension' | 'none' | 'unknown'>
 }
 
 /**

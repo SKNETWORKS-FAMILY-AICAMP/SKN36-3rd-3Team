@@ -28,6 +28,7 @@ import PhoneButton from '../components/PhoneButton'
 import RegionSheet from '../components/RegionSheet'
 import SituationChips from '../components/SituationChips'
 import { clearSessionId, loadConversationRegion, loadSessionId, saveConversationRegion, saveSessionId } from '../lib/chatSession'
+import { loadProfile } from '../lib/profileStorage'
 import { loadRegion, saveRegion } from '../lib/regionStorage'
 import { appendTranscript, stopSpeaking } from '../lib/speech'
 import { useSpeechInput } from '../lib/useSpeechInput'
@@ -131,7 +132,7 @@ export default function Chat() {
     }, TIMEOUT_MS)
 
     const conversationRegion = sessionRef.current ? conversationRegionRef.current : null
-    chat({ question: pending.text, sessionId: sessionRef.current, region, conversationRegion }, { signal: controller.signal })
+    chat({ question: pending.text, sessionId: sessionRef.current, region, conversationRegion, profile: loadProfile() }, { signal: controller.signal })
       .then((reply) => {
         if (reply.sessionId) {
           if (reply.sessionId !== sessionRef.current) conversationRegionRef.current = null // 새 대화: 앞 기록은 쓰지 않음

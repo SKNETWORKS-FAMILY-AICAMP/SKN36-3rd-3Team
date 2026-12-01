@@ -10,6 +10,7 @@ from .state import WelfareState
 from src.generation.prompts import SYSTEM_PROMPT
 from src.generation.llm import LLM_UNAVAILABLE_ANSWER, llm_failure
 from .region_context import selected_region, region_guidance
+from .profile_context import answer_profile_guidance, profile_scope
 from .safety import distress_guidance
 from .welfare_retrieval import select_context_docs
 from .welfare_retrieval_v3 import (
@@ -216,6 +217,11 @@ def make_answer_node(
             prompt_data["selected_region"], prompt_data["region_instructions"] = v3_region_fields(
                 result, prompt_data["selected_region"], prompt_data["region_instructions"])
 
+        # 우리 집 정보: 본인(또는 불분명) 이야기일 때만, 조건 설명용 (검색·판정에는 쓰지 않음)
+        profile_text = answer_profile_guidance(state.get("profile"), profile_scope(state["question"], state.get("history")))
+        if profile_text:
+            prompt_data["user_profile_instructions"] = profile_text
+
         prompt = json.dumps(
             prompt_data,
             ensure_ascii=False,
@@ -288,6 +294,7 @@ def make_answer_node(
             "answer": answer,
             "answer_status": "success",
             "sources": sources,
+            "profile_used": bool(profile_text),
         }
 
     return node
