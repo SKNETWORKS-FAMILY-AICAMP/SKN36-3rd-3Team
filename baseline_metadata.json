@@ -1,0 +1,11 @@
+{
+  "central_welfare": {
+    "count": 461,
+    "coverage": "list_only",
+    "detail_baseline_complete": false
+  },
+  "local_welfare": {
+    "count": 4833,
+    "coverage": "list_and_detail"
+  }
+}
