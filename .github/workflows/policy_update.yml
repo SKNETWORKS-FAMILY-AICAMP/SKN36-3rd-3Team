@@ -1,0 +1,49 @@
+name: 공공데이터 API 월간 점검
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 0 * * *' # KST 09:30
+permissions:
+  contents: write
+concurrency:
+  group: policy-update-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: api-check-results
+          path: api-check-results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-policy-update.txt
+      - run: python -m unittest discover -s tests -p test_policy_updates.py -v
+      - run: python -m unittest discover -s tests -p test_policy_batch.py -v
+      - name: Configure journal author
+        run: |
+          git -C api-check-results config user.name 'github-actions[bot]'
+          git -C api-check-results config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Collect and ingest
+        if: ${{ vars.POLICY_UPDATE_ENABLED == 'true' }}
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          CENTRAL_WELFARE_API_KEY: ${{ secrets.CENTRAL_WELFARE_API_KEY }}
+          POLICY_UPDATE_API_URL: ${{ vars.POLICY_UPDATE_API_URL }}
+          POLICY_UPDATE_API_TOKEN: ${{ secrets.POLICY_UPDATE_API_TOKEN }}
+          CENTRAL_DAILY_BUDGET: "80"
+          LOCAL_DAILY_BUDGET: "800"
+        run: |
+          result=0
+          for source in central_welfare local_welfare; do
+            status=0
+            python scripts/policy_batch.py --store api-check-results --source "$source" || status=$?
+            if [ "$status" != 0 ]; then result="$status"; fi
+          done
+          exit "$result"
