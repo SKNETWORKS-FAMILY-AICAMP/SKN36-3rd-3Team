@@ -1,6 +1,6 @@
 /**
  * '🏠 우리 집 정보' 입력 창 (모두 선택). 검색에는 쓰지 않고, 찾은 정책의 조건을 설명하거나 이미 아는 것을 다시 묻지 않는 데만 씁니다.
- * 이 브라우저에만 저장하고, 언제든 지울 수 있습니다.
+ * 서버에 저장하고 현재 브라우저 세션으로 조회하며, 언제든 지울 수 있습니다.
  */
 import { useState } from 'react'
 import { HOUSEHOLD_LABEL, INCOME_LABEL, cleanProfile } from '../lib/profileStorage'
@@ -12,21 +12,23 @@ type Props = {
   open: boolean
   initial: UserProfile | null
   onClose: () => void
-  onSave: (p: UserProfile | null) => void
+  saving: boolean
+  error: string | null
+  onSave: (p: UserProfile | null) => Promise<void>
 }
 
 const optionBase = 'flex min-h-12 items-center gap-2 rounded-button border px-3 py-2 text-lg'
 
-export default function ProfileSheet({ open, initial, onClose, onSave }: Props) {
+export default function ProfileSheet({ open, initial, onClose, onSave, saving, error }: Props) {
   // 열 때마다 저장된 값으로 시작 (key 로 다시 그림)
   return (
     <BottomSheet open={open} title="🏠 우리 집 정보" onClose={onClose}>
-      {open && <ProfileForm key={JSON.stringify(initial)} initial={initial} onSave={onSave} />}
+      {open && <ProfileForm key={JSON.stringify(initial)} initial={initial} onSave={onSave} saving={saving} error={error} />}
     </BottomSheet>
   )
 }
 
-function ProfileForm({ initial, onSave }: { initial: UserProfile | null; onSave: (p: UserProfile | null) => void }) {
+function ProfileForm({ initial, onSave, saving, error }: { initial: UserProfile | null; onSave: (p: UserProfile | null) => Promise<void>; saving: boolean; error: string | null }) {
   const [household, setHousehold] = useState<UserProfile['household']>(initial?.household ?? null)
   const [size, setSize] = useState<string>(initial?.householdSize ? String(initial.householdSize) : '')
   const [birth, setBirth] = useState<string>(initial?.birthYear ? String(initial.birthYear) : '')
@@ -55,8 +57,8 @@ function ProfileForm({ initial, onSave }: { initial: UserProfile | null; onSave:
   }
 
   function save() {
-    if (birthError) return
-    onSave(cleanProfile({ household, householdSize: size ? Number(size) : null, birthYear: birth ? birthNum : null, incomeStatuses: incomes }))
+    if (birthError || saving) return
+    void onSave(cleanProfile({ household, householdSize: size ? Number(size) : null, birthYear: birth ? birthNum : null, incomeStatuses: incomes }))
   }
 
   return (
@@ -65,7 +67,7 @@ function ProfileForm({ initial, onSave }: { initial: UserProfile | null; onSave:
         모두 <b>선택</b>이에요. 찾은 복지가 우리 집에 맞는지 설명하고, 이미 아는 건 다시 묻지 않는 데만 써요. 받을 수 있는지는 주민센터에서 꼭 확인해 주세요.
       </p>
 
-      <fieldset className="flex flex-col gap-2">
+      <fieldset disabled={saving} className="flex flex-col gap-2">
         <legend className="mb-2 w-full"><SectionHeading emoji="👥">함께 사는 형태</SectionHeading></legend>
         {(Object.keys(HOUSEHOLD_LABEL) as NonNullable<UserProfile['household']>[]).map((k) => (
           <label key={k} className={`${optionBase} ${household === k ? 'border-primary bg-primary-soft font-bold' : 'border-line bg-surface'}`}>
@@ -81,7 +83,7 @@ function ProfileForm({ initial, onSave }: { initial: UserProfile | null; onSave:
 
       <div>
         <SectionHeading emoji="🔢">함께 사는 사람 수 (나 포함)</SectionHeading>
-        <select id="profile-size" value={size} onChange={(e) => setSize(e.target.value)} className="mt-2 min-h-12 w-full rounded-button border border-line bg-surface px-3 text-lg" aria-label="함께 사는 사람 수">
+        <select disabled={saving} id="profile-size" value={size} onChange={(e) => setSize(e.target.value)} className="mt-2 min-h-12 w-full rounded-button border border-line bg-surface px-3 text-lg" aria-label="함께 사는 사람 수">
           <option value="">말하지 않을게요</option>
           {sizeOptions.map((n) => (
             <option key={n} value={n}>{n}명</option>
@@ -92,13 +94,13 @@ function ProfileForm({ initial, onSave }: { initial: UserProfile | null; onSave:
 
       <div>
         <SectionHeading emoji="🎂">태어난 해</SectionHeading>
-        <input id="profile-birth" inputMode="numeric" value={birth} onChange={(e) => setBirth(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
+        <input disabled={saving} id="profile-birth" inputMode="numeric" value={birth} onChange={(e) => setBirth(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
           placeholder="예) 1950" aria-label="태어난 해" aria-invalid={birthError}
           className="mt-2 min-h-12 w-full rounded-button border border-line bg-surface px-3 text-lg" />
         {birthError && <p role="alert" className="mt-1 text-base font-semibold text-danger">1900년부터 {year}년 사이로 적어 주세요.</p>}
       </div>
 
-      <fieldset className="flex flex-col gap-2">
+      <fieldset disabled={saving} className="flex flex-col gap-2">
         <legend className="mb-2 w-full"><SectionHeading emoji="🧾">받고 있는 것 (여러 개 가능)</SectionHeading></legend>
         {(Object.keys(INCOME_LABEL) as UserProfile['incomeStatuses'][number][]).map((k) => (
           <label key={k} className={`${optionBase} ${incomes.includes(k) ? 'border-primary bg-primary-soft font-bold' : 'border-line bg-surface'}`}>
@@ -109,15 +111,16 @@ function ProfileForm({ initial, onSave }: { initial: UserProfile | null; onSave:
       </fieldset>
 
       <p className="text-sm leading-relaxed text-muted">
-        이 정보는 <b>이 브라우저에만</b> 저장돼요. 질문하실 때마다 <b>서버와 AI에 함께 전달</b>되지만, 서버가 따로 저장하지는 않아요.
+        이 정보는 <b>서버에 저장</b>되며 현재 브라우저의 세션으로 불러와요. 쿠키를 지우거나 다른 기기로 접속하면 기존 정보를 불러오지 못할 수 있어요. 질문하실 때 서버와 AI에 전달될 수 있어요.
         다만 이 정보를 참고한 답변 글은 대화 기록에 남을 수 있어요. 부모님 등 다른 분 이야기를 물으시면 이 정보는 쓰지 않아요.
       </p>
 
-      <div className="flex flex-col gap-2">
-        <button type="button" onClick={save} disabled={birthError} className="min-h-14 rounded-button bg-primary px-4 text-xl font-bold text-on-primary disabled:opacity-50">
-          저장하기
+      {error && <p role="alert" className="text-base font-semibold text-danger">{error}</p>}
+      <div className="flex flex-col gap-2" aria-busy={saving}>
+        <button type="button" onClick={save} disabled={birthError || saving} className="min-h-14 rounded-button bg-primary px-4 text-xl font-bold text-on-primary disabled:opacity-50">
+          {saving ? '처리 중…' : '저장하기'}
         </button>
-        <button type="button" onClick={() => onSave(null)} className="min-h-12 rounded-button border border-line bg-surface px-4 text-lg font-bold text-danger">
+        <button type="button" onClick={() => void onSave(null)} disabled={saving} className="min-h-12 rounded-button border border-line bg-surface px-4 text-lg font-bold text-danger">
           모두 지우기
         </button>
       </div>

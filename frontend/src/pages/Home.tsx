@@ -67,10 +67,62 @@ export default function Home() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [region, setRegion] = useState<RegionSelection | null>(() => loadRegion())
-  // 우리 집 정보 (선택, 이 브라우저에만)
-  const [profile, setProfile] = useState<UserProfile | null>(() => loadProfile())
+  // 우리 집 정보 (선택, Django 세션 기반 서버 저장)
+  const [profile, setProfile] = useState<UserProfile | null>(null)
+  const [profileLoading, setProfileLoading] = useState(true)
+  const [profileReady, setProfileReady] = useState(false)
+  const [profileLoadKey, setProfileLoadKey] = useState(0)
+  const [profileSaving, setProfileSaving] = useState(false)
+  const profileSaveLock = useRef(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [profileError, setProfileError] = useState<string | null>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    loadProfile({ signal: controller.signal })
+      .then((saved) => {
+        if (controller.signal.aborted) return
+        setProfile(saved)
+        setProfileReady(true)
+        setProfileLoading(false)
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return
+        setProfileReady(false)
+        setProfileLoading(false)
+        setProfileError('우리 집 정보를 불러오지 못했어요. 다시 확인해 주세요.')
+      })
+    return () => controller.abort()
+  }, [profileLoadKey])
+
+  function openProfile() {
+    if (profileLoading || profileSaveLock.current) return
+    if (!profileReady) {
+      setProfileError(null)
+      setProfileLoading(true)
+      setProfileLoadKey((k) => k + 1)
+      return
+    }
+    setProfileError(null)
+    setProfileOpen(true)
+  }
+
+  async function handleSaveProfile(p: UserProfile | null) {
+    if (profileSaveLock.current) return
+    profileSaveLock.current = true
+    setProfileSaving(true)
+    setProfileError(null)
+    try {
+      const saved = await saveProfile(p)
+      setProfile(saved)
+      setProfileOpen(false)
+    } catch (err: unknown) {
+      setProfileError(err instanceof ApiError ? err.message : '우리 집 정보를 처리하지 못했어요. 다시 시도해 주세요.')
+    } finally {
+      profileSaveLock.current = false
+      setProfileSaving(false)
+    }
+  }
+
   const [sheetOpen, setSheetOpen] = useState(false)
   const [pendingQuickQuestion, setPendingQuickQuestion] = useState<string | null>(null)
   // 결과 화면에서 "질문 고치기"로 돌아오면 ?q=에 이전 질문이 들어 있어 그대로 채웁니다
@@ -221,14 +273,15 @@ export default function Home() {
         {/* 우리 집 정보 (선택): 찾은 복지가 우리 집에 맞는지 설명하는 데만 씀 */}
         <button
           type="button"
-          onClick={() => setProfileOpen(true)}
+          onClick={openProfile}
+          disabled={profileLoading || profileSaving}
           className="mt-2 flex min-h-14 w-full items-center justify-between gap-2 rounded-button border border-line bg-surface px-4 py-3 text-left"
         >
           <span className="flex min-w-0 flex-col">
             <span className="text-lg font-bold">🏠 우리 집 정보 <span className="text-sm font-semibold text-muted">(선택)</span></span>
-            <span className="truncate text-base text-muted">{profileSummary(profile)}</span>
+            <span className="truncate text-base text-muted">{profileLoading ? '불러오는 중…' : profileSaving ? '처리 중…' : !profileReady ? '다시 확인해 주세요' : profileSummary(profile)}</span>
           </span>
-          <span className="shrink-0 text-base font-semibold text-primary-dark underline">{profile ? '고치기' : '입력'}</span>
+          <span className="shrink-0 text-base font-semibold text-primary-dark underline">{!profileReady && !profileLoading ? '다시 확인' : profile ? '고치기' : '입력'}</span>
         </button>
         {profileError && <p role="alert" className="mt-1 text-base font-semibold text-danger">{profileError}</p>}
 
@@ -387,12 +440,9 @@ export default function Home() {
         open={profileOpen}
         initial={profile}
         onClose={() => setProfileOpen(false)}
-        onSave={(p) => {
-          const ok = saveProfile(p)
-          setProfile(ok ? p : null)
-          setProfileError(ok ? null : p ? '이 브라우저에 저장하지 못했어요. 사생활 보호 창이면 저장되지 않아요.' : '저장된 정보를 지우지 못했어요. 이 화면을 쓰는 동안은 질문에 보내지 않을게요.')
-          setProfileOpen(false)
-        }}
+        onSave={handleSaveProfile}
+        saving={profileSaving}
+        error={profileError}
       />
       <RegionSheet
         open={sheetOpen}

@@ -20,3 +20,25 @@ notebooks/qdrant/results/failures_*.json
 # 로컬 전용 Docker Compose override (PC마다 다름)
 compose.override.yml
 docker-compose.override.yml
+
+# Neo4j runtime files
+/database/neo4j/data/
+/database/neo4j/logs/
+
+# Python virtual environments
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Django local database
+db.sqlite3
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Frontend generated files
+node_modules/

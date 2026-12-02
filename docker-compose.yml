@@ -2,6 +2,18 @@
 # 기존 PostgreSQL/Qdrant named volume 및 Neo4j bind mount 경로 유지 (데이터 보호)
 # Elasticsearch/Kibana/setup은 현재 3차 프로젝트에서 사용하지 않아 제외
 services:
+  neo4j-v3:
+    image: neo4j:2026.10.2-community
+    container_name: neo4j-v3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7475:7474"
+      - "127.0.0.1:7688:7687"
+    volumes:
+      - neo4j_v3_data:/data
+      - neo4j_v3_logs:/logs
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_V3_PASSWORD:?NEO4J_V3_PASSWORD is required}"
   neo4j:
     # 사용할 Docker 이미지 (neo4j의 최신 버전)
     image: neo4j:latest
@@ -18,7 +30,7 @@ services:
     # 환경 변수 설정 (Neo4j의 동작을 제어)
     environment:
       # 인증 정보: 사용자명/비밀번호 (기본값: neo4j/test1234)
-      - NEO4J_AUTH="neo4j/${NEO4J_V3_PASSWORD:?NEO4J_V3_PASSWORD is required}"
+      - NEO4J_AUTH=${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:?NEO4J_PASSWORD is required}
       # 설치할 플러그인 (APOC: 그래프 알고리즘 및 유틸리티 함수 제공, GDS: Graph Data Science)
       - NEO4J_PLUGINS=["apoc", "graph-data-science"]
       # APOC 및 GDS 플러그인의 모든 함수를 제한 없이 사용 가능하도록 설정
@@ -105,7 +117,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+        
 
 volumes:
   postgres_data:
   qdrant_storage:
+  neo4j_v3_data:
+  neo4j_v3_logs:
