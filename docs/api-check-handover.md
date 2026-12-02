@@ -64,3 +64,12 @@ POLICY_UPDATE_ENABLED를 true로 설정한다.
 
 ## 작업 범위
 기존 RAG 데이터, Qdrant, Neo4j 및 Django 구현은 수정하지 않았다.
+
+
+## 추가 보완 (2026-12-02)
+
+- API 수집 실패 시 Django 실패 기록 전송 구현
+- 실패 시 변경 건수 0 및 기존 Snapshot 유지
+- Django 연결 실패 시 원본 payload 보존 및 재전송
+- 수집기 단위 테스트 13/13 통과
+- 실제 운영 환경 검증은 별도 진행 필요

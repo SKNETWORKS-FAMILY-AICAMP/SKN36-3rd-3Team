@@ -26,6 +26,7 @@ jobs:
       - run: pip install -r requirements-policy-update.txt
       - run: python -m unittest discover -s tests -p test_policy_updates.py -v
       - run: python -m unittest discover -s tests -p test_policy_batch.py -v
+      - run: python -m unittest discover -s tests -p test_policy_batch_failure.py -v
       - name: Configure journal author
         run: |
           git -C api-check-results config user.name 'github-actions[bot]'
