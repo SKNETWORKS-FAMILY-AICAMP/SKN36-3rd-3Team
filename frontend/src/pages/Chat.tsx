@@ -28,7 +28,7 @@ import PhoneButton from '../components/PhoneButton'
 import RegionSheet from '../components/RegionSheet'
 import SituationChips from '../components/SituationChips'
 import { clearSessionId, loadConversationRegion, loadSessionId, saveConversationRegion, saveSessionId } from '../lib/chatSession'
-import { loadProfileForChat } from '../lib/profileStorage'
+import { shouldUseSavedProfile } from '../lib/profileStorage'
 import { loadRegion, saveRegion } from '../lib/regionStorage'
 import { appendTranscript, stopSpeaking } from '../lib/speech'
 import { useSpeechInput } from '../lib/useSpeechInput'
@@ -133,21 +133,10 @@ export default function Chat() {
     }, TIMEOUT_MS)
 
     const conversationRegion = sessionRef.current ? conversationRegionRef.current : null
-    // 매 질문마다 서버에서 현재 프로필을 조회. 실패하면 프로필 없이 질문을 보냅니다.
-    loadProfileForChat({ signal: controller.signal })
-      .then((profile) => {
-        if (!controller.signal.aborted) setProfileUnavailable(false)
-        return profile
-      })
-      .catch((err: unknown) => {
-        if (controller.signal.aborted) throw err
-        setProfileUnavailable(true)
-        return null
-      })
-      .then((profile) => {
-        controller.signal.throwIfAborted()
-        return chat({ question: pending.text, sessionId: sessionRef.current, region, conversationRegion, profile }, { signal: controller.signal })
-      })
+    // 프로필 조회는 FastAPI가 담당합니다. 저장/삭제 실패 시에는 사용하지 않도록 요청합니다.
+    const useSavedProfile = shouldUseSavedProfile()
+    setProfileUnavailable(!useSavedProfile)
+    chat({ question: pending.text, sessionId: sessionRef.current, region, conversationRegion, useSavedProfile }, { signal: controller.signal })
       .then((reply) => {
         if (controller.signal.aborted) return
         if (reply.sessionId) {

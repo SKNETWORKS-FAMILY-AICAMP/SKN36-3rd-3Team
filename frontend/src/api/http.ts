@@ -1,5 +1,5 @@
 /** FastAPI HTTP adapter. No mock answers or invented policy details. */
-import type { AnswerStatus, AskResult, Badge, Contact, ChatReply, ChatSource, ConversationRegionRecord, ConversationRegionUpdate, FollowUp, GuidelineItem, PolicyDetail, RegionsData, RegionSelection, SafetyStatus, ScopeNotice, Tone, UserProfile } from '../types/view'
+import type { AnswerStatus, AskResult, Badge, Contact, ChatReply, ChatSource, ConversationRegionRecord, ConversationRegionUpdate, FollowUp, GuidelineItem, PolicyDetail, RegionsData, RegionSelection, SafetyStatus, ScopeNotice, Tone } from '../types/view'
 import { ApiError, QUESTION_MAX_LENGTH } from '../types/view'
 import { REGIONS } from './fixtures'
 
@@ -32,6 +32,7 @@ async function requestJson(path: string, init: RequestInit = {}): Promise<unknow
   try {
     response = await fetch(path, {
       ...init,
+      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json', ...init.headers },
     })
   } catch (error) {
@@ -107,8 +108,8 @@ export async function chat(
     region?: RegionSelection | null
     /** 같은 대화에서 앞서 받은 대화별 지역 기록 (그대로 돌려보냄) */
     conversationRegion?: ConversationRegionRecord | null
-    /** 우리 집 정보 (선택). 서버는 검색에 쓰지 않고, 다른 사람 이야기면 쓰지 않음 */
-    profile?: UserProfile | null
+    /** false이면 서버의 저장된 프로필을 사용하지 않음 */
+    useSavedProfile?: boolean
   },
   options: RequestOptions = {},
 ): Promise<ChatReply> {
@@ -126,14 +127,7 @@ export async function chat(
         ? { kind: 'region', sido_name: input.region.sidoName, sigungu_name: input.region.sigunguName }
         : input.region?.kind === 'nationwide' ? { kind: 'nationwide' } : null,
       conversation_region: input.sessionId ? input.conversationRegion ?? null : null,
-      profile: input.profile
-        ? {
-            household: input.profile.household,
-            household_size: input.profile.householdSize,
-            birth_year: input.profile.birthYear,
-            income_statuses: input.profile.incomeStatuses,
-          }
-        : null,
+      use_saved_profile: input.useSavedProfile ?? true,
     }),
     signal: options.signal,
   }))
