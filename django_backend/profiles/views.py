@@ -2,6 +2,9 @@
 
 from uuid import UUID
 
+from rest_framework.renderers import JSONRenderer
+from .permissions import HasProfileServiceToken
+
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.utils.decorators import method_decorator
@@ -148,3 +151,26 @@ class UserProfileView(APIView):
         profile = self._get_profile(request, for_update=True)
         self._remove_profile(request, profile)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@method_decorator(never_cache, name="dispatch")
+class InternalProfileView(APIView):
+    """Read-only profile lookup for the trusted FastAPI service."""
+
+    authentication_classes = []
+    permission_classes = [HasProfileServiceToken]
+    renderer_classes = [JSONRenderer]
+    http_method_names = ["get", "head", "options"]
+
+    def get(self, request):
+        # SessionMiddleware resolves the browser session cookie. Never accept
+        # a profile UUID or chat session ID as a lookup credential.
+        try:
+            profile_id = UUID(str(request.session.get(PROFILE_SESSION_KEY)))
+        except (ValueError, TypeError, AttributeError):
+            return Response({"profile": None})
+
+        profile = UserProfile.objects.filter(pk=profile_id).values(
+            "household", "household_size", "birth_year", "income_statuses"
+        ).first()
+        return Response({"profile": profile})

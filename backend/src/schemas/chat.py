@@ -52,7 +52,8 @@ class ChatRequest(BaseModel):
     region: ChatRegion | None = Field(default=None, description="선택 지역. 생략하면 기존 전국 검색과 동일")
     # 4차: 앞 응답에서 받은 대화별 확정 지역 기록을 그대로 돌려보낸다. 서버가 다시 검사하므로 형식이 틀리면 쓰지 않을 뿐 오류로 막지 않는다.
     conversation_region: dict[str, Any] | None = Field(default=None, description="앞 응답의 conversation_region 그대로")
-    profile: ChatProfile | None = Field(default=None, description="우리 집 정보 (선택)")
+    use_saved_profile: bool = Field(default=True, description="False skips stored profile lookup")
+    profile: ChatProfile | None = Field(default=None, description="Deprecated: ignored; profile is retrieved from Django session", deprecated=True)
 
     @field_validator("conversation_region", mode="before")
     @classmethod

@@ -39,10 +39,9 @@ export async function loadProfile(options: { signal?: AbortSignal } = {}): Promi
   return getProfile(options)
 }
 
-export async function loadProfileForChat(options: { signal?: AbortSignal } = {}): Promise<UserProfile | null> {
-  if (suppressed) return null
-  const profile = await loadProfile(options)
-  return suppressed ? null : profile
+/** 저장/삭제 실패 시 이 페이지 실행 중 서버 프로필 사용을 거부합니다. */
+export function shouldUseSavedProfile(): boolean {
+  return !suppressed
 }
 
 function removeLegacyProfile() {
