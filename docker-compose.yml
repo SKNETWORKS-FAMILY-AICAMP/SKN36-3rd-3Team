@@ -114,6 +114,9 @@ services:
       DJANGO_DB_HOST: postgres
       DJANGO_DB_PORT: "5432"
 
+    env_file:
+      - .env
+
     depends_on:
       postgres:
         condition: service_healthy
