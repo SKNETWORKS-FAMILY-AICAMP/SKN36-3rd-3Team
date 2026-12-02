@@ -28,7 +28,7 @@ import PhoneButton from '../components/PhoneButton'
 import RegionSheet from '../components/RegionSheet'
 import SituationChips from '../components/SituationChips'
 import { clearSessionId, loadConversationRegion, loadSessionId, saveConversationRegion, saveSessionId } from '../lib/chatSession'
-import { loadProfile } from '../lib/profileStorage'
+import { loadProfileForChat } from '../lib/profileStorage'
 import { loadRegion, saveRegion } from '../lib/regionStorage'
 import { appendTranscript, stopSpeaking } from '../lib/speech'
 import { useSpeechInput } from '../lib/useSpeechInput'
@@ -76,6 +76,7 @@ export default function Chat() {
   /** 이 탭에 이전 대화 식별자가 있었는데 화면이 비어 있음 = 새로고침·재진입 */
   const [hadPreviousSession] = useState(() => sessionRef.current !== null)
   const [memoryOff, setMemoryOff] = useState(false)
+  const [profileUnavailable, setProfileUnavailable] = useState(false)
 
   // 첫 질문: 홈에서 state 로 받은 것을 "보낼 것"과 메시지 목록에 넣고 시작
   const [initialQuestion] = useState(() => readIncomingQuestion(location.state))
@@ -132,8 +133,23 @@ export default function Chat() {
     }, TIMEOUT_MS)
 
     const conversationRegion = sessionRef.current ? conversationRegionRef.current : null
-    chat({ question: pending.text, sessionId: sessionRef.current, region, conversationRegion, profile: loadProfile() }, { signal: controller.signal })
+    // 매 질문마다 서버에서 현재 프로필을 조회. 실패하면 프로필 없이 질문을 보냅니다.
+    loadProfileForChat({ signal: controller.signal })
+      .then((profile) => {
+        if (!controller.signal.aborted) setProfileUnavailable(false)
+        return profile
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) throw err
+        setProfileUnavailable(true)
+        return null
+      })
+      .then((profile) => {
+        controller.signal.throwIfAborted()
+        return chat({ question: pending.text, sessionId: sessionRef.current, region, conversationRegion, profile }, { signal: controller.signal })
+      })
       .then((reply) => {
+        if (controller.signal.aborted) return
         if (reply.sessionId) {
           if (reply.sessionId !== sessionRef.current) conversationRegionRef.current = null // 새 대화: 앞 기록은 쓰지 않음
           sessionRef.current = reply.sessionId
@@ -154,7 +170,7 @@ export default function Chat() {
         setPending(null)
       })
       .catch((err: unknown) => {
-        if (isAbortError(err) || timedOut) return
+        if (controller.signal.aborted || isAbortError(err) || timedOut) return
         const error =
           err instanceof ApiError
             ? { message: err.message, retryable: err.retryable }
@@ -262,6 +278,8 @@ export default function Chat() {
         {messages.length === 0 && !hadPreviousSession && (
           <p className="mt-4 text-lg leading-relaxed">궁금한 복지를 아래에 적어 주세요. 답을 보시고 이어서 더 물어보실 수 있어요.</p>
         )}
+
+        {profileUnavailable && <p role="status" className="mt-2 text-base text-muted">우리 집 정보를 불러오지 못해 이번 질문에는 해당 정보를 사용하지 않아요.</p>}
 
         {/* 대화 목록. 새 답변은 aria-live 로 알리고 제목으로 포커스를 옮깁니다 */}
         <ol aria-live="polite" aria-label="대화" className="mt-4 flex flex-col gap-3">

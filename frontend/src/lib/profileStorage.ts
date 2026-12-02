@@ -1,12 +1,8 @@
-/**
- * '우리 집 정보' 임시 보관 (2026-11-29). 로그인·Django 연결 전이라 **이 브라우저에만** 저장합니다.
- * Django 가 연결되면 서버 저장으로 바꿉니다 (docs/장고_담당자_전달_메모.md 생활 정보 제안).
- * 저장소를 못 쓰는 환경(사생활 보호 창 등)에서도 화면이 멈추지 않게 모두 try/catch 로 감쌉니다.
- */
 import type { UserProfile } from '../types/view'
+import { getProfile, saveProfile as putProfile, deleteProfile } from '../api/profile'
 
 const KEY = 'silvertalk-household-profile-v1'
-/** 지우기에 실패했을 때(저장소 오류) 이 화면을 쓰는 동안은 옛 정보를 다시 보내지 않게 막는 표시 */
+/** 저장/삭제 실패 후 현재 페이지 실행 중 오래된 정보를 채팅에 보내지 않음 */
 let suppressed = false
 const HOUSEHOLDS = ['alone', 'elderly_couple', 'with_family', 'with_grandchild'] as const
 const INCOMES = ['basic_livelihood', 'near_poverty', 'basic_pension', 'none', 'unknown'] as const
@@ -38,40 +34,37 @@ export function isEmptyProfile(p: UserProfile | null): boolean {
   return !p || (!p.household && !p.householdSize && !p.birthYear && p.incomeStatuses.length === 0)
 }
 
-export function loadProfile(): UserProfile | null {
-  if (suppressed) return null
-  try {
-    const raw = window.localStorage.getItem(KEY)
-    return raw ? cleanProfile(JSON.parse(raw)) : null
-  } catch {
-    return null
-  }
+/** 서버를 유일한 원본으로 사용합니다. 기존 localStorage는 읽거나 자동 업로드하지 않습니다. */
+export async function loadProfile(options: { signal?: AbortSignal } = {}): Promise<UserProfile | null> {
+  return getProfile(options)
 }
 
-/** 저장(또는 비우면 지우기). 성공하면 true. 실패하면 false 를 돌려주고, 지우려던 경우에는 옛 정보를 다시 보내지 않게 막는다 */
-export function saveProfile(p: UserProfile | null): boolean {
+export async function loadProfileForChat(options: { signal?: AbortSignal } = {}): Promise<UserProfile | null> {
+  if (suppressed) return null
+  const profile = await loadProfile(options)
+  return suppressed ? null : profile
+}
+
+function removeLegacyProfile() {
+  try { window.localStorage.removeItem(KEY) } catch { /* 서버 저장 결과와는 별개 */ }
+}
+
+export async function saveProfile(p: UserProfile | null): Promise<UserProfile | null> {
+  suppressed = true
   const clean = cleanProfile(p)
   if (!clean) return clearProfile()
-  try {
-    window.localStorage.setItem(KEY, JSON.stringify(clean))
-    suppressed = false
-    return true
-  } catch {
-    suppressed = true   // 고친 정보를 저장하지 못했으면 옛 정보도 보내지 않음 (화면 표시와 실제 전송을 맞춤)
-    return false
-  }
+  const saved = await putProfile(clean)
+  removeLegacyProfile()
+  suppressed = false
+  return saved
 }
 
-export function clearProfile(): boolean {
-  try {
-    window.localStorage.removeItem(KEY)
-    const ok = window.localStorage.getItem(KEY) === null
-    suppressed = !ok   // 지워지지 않았으면 이 화면을 쓰는 동안은 보내지 않음
-    return ok
-  } catch {
-    suppressed = true   // 지우지 못했으면 이 화면을 쓰는 동안은 보내지 않음
-    return false
-  }
+export async function clearProfile(): Promise<null> {
+  suppressed = true
+  await deleteProfile()
+  removeLegacyProfile()
+  suppressed = false
+  return null
 }
 
 export const HOUSEHOLD_LABEL: Record<NonNullable<UserProfile['household']>, string> = {
