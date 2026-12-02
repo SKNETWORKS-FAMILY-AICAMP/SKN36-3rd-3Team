@@ -87,6 +87,54 @@ def run(store, source):
     progress["day"] = today
     save(f"Reserve daily budget {source} {today}")
 
+
+    def report_failure(error):
+        from uuid import uuid4
+
+        failure_id = (
+            f"failed-{source}-{today}-{uuid4().hex}"
+        )
+
+        data = m.payload(
+            source,
+            failure_id,
+            m.now(),
+            "failed",
+            {},
+            [],
+            str(error)[:10000]
+        )
+
+        current_state = m.read(store / "state.json")
+
+        if m.read(store / "pending.json"):
+            raise m.CheckError(
+                "Unresolved pending request"
+            )
+
+        pending_failure = {
+            "payload": data,
+            "candidate": None
+        }
+
+        m.write(
+            store / "pending.json",
+            pending_failure
+        )
+
+        m.git_save(
+            store,
+            f"Journal failure {failure_id}"
+        )
+
+        m.finish(
+            store,
+            current_state,
+            pending_failure,
+            send,
+            m.git_save
+        )
+
     used = 0
 
     def fetch(url, key, params):
@@ -153,8 +201,12 @@ def run(store, source):
 
             m.time.sleep(0.4)
 
-    except m.CheckError:
+    except m.CheckError as error:
         save(f"Interrupted collection {source}")
+
+        if str(error) != "Daily budget exhausted":
+            report_failure(error)
+
         raise
 
     save(f"Daily collection {source}")
@@ -185,8 +237,12 @@ def run(store, source):
 
             verified.update(batch)
 
-    except m.CheckError:
+    except m.CheckError as error:
         save(f"Final verification deferred {source}")
+
+        if str(error) != "Daily budget exhausted":
+            report_failure(error)
+
         raise
 
     def comparable_list(rows):
