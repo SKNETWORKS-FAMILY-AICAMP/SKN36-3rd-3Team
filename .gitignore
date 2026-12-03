@@ -42,3 +42,8 @@ db.sqlite3
 
 # Frontend generated files
 node_modules/
+
+# Lightsail deployment output and downloaded SMTP credentials
+/django-static/
+/reports/
+smtp-credential*.csv

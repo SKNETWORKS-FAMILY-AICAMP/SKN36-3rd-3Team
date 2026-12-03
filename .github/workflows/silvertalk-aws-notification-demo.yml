@@ -1,0 +1,92 @@
+name: 실버톡 AWS 관리자 알림 수동 검증
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: silvertalk-aws-notification-demo
+  cancel-in-progress: false
+
+jobs:
+  send-demo-policy:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: silvertalk-demo
+    steps:
+      - name: 가상 정책 1건 전송 및 동일 요청 재검증
+        env:
+          INGEST_URL: ${{ vars.SILVERTALK_INGEST_URL }}
+          INGEST_TOKEN: ${{ secrets.SILVERTALK_POLICY_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlsplit
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          url = os.environ.get("INGEST_URL", "")
+          token = os.environ.get("INGEST_TOKEN", "")
+          target = urlsplit(url)
+          if (
+              target.scheme != "https" or not target.hostname
+              or target.username is not None or target.password is not None
+              or target.query or target.fragment
+              or target.path != "/api/policy-updates/ingest/"
+              or not token
+          ):
+              raise SystemExit("HTTPS ingest URL 또는 Secret 설정을 확인하세요.")
+
+          run_id = f"aws-demo-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+          now = datetime.now(timezone.utc).isoformat()
+          payload = {
+              "source": "github_actions_test",
+              "external_run_id": run_id,
+              "started_at": now,
+              "completed_at": now,
+              "status": "success",
+              "collection_complete": True,
+              "total_count": 1,
+              "added_count": 1,
+              "modified_count": 0,
+              "deleted_count": 0,
+              "changes": [{
+                  "policy_id": run_id,
+                  "policy_name": f"[시연] 가상 복지 정책 {run_id}",
+                  "change_type": "added",
+                  "before_data": None,
+                  "after_data": {"demo_only": True},
+                  "changed_fields": [],
+              }],
+          }
+          body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+          opener = build_opener(NoRedirect())
+          for replay, expected_status in enumerate((201, 200)):
+              request = Request(url, data=body, method="POST", headers={
+                  "Authorization": f"Bearer {token}",
+                  "Content-Type": "application/json",
+                  "Accept": "application/json",
+              })
+              try:
+                  with opener.open(request, timeout=30) as response:
+                      status = response.status
+                      result = json.load(response)
+              except HTTPError as exc:
+                  raise SystemExit(f"ingest HTTP {exc.code}, run_id={run_id}") from None
+              except (OSError, URLError, ValueError):
+                  raise SystemExit(f"ingest 연결 또는 응답 실패, run_id={run_id}") from None
+
+              count = result.get("notifications_created")
+              if (status != expected_status or result.get("replayed") is not bool(replay)
+                      or not isinstance(count, int) or (count != 0 if replay else count < 1)):
+                  raise SystemExit(f"응답 또는 알림 수 불일치, HTTP {status}, run_id={run_id}")
+              print(f"HTTP {status}, notifications_created={count}, run_id={run_id}")
+          PY
