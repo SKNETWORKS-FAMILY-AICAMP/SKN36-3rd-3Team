@@ -1,0 +1,13 @@
+**
+!Dockerfile.deploy
+!requirements.txt
+!backend/
+!backend/**
+!src/
+!src/**
+!scripts/
+!scripts/**
+**/__pycache__/
+**/*.py[cod]
+**/.env*
+**/smtp-credential*.csv

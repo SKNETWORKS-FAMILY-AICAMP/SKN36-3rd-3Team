@@ -1,0 +1,135 @@
+x-logging: &deploy-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-postgres-environment: &postgres-environment
+  POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env.deploy}
+  POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env.deploy}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.deploy}
+
+services:
+  postgres:
+    image: postgres@sha256:dd2bf3ce2dc83a81674cf7f217fcfd8a5009a4b325dda5b843bfee82a06cff6f
+    restart: unless-stopped
+    logging: *deploy-logging
+    environment: *postgres-environment
+    mem_limit: 512m
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  qdrant:
+    image: qdrant/qdrant@sha256:d18c8e5061be3eaea2f53fbee1f0bf0382dc59cbb9b7112e41ffcc937ec14220
+    restart: unless-stopped
+    logging: *deploy-logging
+    mem_limit: 768m
+    volumes: [qdrant_data:/qdrant/storage]
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/6333;
+          printf 'GET /readyz HTTP/1.0\r\n\r\n' >&3;
+          IFS= read -r status <&3;
+          [[ "$$status" == HTTP/*" 200 "* ]]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  neo4j-v3:
+    image: neo4j@sha256:4a2fd4f41ce384aa7d6a74b399f22c202e154f3966119c28a18ed9a500904f5e
+    restart: unless-stopped
+    logging: *deploy-logging
+    mem_limit: 1400m
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_V3_PASSWORD:?set NEO4J_V3_PASSWORD in .env.deploy}"
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    volumes: [neo4j_data:/data]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, -T, "3", http://127.0.0.1:7474/]
+      interval: 5s
+      timeout: 5s
+      start_period: 25s
+      retries: 15
+
+  django:
+    build: ./django_backend
+    restart: unless-stopped
+    logging: *deploy-logging
+    env_file:
+      - path: .env.django
+        format: raw
+    environment:
+      <<: *postgres-environment
+      DJANGO_DB_HOST: postgres
+      DJANGO_SETTINGS_MODULE: config.settings_deploy
+      PROFILE_SERVICE_TOKEN: ${PROFILE_SERVICE_TOKEN:?set PROFILE_SERVICE_TOKEN in .env.deploy}
+    command: [gunicorn, "config.wsgi:application", --bind, "0.0.0.0:8001", --workers, "1", --threads, "2", --timeout, "60"]
+    ports: ["127.0.0.1:${DJANGO_LOOPBACK_PORT:-8001}:8001"]
+    mem_limit: 512m
+    volumes: ["./django-static:/var/www/django-static"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile.deploy
+    restart: unless-stopped
+    logging: *deploy-logging
+    env_file:
+      - path: .env.fastapi
+        format: raw
+    environment:
+      DATABASE_URL: "postgresql://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?set POSTGRES_DB}"
+      PROFILE_SERVICE_TOKEN: ${PROFILE_SERVICE_TOKEN:?set PROFILE_SERVICE_TOKEN in .env.deploy}
+      RAG_RETRIEVAL_MODE: v3
+      RAG_DATA_VERSION: nationwide_2026_11_26_6efc3b7671b3
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: welfare_chunks_v3_6efc3b7671b3
+      QDRANT_COLLECTION_NAME: welfare_chunks_v3_6efc3b7671b3
+      NEO4J_URI: bolt://neo4j-v3:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_V3_PASSWORD:?set NEO4J_V3_PASSWORD in .env.deploy}
+      NEO4J_DATABASE: neo4j
+      NEO4J_V3_URI: bolt://neo4j-v3:7687
+      NEO4J_V3_USER: neo4j
+      NEO4J_V3_PASSWORD: ${NEO4J_V3_PASSWORD:?set NEO4J_V3_PASSWORD in .env.deploy}
+      NEO4J_V3_DATABASE: neo4j
+      ENABLE_REVIEWED_GRAPH_EXPANSION: "false"
+      DJANGO_PROFILE_BASE_URL: http://django:8001
+      HF_HOME: /var/cache/huggingface
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      CHAT_MODEL: gpt-4.1-mini
+    command: [uvicorn, "backend.src.main:app", --host, "0.0.0.0", --port, "8000", --workers, "1"]
+    ports: ["127.0.0.1:${FASTAPI_LOOPBACK_PORT:-8000}:8000"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./reports:/app/reports
+      - model_cache:/var/cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      neo4j-v3:
+        condition: service_healthy
+      django:
+        condition: service_started
+
+volumes:
+  pg_data:
+  qdrant_data:
+  neo4j_data:
+  model_cache:
