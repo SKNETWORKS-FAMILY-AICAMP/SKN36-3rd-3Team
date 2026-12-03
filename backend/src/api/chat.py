@@ -9,6 +9,8 @@ from backend.src.services.django_profile_client import (
     ProfileLookupError, fetch_django_profile,
 )
 
+from src.agents.safety import classify_safety
+
 logger = logging.getLogger(__name__)
 
 router = APIRouter(
@@ -25,13 +27,20 @@ def chat(request: ChatRequest, http_request: Request):
     # Only Django's browser session determines the stored profile.
     # Never fall back to a profile supplied in the chat request body.
     profile = None
-    if request.use_saved_profile:
-        try:
-            profile = fetch_django_profile(http_request.cookies.get("sessionid"))
-        except ProfileLookupError:
-            logger.warning("Django profile lookup failed; continuing without profile")
-
     try:
+        safety_status, _ = classify_safety(request.question)
+        if safety_status == "urgent":
+            profile_status = "skipped_safety"
+        elif not request.use_saved_profile:
+            profile_status = "disabled"
+        else:
+            try:
+                profile = fetch_django_profile(http_request.cookies.get("sessionid"))
+                profile_status = "loaded" if profile is not None else "not_found"
+            except ProfileLookupError:
+                profile_status = "unavailable"
+                logger.warning("Django profile lookup failed; continuing without profile")
+
         result = process_chat(
             question=request.question,
             session_id=request.session_id,
@@ -40,7 +49,7 @@ def chat(request: ChatRequest, http_request: Request):
             profile=profile,
         )
 
-        return ChatResponse.model_validate(result)
+        return ChatResponse.model_validate({**result, "profile_status": profile_status})
 
     except ValueError as exc:
         raise HTTPException(

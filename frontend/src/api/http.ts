@@ -149,6 +149,8 @@ export async function chat(
     conversationRegion: toConversationRegion(result, str(result.session_id)),
     regionHint: result.region_hint === true,
     profileUsed: result.profile_used === true,
+    profileStatus: (['loaded', 'not_found', 'disabled', 'unavailable', 'skipped_safety'] as const)
+      .find(status => status === result.profile_status),
   }
 }
 

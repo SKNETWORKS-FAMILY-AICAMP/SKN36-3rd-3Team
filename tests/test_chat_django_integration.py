@@ -31,6 +31,7 @@ class ChatDjangoIntegrationTests(unittest.TestCase):
         session_id = str(uuid4())
         response = self.send({"profile": {"household": "with_family"}, "session_id": session_id})
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["profile_status"], "loaded")
         self.fetch.assert_called_once_with(self.key)
         self.assertIs(self.process.call_args.kwargs["profile"], profile)
         self.assertEqual(str(self.process.call_args.kwargs["session_id"]), session_id)
@@ -63,5 +64,37 @@ class ChatDjangoIntegrationTests(unittest.TestCase):
         self.fetch.return_value = ChatProfile(household="alone")
         response = self.send({"use_saved_profile": False, "profile": {"household": "with_family"}})
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["profile_status"], "disabled")
         self.fetch.assert_not_called()
         self.assertIsNone(self.process.call_args.kwargs["profile"])
+
+    def test_urgent_skips_lookup_even_when_service_fails(self):
+        self.fetch.side_effect = ProfileLookupError("unavailable")
+        self.process.return_value.update(safety_status="urgent", answer_status="safety_response")
+        for question in ("죽고 싶어요", "숨이 안 쉬어져요", "보이스피싱 전화가 왔어요"):
+            with self.subTest(question=question):
+                response = self.send({"question": question})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["profile_status"], "skipped_safety")
+                self.assertEqual(response.json()["answer_status"], "safety_response")
+                self.fetch.assert_not_called()
+                self.assertIsNone(self.process.call_args.kwargs["profile"])
+
+    def test_unavailable_status(self):
+        self.fetch.side_effect = ProfileLookupError("unavailable")
+        response = self.send()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["profile_status"], "unavailable")
+
+    def test_not_found_status(self):
+        self.fetch.return_value = None
+        response = self.send()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["profile_status"], "not_found")
+
+    def test_distress_keeps_lookup(self):
+        self.fetch.return_value = None
+        response = self.send({"question": "너무 외로워요"})
+        self.assertEqual(response.status_code, 200)
+        self.fetch.assert_called_once_with(self.key)
+        self.assertEqual(response.json()["profile_status"], "not_found")

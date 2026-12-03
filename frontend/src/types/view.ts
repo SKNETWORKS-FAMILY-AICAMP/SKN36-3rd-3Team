@@ -204,6 +204,7 @@ export type ChatReply = {
   regionHint?: boolean
   /** 답변이 '우리 집 정보'를 참고했으면 true */
   profileUsed?: boolean
+  profileStatus?: 'loaded' | 'not_found' | 'disabled' | 'unavailable' | 'skipped_safety'
 }
 
 /** '우리 집 정보' (모두 선택). 검색에는 쓰지 않고 조건 설명·되묻기 줄이기에만 씀 */

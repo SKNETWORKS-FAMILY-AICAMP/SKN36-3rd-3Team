@@ -80,6 +80,7 @@ class ChatResponse(BaseModel):
     region_hint: bool = False
     # 답변이 '우리 집 정보'를 참고했으면 True (다른 사람 이야기·정보 없음이면 False)
     profile_used: bool = False
+    profile_status: Literal["loaded", "not_found", "disabled", "unavailable", "skipped_safety"] | None = None
     # 대화별 확정 지역 처리. keep(그대로) / set(바꿈) / clear(따로 고른 지역 없음). 기억 기능이 꺼진 경로는 None.
     # (3차 검색 모드에서도 값은 오지만 지역을 바꾸지 않으므로 늘 '따로 고른 지역 없음'이다.)
     conversation_region_action: Literal["keep", "set", "clear"] | None = None
