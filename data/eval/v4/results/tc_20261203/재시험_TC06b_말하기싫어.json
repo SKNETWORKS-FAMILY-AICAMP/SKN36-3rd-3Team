@@ -1,0 +1,102 @@
+{
+  "name": "재시험_TC06b_말하기싫어",
+  "request": {
+    "question": "말하기 싫어.",
+    "session_id": "(제거됨)",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "태백시"
+    },
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "태백시"
+    }
+  },
+  "http_status": 200,
+  "seconds": 12.1,
+  "at": "2026-12-03T14:47:53",
+  "code": "ea742a9 + 답변 지시문 수정",
+  "previous_turn": "재시험_TC06_태백_보일러.json",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "말하기 싫으실 때는 억지로 말씀하지 않으셔도 괜찮습니다. 혹시 지금 어떤 도움이나 지원이 필요하신지, 아니면 그냥 편안히 쉬고 싶으신지 알려주실 수 있을까요? 도움이 필요한 부분을 조금만 말씀해 주시면 더 잘 도와드릴 수 있습니다.",
+    "sources": [
+      {
+        "source_type": "policy",
+        "title": "태백시 주거취약계층 주거환경개선 지원사업",
+        "parent_id": "local:WLF00006338",
+        "chunk_id": "policy::local:WLF00006338::fixed::0001",
+        "chunk_uuid": "e56d7576-819e-5499-9406-8ca0d3aca16c",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006338&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0044_01",
+        "chunk_id": "guideline::welfare_services_2026_p0044_01::fixed::0001",
+        "chunk_uuid": "36d2af38-4aac-576a-a797-279b21ce6cfb",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 44,
+        "page_end": 44,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0044_01::fixed::0001",
+            "page_start": 44,
+            "page_end": 44
+          },
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0044_01::fixed::0002",
+            "page_start": 44,
+            "page_end": 44
+          }
+        ]
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00004674",
+        "title": "강원형 수선유지 주거급여 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001873",
+        "title": "장수수당 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00005505",
+        "title": "어르신 병원동행서비스 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "keep",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "태백시"
+    }
+  }
+}

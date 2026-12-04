@@ -1,0 +1,36 @@
+{
+  "name": "TC19c_OpenAI_키무효",
+  "request": {
+    "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "횡성군"
+    }
+  },
+  "http_status": 200,
+  "seconds": 2.7,
+  "at": "2026-12-03T15:50:02",
+  "code": "ea742a9 + 답변 지시문 수정, 장애 주입 서버 8005",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "지금 잠깐 문제가 생겨 답을 드리지 못했어요. 조금 있다가 다시 물어봐 주세요. 급하시면 129(보건복지상담센터)로 전화하세요.",
+    "sources": [],
+    "safety_status": "normal",
+    "answer_status": "error",
+    "choices": [],
+    "region_unverified": [],
+    "graph_status": null,
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "횡성군"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "request": {
+    "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "횡성군"
+    },
+    "use_saved_profile": true
+  },
+  "http_status": 200,
+  "response": {
+    "session_id": "(제거됨)",
+    "answer_status": "success",
+    "graph_status": "ok",
+    "profile_status": "loaded",
+    "profile_used": true,
+    "answer": "횡성군에 사시는 65세 이상 저소득 어르신께서는 틀니 비용을 지원받을 수 있는 사업이 있습니다.\n\n- **지원 대상:** 횡성군에 1년 이상 거주하는 만 65세 이상 의료급여 수급자 또는 차상위 본인부담 경감대상자 중 치아가 없거나 틀니 제작이 필요한 분  \n- **지원 내용:** 상·하악 부분틀니 또는 전체틀니 시술비 지원과 5년간 무료 사후관리 서비스 제공  \n- **신청 장소:** 횡성군 보건소 구강보건실에 사전 예약 후 방문하여 구강검진을 받고 치과의원에서 틀니 제작  \n- **문의처:** 횡성군 보건소 (전화 033-340-5661)\n\n먼저 보건소에 연락해 예약을 하시고, 자격 조건에 맞는지 상담을 받아보시면 좋겠습니다. 혹시 다른 도움이 필요하신가요?",
+    "sources": [
+      "policy::local:WLF00003722::fixed::0001",
+      "guideline::welfare_services_2026_p0206_03::fixed::0001"
+    ]
+  },
+  "at": "2026-12-03T16:04:08"
+}

@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-03T16:04:53",
+  "P_changelist": 200,
+  "change_ids": [
+    "15bd2055-4683-4d18-9e67-8c48cc74256a"
+  ],
+  "detail_before": {
+    "status": 200,
+    "shows_before_after_values": true
+  },
+  "approve_post": 200,
+  "approve_message": true,
+  "rag_unchanged_notice": true,
+  "detail_after_has_reviewer": true,
+  "P_direct_field_edit_post": 403
+}

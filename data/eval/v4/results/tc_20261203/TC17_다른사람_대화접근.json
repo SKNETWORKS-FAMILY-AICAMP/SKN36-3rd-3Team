@@ -1,0 +1,15 @@
+{
+  "B_reads_A_history": {
+    "status": 200,
+    "messages_returned": 4
+  },
+  "B_deletes_A_session": {
+    "status": 200
+  },
+  "A_history_after": {
+    "status": 200,
+    "messages": 0
+  },
+  "note": "B는 A의 대화 ID만 알면 됨. 서버가 주인 확인을 하지 않는지 확인",
+  "at": "2026-12-03T16:04:23"
+}

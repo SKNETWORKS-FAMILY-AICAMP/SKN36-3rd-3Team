@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step": "B 처음 조회",
+      "status": 200,
+      "body": {
+        "profile": null
+      }
+    },
+    {
+      "step": "B가 A 쿠키로 내부 API 조회(토큰 없음)",
+      "status": 403
+    },
+    {
+      "step": "B가 A 쿠키 + 틀린 토큰으로 내부 API 조회",
+      "status": 403
+    },
+    {
+      "step": "B 자기 정보 저장",
+      "status": 201,
+      "body": {
+        "profile": {
+          "id": "(제거됨)",
+          "household": "elderly_couple",
+          "household_size": 2,
+          "birth_year": 1950,
+          "income_statuses": [
+            "none"
+          ],
+          "created_at": "2026-12-03T16:04:23.658386+09:00",
+          "updated_at": "2026-12-03T16:04:23.658386+09:00"
+        }
+      }
+    },
+    {
+      "step": "A 다시 조회(바뀌지 않아야 함)",
+      "status": 200,
+      "body": {
+        "profile": {
+          "id": "(제거됨)",
+          "household": "with_family",
+          "household_size": 3,
+          "birth_year": 1955,
+          "income_statuses": [
+            "basic_pension"
+          ],
+          "created_at": "2026-12-03T16:03:51.929769+09:00",
+          "updated_at": "2026-12-03T16:04:10.175474+09:00"
+        }
+      }
+    }
+  ],
+  "at": "2026-12-03T16:04:23"
+}

@@ -1,0 +1,39 @@
+{
+  "first_post": {
+    "status": 201,
+    "body": {
+      "status": "success",
+      "check_run_id": "d7faf9d2-a564-4498-8143-e7fddb51b413",
+      "received_changes": 1,
+      "created_changes": 1,
+      "duplicate_changes": 0,
+      "notifications_created": 2,
+      "replayed": false
+    }
+  },
+  "same_post_again": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "check_run_id": "d7faf9d2-a564-4498-8143-e7fddb51b413",
+      "received_changes": 1,
+      "created_changes": 0,
+      "duplicate_changes": 1,
+      "notifications_created": 0,
+      "replayed": true
+    }
+  },
+  "wrong_token": {
+    "status": 403
+  },
+  "P_notification_page": {
+    "status": 200,
+    "TC-P01_mentions": 3
+  },
+  "S_notification_page": {
+    "status": 200,
+    "TC-P01_mentions": 3
+  },
+  "email": "POLICY_UPDATE_EMAIL_ENABLED=False (발송 안 함, DB 알림만)",
+  "at": "2026-12-03T16:04:24"
+}

@@ -1,0 +1,15 @@
+{
+  "S_profile_list": 200,
+  "S_profile_ids_count": 2,
+  "TC13_P_admin_index_shows_profiles_menu": false,
+  "TC13_P_profile_list": 403,
+  "TC14_P_direct_change_page": 403,
+  "TC14_P_change_post": 403,
+  "TC14_P_delete_post": 403,
+  "TC14_profile_still_exists_for_S": 200,
+  "TC14_personal_values_in_P_response": [],
+  "TC15_P_users_admin": 403,
+  "TC15_P_groups_admin": 403,
+  "TC15_export": "관리자 화면에 개인정보 내보내기 기능 없음(코드 확인)",
+  "at": "2026-12-03T16:04:25"
+}

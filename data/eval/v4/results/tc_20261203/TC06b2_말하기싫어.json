@@ -1,0 +1,112 @@
+{
+  "name": "TC06b2_말하기싫어",
+  "request": {
+    "question": "말하기 싫어.",
+    "region": {
+      "kind": "region",
+      "sido_name": "서울특별시",
+      "sigungu_name": "강북구"
+    },
+    "session_id": "(제거됨)",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "서울특별시",
+      "screen_sigungu": "강북구"
+    }
+  },
+  "http_status": 200,
+  "seconds": 12.1,
+  "at": "2026-12-03T14:29:48",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "말하기 싫으시다는 마음을 이해합니다. 혹시 혼자 계실 때 안부를 확인해 주는 서비스가 필요하신가요?\n\n- **노인맞춤돌봄서비스:** 65세 이상 어르신 중 돌봄이 필요한 분께 전화나 방문으로 안부 확인과 생활 지원을 해 드립니다. 강북구 주민센터에 신청하시면 됩니다.\n- **신청 장소:** 가까운 동 주민센터(행정복지센터)에 가셔서 신청서를 내시면 됩니다.\n- **문의처:** 보건복지상담센터 전화 129로 연락하시면 자세한 안내를 받을 수 있습니다.\n\n필요하시면 주민센터에 연락해 어떤 도움을 받고 싶은지 말씀해 보세요. 안부 확인 외에 다른 도움이 필요하신가요?",
+    "sources": [
+      {
+        "source_type": "guideline",
+        "title": "2026년 노인보건복지사업안내 1권",
+        "parent_id": "elderly_welfare_2026_vol1_p0131_03",
+        "chunk_id": "guideline::elderly_welfare_2026_vol1_p0131_03::fixed::0003",
+        "chunk_uuid": "f2028c10-31b7-5139-b952-a43c66aaf6b8",
+        "document_id": "mohw_elderly_welfare_vol1_2026",
+        "source_url": null,
+        "page_start": 131,
+        "page_end": 136,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0131_03::fixed::0001",
+            "page_start": 131,
+            "page_end": 136
+          },
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0131_03::fixed::0003",
+            "page_start": 131,
+            "page_end": 136
+          }
+        ]
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0209_02",
+        "chunk_id": "guideline::welfare_services_2026_p0209_02::fixed::0001",
+        "chunk_uuid": "d0de4b90-f815-538e-89aa-cc9b926a31de",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 209,
+        "page_end": 209,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0209_02::fixed::0001",
+            "page_start": 209,
+            "page_end": 209
+          },
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0209_02::fixed::0002",
+            "page_start": 209,
+            "page_end": 209
+          }
+        ]
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00006578",
+        "title": "서울형 입원 생활비 지원 사업",
+        "registered_sido": "서울특별시",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001213",
+        "title": "장애인보조기기수리사업",
+        "registered_sido": "서울특별시",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00006479",
+        "title": "시니어 동행상점",
+        "registered_sido": "서울특별시",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "keep",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "서울특별시",
+      "screen_sigungu": "강북구"
+    }
+  }
+}

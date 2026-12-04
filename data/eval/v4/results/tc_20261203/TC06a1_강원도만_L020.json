@@ -1,0 +1,78 @@
+{
+  "name": "TC06a1_강원도만_L020",
+  "request": {
+    "question": "보청기 지원해 주는 데 있어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도"
+    }
+  },
+  "http_status": 200,
+  "seconds": 13.5,
+  "at": "2026-12-03T14:29:08",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "강원특별자치도에서는 시·군마다 보청기 지원 사업이 다릅니다. 어느 시·군에 사시는지 알려주시면 더 자세히 안내해 드릴 수 있습니다.\n\n- **횡성군 보청기 지원:** 만 70세 이상 저소득 난청 어르신이 대상이며, 읍면 행정복지센터에 방문해 신청합니다. (문의: 033-340-2150)\n- **고성군 보청기 지원:** 만 70세 이상 난청 진단을 받고 기초생활수급자 등 저소득층이 대상이며, 읍면동 방문 신청입니다. (문의: 033-680-3517)\n\n거주하시는 시·군을 알려주실 수 있나요? 그러면 해당 지역의 지원 내용을 자세히 알려드리겠습니다.",
+    "sources": [
+      {
+        "source_type": "policy",
+        "title": "횡성군 어르신 보청기 및 보행기 지원사업",
+        "parent_id": "local:WLF00004035",
+        "chunk_id": "policy::local:WLF00004035::fixed::0001",
+        "chunk_uuid": "22c7187f-7fd9-51d4-8ef4-251cad493663",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004035&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      },
+      {
+        "source_type": "policy",
+        "title": "고성군 노인 보청기 구입비 지원",
+        "parent_id": "local:WLF00006160",
+        "chunk_id": "policy::local:WLF00006160::fixed::0001",
+        "chunk_uuid": "621562af-d6a6-5e4f-95e3-fc4634600e4c",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006160&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00001872",
+        "title": "어린이집 입학준비금 지원(저소득층 아동 입학준비금 지원)",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001848",
+        "title": "사회복지신문 구독 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001874",
+        "title": "차상위긴급복지지원사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "sido_only",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": null
+    }
+  }
+}

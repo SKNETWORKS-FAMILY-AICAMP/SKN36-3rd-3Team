@@ -1,0 +1,59 @@
+{
+  "patch": {
+    "status": 200,
+    "body": {
+      "profile": {
+        "id": "(제거됨)",
+        "household": "with_family",
+        "household_size": 3,
+        "birth_year": 1955,
+        "income_statuses": [
+          "basic_pension"
+        ],
+        "created_at": "2026-12-03T16:03:51.929769+09:00",
+        "updated_at": "2026-12-03T16:04:10.175474+09:00"
+      }
+    }
+  },
+  "after_get": {
+    "status": 200,
+    "body": {
+      "profile": {
+        "id": "(제거됨)",
+        "household": "with_family",
+        "household_size": 3,
+        "birth_year": 1955,
+        "income_statuses": [
+          "basic_pension"
+        ],
+        "created_at": "2026-12-03T16:03:51.929769+09:00",
+        "updated_at": "2026-12-03T16:04:10.175474+09:00"
+      }
+    }
+  },
+  "chat_request": {
+    "question": "혼자 사는데 안부 확인해 주는 데 있나?",
+    "region": {
+      "kind": "region",
+      "sido_name": "경기도",
+      "sigungu_name": "광주시"
+    },
+    "use_saved_profile": true
+  },
+  "http_status": 200,
+  "response": {
+    "session_id": "(제거됨)",
+    "answer_status": "success",
+    "graph_status": "ok",
+    "profile_status": "loaded",
+    "profile_used": true,
+    "answer": "광주시 자체 사업은 지금 자료에서 찾지 못했어요. 다만, 전국적으로 어르신 안부 확인과 돌봄을 돕는 제도가 있습니다.\n\n- **지원 대상:** 65세 이상 어르신 중 혼자 사시거나 돌봄이 필요한 분이 대상이며, 기초생활수급자, 차상위계층, 기초연금 수급자 중 독거 어르신 등이 포함됩니다.\n- **지원 내용:** 전화나 방문, AI 디지털 방식으로 안부를 확인해 드리고, 생활 안전 점검과 말벗 서비스도 제공합니다.\n- **신청 장소:** 가까운 읍면동 행정복지센터에 신청서를 내시면, 대상자 선정 조사와 상담 후 서비스를 받으실 수 있습니다.\n\n필요하면 주민센터에 전화로 문의해 보시고, 본인 상황에 맞는 지원을 상담받아 보세요. 안부 확인 서비스가 꼭 필요한지, 어떤 도움을 더 원하시는지 알려 주실 수 있나요?",
+    "sources": [
+      "guideline::welfare_services_2026_p0209_02::fixed::0001",
+      "guideline::welfare_services_2026_p0210_01::fixed::0001"
+    ]
+  },
+  "seoul_gangbuk_sources_in_answer": [],
+  "note": "같은 질문을 서울 강북구로 했을 때의 출처는 TC06b1(강북구 WLF00001212·WLF00005663)",
+  "at": "2026-12-03T16:04:23"
+}

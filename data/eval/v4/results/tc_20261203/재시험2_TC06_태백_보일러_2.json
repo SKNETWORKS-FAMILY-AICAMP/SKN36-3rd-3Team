@@ -1,0 +1,93 @@
+{
+  "name": "재시험2_TC06_태백_보일러_2",
+  "request": {
+    "question": "보일러가 오래돼서 온수가 안 나와요. 수리비 지원받을 수 있어요?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "태백시"
+    }
+  },
+  "http_status": 200,
+  "seconds": 14.7,
+  "at": "2026-12-03T14:53:23",
+  "code": "ea742a9 + 답변 지시문 수정(BUG-RAG-01~04)",
+  "previous_turn": null,
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "보일러 고장으로 온수가 안 나오는 경우, 태백시에서는 주거취약계층을 대상으로 집수리 비용 일부를 지원하는 사업이 있습니다. 다만, 보일러 수리비 지원 여부는 담당 기관에 꼭 확인해야 합니다.\n\n- **지원 대상:** 태백시에 1년 이상 살고, 소득이 기준 중위소득 150% 이하인 주거취약계층(노후 주택 거주자 등)입니다.\n- **지원 내용:** 집 안의 시급한 노후 설비 수리비를 세대당 200만 원 이내에서 실제 비용만큼 지원합니다. (초과분은 본인이 부담)\n- **신청 장소:** 주소지 관할 동 행정복지센터에 직접 방문하여 신청합니다.\n- **문의처:** 강원특별자치도 태백시 건설국 건축과에 문의하시면 자세한 안내를 받을 수 있습니다.\n\n지금 가까운 동 주민센터에 방문하셔서 본인의 상황을 말씀드리고, 보일러 수리비 지원이 가능한지 상담받아 보시는 것이 좋겠습니다.  \n\n더 궁금한 점 있으신가요?",
+    "sources": [
+      {
+        "source_type": "policy",
+        "title": "태백시 주거취약계층 주거환경개선 지원사업",
+        "parent_id": "local:WLF00006338",
+        "chunk_id": "policy::local:WLF00006338::fixed::0001",
+        "chunk_uuid": "e56d7576-819e-5499-9406-8ca0d3aca16c",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006338&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0044_01",
+        "chunk_id": "guideline::welfare_services_2026_p0044_01::fixed::0001",
+        "chunk_uuid": "36d2af38-4aac-576a-a797-279b21ce6cfb",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 44,
+        "page_end": 44,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0044_01::fixed::0001",
+            "page_start": 44,
+            "page_end": 44
+          },
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0044_01::fixed::0002",
+            "page_start": 44,
+            "page_end": 44
+          }
+        ]
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00005505",
+        "title": "어르신 병원동행서비스 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001873",
+        "title": "장수수당 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001818",
+        "title": "100세시대 어르신일자리 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "태백시"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "재시험_TC04a_횡성군",
+  "request": {
+    "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "횡성군"
+    }
+  },
+  "http_status": 200,
+  "seconds": 14.3,
+  "at": "2026-12-03T14:41:20",
+  "code": "ea742a9 + 답변 지시문 수정(fix/answer-guidance-source-conditions)",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "이가 다 빠져서 틀니를 해야 하는 경우, 강원 횡성군에서는 저소득 어르신을 위한 틀니 지원 사업이 있습니다.\n\n- **지원 대상:** 횡성군에 1년 이상 살고, 만 65세 이상이며 의료급여 수급자 또는 차상위 본인부담 경감 대상자 중 틀니가 필요한 분\n- **지원 내용:** 틀니 제작 비용과 5년간 무료 사후관리 서비스를 지원합니다\n- **신청 장소:** 횡성군 보건소 구강보건실에 방문하여 예약 후 구강검진을 받으시면 됩니다\n- **문의처:** 횡성군 보건소 전화 033-340-5661로 연락하시면 자세한 안내를 받을 수 있습니다\n\n지금 횡성군 보건소에 전화해 예약을 하시고, 구강검진을 받아보시는 것이 좋겠습니다. 혹시 다른 도움이 필요하신가요?",
+    "sources": [
+      {
+        "source_type": "policy",
+        "title": "횡성군 노인의치보철 지원사업",
+        "parent_id": "local:WLF00003722",
+        "chunk_id": "policy::local:WLF00003722::fixed::0001",
+        "chunk_uuid": "171dbbde-6cc0-5108-bc59-c1a8ac13544d",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003722&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0206_03",
+        "chunk_id": "guideline::welfare_services_2026_p0206_03::fixed::0001",
+        "chunk_uuid": "5d5c60c4-efe9-59e2-b802-6fdc657e2db1",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 206,
+        "page_end": 207,
+        "region_verified": false
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00001873",
+        "title": "장수수당 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00005553",
+        "title": "무연고자 및 저소득층 공영장례 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00005505",
+        "title": "어르신 병원동행서비스 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "횡성군"
+    }
+  }
+}

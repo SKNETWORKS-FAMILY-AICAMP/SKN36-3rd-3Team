@@ -6,6 +6,29 @@
 
 현재 FastAPI·프론트엔드·검색/DB 적재 코드와 기존 실험용 데이터가 있습니다. 새 지역 수집본은 검토 후보이며 서비스 DB와 검색 인덱스에 자동 반영되지 않았습니다.
 
+## 4차 최종 산출물 (AI 활용 애플리케이션 개발)
+
+서비스 이름은 **실버talk**입니다. 어르신과 보호자가 지역과 생활 말로 복지 지원을 묻고, 공식 자료에 근거한 쉬운 답과 신청 방법을 받는 LLM 연동 웹 애플리케이션입니다.
+
+| 필수 산출물 | 위치 |
+|---|---|
+| 요구사항 정의서 | [docs/산출물/4차_요구사항_정의서.md](docs/산출물/4차_요구사항_정의서.md) |
+| 화면설계서 | [docs/산출물/4차_화면설계서.md](docs/산출물/4차_화면설계서.md) (실제 화면 캡처: [images](docs/산출물/images/)) |
+| 개발된 LLM 연동 웹 애플리케이션 | 화면 [frontend/](frontend/), 채팅 서버 [backend/](backend/), RAG·LLM 처리 [src/](src/), 사용자 정보·관리자 [django_backend/](django_backend/), 배포 설정 [deploy/](deploy/) |
+| 시스템 구성도 | [docs/산출물/4차_시스템_구성도.md](docs/산출물/4차_시스템_구성도.md) |
+| 테스트 계획 및 결과 보고서 | [docs/산출물/4차_테스트_계획_및_결과_보고서.md](docs/산출물/4차_테스트_계획_및_결과_보고서.md) (시험 증빙: [data/eval/v4/results/tc_20261203](data/eval/v4/results/tc_20261203/)) |
+
+네 문서는 요구사항 번호(FR) ↔ 화면 번호(SC) ↔ 시험 번호(TC)로 서로 연결됩니다. 구성도와 흐름도는 Mermaid로 작성해 GitHub 화면에서 그림으로 보입니다.
+
+### 실행 방법 (로컬)
+
+1. `.env.example`을 `.env`로 복사하고 OpenAI 키와 DB 접속 값을 채웁니다. `.env`는 커밋하지 않습니다.
+2. `docker compose up -d`로 Qdrant·Neo4j·PostgreSQL을 켭니다.
+3. 채팅 서버: `pip install -r requirements.txt` 후 `python -m uvicorn backend.src.main:app --port 8000 --env-file .env`
+4. 화면: `cd frontend && npm install && npm run dev`
+
+검색 데이터(Qdrant·Neo4j)는 저장소에 들어 있지 않아 별도 적재가 필요합니다. 적재 절차와 배포 구성은 [docs/4차_RAG_전체흐름_및_구축명세.md](docs/4차_RAG_전체흐름_및_구축명세.md)와 [docs/AWS-deploy](docs/AWS-deploy/)를 확인하세요. 단위 시험은 `python -m unittest discover -s tests`로 실행합니다.
+
 ## 데이터 갱신 작업
 
 `python -m scripts.build_local_welfare_candidate --output-dir /tmp/welfare-candidates`는 [PR #36의 통합 원본](data/staging/local_welfare/2026-11-25/merged_policies_raw.jsonl)을 확인하고 정규화 → 지역 후보 → 노인 관련성 → 검색 문서 → A/B 청킹 → 적재 전 검증을 **별도 폴더**에 실행합니다. [쉬운 수정 요약](docs/local-welfare-update/데이터_정합성_수정_요약.md)과 [검증 안내](src/welfare_preprocessing/README.md)를 확인하세요. 자동 분류와 `approval_status=pending`은 실제 신청 자격 또는 관리자 승인을 뜻하지 않습니다.

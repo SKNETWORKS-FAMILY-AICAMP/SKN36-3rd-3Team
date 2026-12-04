@@ -1,0 +1,75 @@
+{
+  "name": "TC06a2_횡성군이야",
+  "request": {
+    "question": "횡성군이야",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도"
+    },
+    "session_id": "(제거됨)",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "sido_only",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": null
+    }
+  },
+  "http_status": 200,
+  "seconds": 11.1,
+  "at": "2026-12-03T14:29:19",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "횡성군에서는 만 70세 이상 저소득 난청 어르신에게 보청기 지원을 하고 있습니다.\n\n- **지원 대상:** 만 70세 이상이고 난청 진단을 받은 저소득 어르신(기초생활수급자, 차상위계층, 기초연금수급자)\n- **지원 내용:** 보청기 구입 비용을 지원합니다.\n- **신청 장소:** 읍면 행정복지센터 복지팀에 방문하여 신청하시면 됩니다.\n- **문의처:** 횡성군 가족복지과 033-340-2150로 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n먼저 가까운 읍면 행정복지센터에 방문해 보청기 지원 상담을 받아보시겠어요?",
+    "sources": [
+      {
+        "source_type": "policy",
+        "title": "횡성군 어르신 보청기 및 보행기 지원사업",
+        "parent_id": "local:WLF00004035",
+        "chunk_id": "policy::local:WLF00004035::fixed::0001",
+        "chunk_uuid": "22c7187f-7fd9-51d4-8ef4-251cad493663",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004035&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00001873",
+        "title": "장수수당 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001975",
+        "title": "비장애아 방과후 보육료",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001872",
+        "title": "어린이집 입학준비금 지원(저소득층 아동 입학준비금 지원)",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "set",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "횡성군",
+      "screen_kind": "sido_only",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": null
+    }
+  }
+}

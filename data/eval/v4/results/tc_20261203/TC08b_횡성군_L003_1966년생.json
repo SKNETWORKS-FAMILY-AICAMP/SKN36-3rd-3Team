@@ -1,0 +1,120 @@
+{
+  "name": "TC08b_횡성군_L003_1966년생",
+  "request": {
+    "question": "혼자 사는데 밥 챙겨 먹기가 힘들어. 밥 갖다주는 데 없나?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "횡성군"
+    },
+    "profile": {
+      "household": "alone",
+      "household_size": 1,
+      "birth_year": 1966
+    }
+  },
+  "http_status": 200,
+  "seconds": 14.9,
+  "at": "2026-12-03T14:35:13",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "횡성군에는 혼자 사시면서 밥 챙기기 어려운 저소득 어르신을 위한 식사 배달 서비스가 있습니다.\n\n- **지원 대상:** 저소득이고 혼자 사시면서 식사 거를 우려가 있는 60세 이상 어르신이 대상입니다.\n- **지원 내용:** 주 2회 도시락이나 반찬을 집으로 배달해 드립니다.\n- **신청 방법:** 별도 신청 없이 대상자에게 직접 지원됩니다.\n- **문의처:** 횡성군 가족복지과 033-340-2150로 연락하시면 자세한 안내를 받으실 수 있습니다.\n\n지금 바로 가족복지과에 전화해 보시고, 본인 상황을 말씀드리면 도움받는 방법을 알려줄 거예요. 혹시 다른 도움이 필요하시면 말씀해 주세요.",
+    "sources": [
+      {
+        "source_type": "policy",
+        "title": "저소득 결식우려 재가노인 식사배달사업",
+        "parent_id": "local:WLF00000619",
+        "chunk_id": "policy::local:WLF00000619::fixed::0001",
+        "chunk_uuid": "76902c95-be99-5bd0-a9f6-18c1431233aa",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000619&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026년 노인보건복지사업안내 1권",
+        "parent_id": "elderly_welfare_2026_vol1_p0230_01",
+        "chunk_id": "guideline::elderly_welfare_2026_vol1_p0230_01::fixed::0002",
+        "chunk_uuid": "9a96a755-e9a6-5838-8282-56653ee04acd",
+        "document_id": "mohw_elderly_welfare_vol1_2026",
+        "source_url": null,
+        "page_start": 230,
+        "page_end": 231,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0230_01::fixed::0001",
+            "page_start": 230,
+            "page_end": 231
+          },
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0230_01::fixed::0002",
+            "page_start": 230,
+            "page_end": 231
+          }
+        ]
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026년 노인보건복지사업안내 1권",
+        "parent_id": "elderly_welfare_2026_vol1_p0227_05",
+        "chunk_id": "guideline::elderly_welfare_2026_vol1_p0227_05::fixed::0002",
+        "chunk_uuid": "76f5f128-d9e8-51f3-b03c-23704f806a22",
+        "document_id": "mohw_elderly_welfare_vol1_2026",
+        "source_url": null,
+        "page_start": 227,
+        "page_end": 228,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0227_05::fixed::0001",
+            "page_start": 227,
+            "page_end": 228
+          },
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0227_05::fixed::0002",
+            "page_start": 227,
+            "page_end": 228
+          }
+        ]
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00001873",
+        "title": "장수수당 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001818",
+        "title": "100세시대 어르신일자리 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00002695",
+        "title": "아동급식 지원(방학 중 중식 지원)",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": true,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "횡성군"
+    }
+  }
+}

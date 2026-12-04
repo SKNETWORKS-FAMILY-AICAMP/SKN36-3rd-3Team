@@ -1,0 +1,79 @@
+{
+  "name": "TC04b_고성군_L034",
+  "request": {
+    "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "고성군"
+    }
+  },
+  "http_status": 200,
+  "seconds": 13.9,
+  "at": "2026-12-03T14:28:45",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "이가 다 빠져서 틀니를 해야 할 때, 만 65세 이상이면 틀니 비용 일부를 지원받을 수 있습니다.\n\n- **지원 대상:** 만 65세 이상이고 윗니나 아랫니가 하나도 없는 어르신이 대상입니다.\n- **지원 내용:** 틀니 시술 비용 중 일부만 본인이 부담하며, 의료급여 1종은 5%, 2종은 15%만 부담합니다.\n- **신청 장소:** 치과 병원이나 건강보험공단 지사, 또는 의료급여수급자는 고성군 주민센터에서 신청할 수 있습니다.\n\n지금 가까운 치과나 주민센터에 가셔서 틀니 지원 신청에 대해 상담을 받아보시면 좋겠습니다. 틀니 지원에 대해 더 궁금한 점 있으신가요?",
+    "sources": [
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0206_03",
+        "chunk_id": "guideline::welfare_services_2026_p0206_03::fixed::0001",
+        "chunk_uuid": "5d5c60c4-efe9-59e2-b802-6fdc657e2db1",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 206,
+        "page_end": 207,
+        "region_verified": false
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0207_01",
+        "chunk_id": "guideline::welfare_services_2026_p0207_01::fixed::0001",
+        "chunk_uuid": "0f899ae0-f518-5915-b083-5012e2015cae",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 207,
+        "page_end": 207,
+        "region_verified": false
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00005553",
+        "title": "무연고자 및 저소득층 공영장례 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001874",
+        "title": "차상위긴급복지지원사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001818",
+        "title": "100세시대 어르신일자리 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "고성군"
+    }
+  }
+}

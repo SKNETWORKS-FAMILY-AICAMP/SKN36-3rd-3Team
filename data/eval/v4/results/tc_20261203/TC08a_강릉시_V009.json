@@ -1,0 +1,115 @@
+{
+  "name": "TC08a_강릉시_V009",
+  "request": {
+    "question": "횡성은 밥 갖다준다던데 여긴 왜 없어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "강릉시"
+    }
+  },
+  "http_status": 200,
+  "seconds": 13.6,
+  "at": "2026-12-03T14:30:01",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "강원특별자치도 강릉시에서는 횡성군처럼 노인에게 밥을 갖다주는 무료급식 사업이 있는지 자료에 명확히 나오지 않습니다. 이런 무료급식이나 도시락 배달 사업은 각 지역에서 자체적으로 계획하고 운영하는 경우가 많아, 강릉시에서 시행하는지 주민센터에 꼭 확인하셔야 합니다.\n\n- **지원 내용:** 전국적으로 저소득 노인이나 거동이 불편한 노인에게 경로식당 무료급식이나 도시락 배달을 지원하는 제도가 있습니다. 하지만 이 사업은 각 지방자치단체가 재정 상황에 따라 다르게 운영합니다.\n- **신청 장소:** 거주지 동 주민센터나 시청 노인복지 담당 부서에서 신청과 상담을 받으실 수 있습니다.\n- **확인 방법:** 강릉시에서 무료급식이나 도시락 배달 사업이 있는지, 대상자 조건과 신청 방법을 주민센터에 문의해 주세요.\n\n지금 가까운 주민센터에 전화하거나 방문해서 강릉시의 노인 무료급식이나 도시락 배달 사업이 있는지 물어보시면 도움이 될 것입니다. 혹시 다른 복지 지원이 필요하신가요?",
+    "sources": [
+      {
+        "source_type": "guideline",
+        "title": "2026년 노인보건복지사업안내 1권",
+        "parent_id": "elderly_welfare_2026_vol1_p0230_01",
+        "chunk_id": "guideline::elderly_welfare_2026_vol1_p0230_01::fixed::0002",
+        "chunk_uuid": "9a96a755-e9a6-5838-8282-56653ee04acd",
+        "document_id": "mohw_elderly_welfare_vol1_2026",
+        "source_url": null,
+        "page_start": 230,
+        "page_end": 231,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0230_01::fixed::0001",
+            "page_start": 230,
+            "page_end": 231
+          },
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0230_01::fixed::0002",
+            "page_start": 230,
+            "page_end": 231
+          }
+        ]
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026년 노인보건복지사업안내 1권",
+        "parent_id": "elderly_welfare_2026_vol1_p0227_01",
+        "chunk_id": "guideline::elderly_welfare_2026_vol1_p0227_01::fixed::0001",
+        "chunk_uuid": "7ef39f89-3c2b-5ae0-b04d-4856a11eb9ae",
+        "document_id": "mohw_elderly_welfare_vol1_2026",
+        "source_url": null,
+        "page_start": 227,
+        "page_end": 227,
+        "region_verified": false
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026년 노인보건복지사업안내 1권",
+        "parent_id": "elderly_welfare_2026_vol1_p0227_05",
+        "chunk_id": "guideline::elderly_welfare_2026_vol1_p0227_05::fixed::0002",
+        "chunk_uuid": "76f5f128-d9e8-51f3-b03c-23704f806a22",
+        "document_id": "mohw_elderly_welfare_vol1_2026",
+        "source_url": null,
+        "page_start": 227,
+        "page_end": 228,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0227_05::fixed::0001",
+            "page_start": 227,
+            "page_end": 228
+          },
+          {
+            "chunk_id": "guideline::elderly_welfare_2026_vol1_p0227_05::fixed::0002",
+            "page_start": 227,
+            "page_end": 228
+          }
+        ]
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00005505",
+        "title": "어르신 병원동행서비스 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001818",
+        "title": "100세시대 어르신일자리 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00002695",
+        "title": "아동급식 지원(방학 중 중식 지원)",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "강릉시"
+    }
+  }
+}

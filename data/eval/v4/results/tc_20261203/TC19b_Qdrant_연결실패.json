@@ -1,0 +1,18 @@
+{
+  "name": "TC19b_Qdrant_연결실패",
+  "request": {
+    "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "횡성군"
+    }
+  },
+  "http_status": 503,
+  "seconds": 6.4,
+  "at": "2026-12-03T15:49:40",
+  "code": "ea742a9 + 답변 지시문 수정, 장애 주입 서버 8005",
+  "response": {
+    "detail": "챗봇 응답 생성에 실패했습니다."
+  }
+}

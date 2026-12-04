@@ -1,0 +1,127 @@
+{
+  "name": "TC06b1_강북구_안부",
+  "request": {
+    "question": "혼자 사는데 안부 확인해 주는 데 있나?",
+    "region": {
+      "kind": "region",
+      "sido_name": "서울특별시",
+      "sigungu_name": "강북구"
+    }
+  },
+  "http_status": 200,
+  "seconds": 16.0,
+  "at": "2026-12-03T14:29:35",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "혼자 사시는 어르신의 안부를 확인해 주는 서비스가 서울 강북구에 몇 가지 있습니다.\n\n- **고독사 예방 밑반찬 지원사업:** 안부확인을 거부하는 고독사 위험 1인 가구에 주 1회 밑반찬을 드리며 안부를 확인합니다. 별도 신청 없이 지원되며, 만 40~64세 중위소득 100% 이하 대상입니다.  \n- **복지사각지대 건강음료배달 사업:** 저소득 돌봄 취약가구에 건강음료를 배달하며 안부를 확인합니다. 동 주민센터에 방문 신청해야 합니다.  \n- **노인맞춤돌봄서비스:** 65세 이상 독거 어르신 중 돌봄이 필요한 분께 전화나 방문으로 안부 확인과 생활 지원을 합니다. 읍면동 주민센터에 신청하시면 됩니다.  \n- **독거노인 응급안전 안심서비스:** 응급호출기와 화재감지기 등을 설치해 위급 상황 시 119에 신고하는 서비스입니다. 신청 절차가 필요하며, 보건복지상담센터(129)로 문의하세요.\n\n필요하시면 가까운 강북구 주민센터에 연락해 어떤 서비스가 맞는지 상담받아 보세요.  \n안부 확인 서비스 중 어떤 점이 가장 필요하신가요? (예: 전화 연락, 방문, 응급 상황 대비 등)",
+    "sources": [
+      {
+        "source_type": "policy",
+        "title": "고독사 예방 밑반찬 지원사업 기운찬",
+        "parent_id": "local:WLF00005663",
+        "chunk_id": "policy::local:WLF00005663::fixed::0001",
+        "chunk_uuid": "b9438a39-06e1-5be7-822f-e6a2741dac08",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005663&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      },
+      {
+        "source_type": "policy",
+        "title": "복지사각지대 건강음료배달 사업",
+        "parent_id": "local:WLF00001212",
+        "chunk_id": "policy::local:WLF00001212::fixed::0001",
+        "chunk_uuid": "f9b5d914-298b-5ab8-a094-a3a4dca53115",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001212&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0209_02",
+        "chunk_id": "guideline::welfare_services_2026_p0209_02::fixed::0001",
+        "chunk_uuid": "d0de4b90-f815-538e-89aa-cc9b926a31de",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 209,
+        "page_end": 209,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0209_02::fixed::0001",
+            "page_start": 209,
+            "page_end": 209
+          },
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0209_02::fixed::0002",
+            "page_start": 209,
+            "page_end": 209
+          }
+        ]
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0210_01",
+        "chunk_id": "guideline::welfare_services_2026_p0210_01::fixed::0001",
+        "chunk_uuid": "396cece6-9eeb-5307-afa6-f104bd23eb07",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 210,
+        "page_end": 210,
+        "region_verified": false,
+        "parts": [
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0210_01::fixed::0001",
+            "page_start": 210,
+            "page_end": 210
+          },
+          {
+            "chunk_id": "guideline::welfare_services_2026_p0210_01::fixed::0002",
+            "page_start": 210,
+            "page_end": 210
+          }
+        ]
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00001856",
+        "title": "장애인보조기구수리사업",
+        "registered_sido": "서울특별시",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001213",
+        "title": "장애인보조기기수리사업",
+        "registered_sido": "서울특별시",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00006479",
+        "title": "시니어 동행상점",
+        "registered_sido": "서울특별시",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "서울특별시",
+      "screen_sigungu": "강북구"
+    }
+  }
+}

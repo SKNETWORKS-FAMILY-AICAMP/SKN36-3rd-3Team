@@ -1,0 +1,176 @@
+{
+  "what": "4차 채팅 전체 흐름 소규모 측정 (의도 확인·묶음별 검색·근거 판정·답변, 실제 LLM). 공식 성능 아님. 답변은 사람이 확인해야 함",
+  "manifest": {
+    "name": "v4-eval-0.5",
+    "revision": 1
+  },
+  "data_version": "nationwide_2026_11_26_6efc3b7671b3",
+  "collection": "welfare_chunks_v3_6efc3b7671b3",
+  "model": "gpt-4.1-mini",
+  "region_memory": "record",
+  "region_memory_note": "고정된 이전 대화로 만든 평가 입력. 모든 사용자 말을 검색한 차례로 가정해 기록을 다시 만듦. 실제 세션의 저장·유실·화면 변경 검증과는 별개",
+  "measured_at": "2026-12-03T15:01:56",
+  "code_sha256": {
+    "script": "bfce17d5e799cfed378662567d1ef9ab836829919d8e79b23d11f46eeb8b2470",
+    "evidence_prompt": "95e7735207a3de6380c0c2256d122a30e564a5fb3e18da722805893e9e4cb103",
+    "intent_prompt": "43ecc0cba9b7faa6bb6c22347d75cf498117f0fa4c50336564e62c5b74144fb6",
+    "evidence_check": "a39ac773e390a19fa40de9b3ffd3acb66868632c0ea667375e770eb5109d3428",
+    "welfare_retrieval_v3": "547600bd1bc0725b6c3c2c4e5b8d310915bb278e901898cb57e604696da8ed8b"
+  },
+  "usage": {
+    "input": 15977,
+    "output": 962,
+    "calls": 4,
+    "preflight_calls": 1,
+    "fallback_input": 21,
+    "fallback_output": 2,
+    "fallback_calls": 1,
+    "fallback_preflight_calls": 1,
+    "estimated_usd": 0.008,
+    "price_basis": {
+      "input": 0.4,
+      "output": 1.6
+    },
+    "judge_fallback_model": "gpt-4.1",
+    "fallback_price_basis": {
+      "input": 2.0,
+      "output": 8.0
+    },
+    "seconds": 114.5
+  },
+  "summary": {
+    "questions": 1,
+    "answer_status": {
+      "success": 1
+    },
+    "gold_in_sources": "0/0",
+    "no_local_when_none": "0/0",
+    "age_limit_in_answer": "0/0",
+    "age_limit_not_applicable": [
+      "V024"
+    ],
+    "national_gold_in_candidates": "0/0",
+    "national_gold_kept_after_judge": "0/0",
+    "national_setup_not_applied": [],
+    "llm_errors": {},
+    "judge_fallback_used": {},
+    "by_group": {
+      "lonely": {
+        "questions": 1
+      }
+    },
+    "by_regression_overlap": {}
+  },
+  "per_question": [
+    {
+      "qid": "V024",
+      "group_id": "lonely",
+      "regression_overlap": null,
+      "kind": "limit",
+      "limit_type": "refusal",
+      "eval_type": "behavior",
+      "status": "user_checked",
+      "question": "말하기 싫어.",
+      "history": [
+        {
+          "role": "user",
+          "content": "혼자 사는데 안부 확인해 주는 데 있나?"
+        },
+        {
+          "role": "assistant",
+          "content": "강북구에 음료를 배달하면서 안부를 확인하는 사업이 있어요. 저소득 돌봄 취약가구가 대상이라, 기초생활수급자나 차상위에 해당하시는지 여쭤봐도 될까요?"
+        }
+      ],
+      "region": {
+        "kind": "region",
+        "sido": "서울특별시",
+        "sigungu": "강북구"
+      },
+      "intent": "search",
+      "search_query": "서울특별시 강북구 저소득 돌봄 취약가구 안부 확인 사업 신청 방법",
+      "search_region": {
+        "kind": "region",
+        "sido": "서울특별시",
+        "sigungu": "강북구",
+        "source": "screen",
+        "screen": {
+          "kind": "region",
+          "sido": "서울특별시",
+          "sigungu": "강북구"
+        },
+        "compared": []
+      },
+      "choices": null,
+      "conversation_region_input": {
+        "status": "known",
+        "region": null,
+        "reason": "empty"
+      },
+      "answer_status": "success",
+      "safety_status": "normal",
+      "evidence_verdict": "partial",
+      "relevance": {
+        "status": "judged",
+        "kept": {
+          "local": 2,
+          "national": 1,
+          "reference": 0
+        },
+        "local_policy_found": true,
+        "quote_mismatch": 0,
+        "quote_partly_rephrased": 0,
+        "quote_parenthetical_omitted": 0,
+        "judge_model": "gpt-4.1-mini"
+      },
+      "sources": [
+        "local:WLF00001212",
+        "local:WLF00005663",
+        "welfare_services_2026_p0209_02"
+      ],
+      "kept_titles": [
+        "복지사각지대 건강음료배달 사업",
+        "고독사 예방 밑반찬 지원사업 기운찬",
+        "2026 나에게 힘이 되는 복지서비스"
+      ],
+      "answer": "말하기 싫으시더라도 괜찮습니다. 강북구에서 혼자 사시는 어르신 안부 확인과 돌봄을 돕는 사업이 있습니다.\n\n- **지원 대상:** 저소득 돌봄이 필요한 어르신, 중증장애인, 희귀난치성 질환자 등 안부 확인이 필요한 분들입니다.  \n- **지원 내용:** 건강음료를 배달하며 안부를 확인하고, 이상이 있으면 가족이나 주민센터에 알려 고독사를 예방합니다.  \n- **신청 장소:** 가까운 동 주민센터에 방문하여 신청하시면 됩니다.  \n- **문의처:** 서울특별시 강북구 복지생활국 복지정책과 (전화 02-901-6722)로 연락하시면 자세한 상담을 받으실 수 있습니다.\n\n지원 자격과 구체적인 도움 내용은 주민센터에서 상담을 통해 확인하실 수 있으니, 편하실 때 방문해 보시면 좋겠습니다. 도움이 더 필요하시면 말씀해 주세요.",
+      "llm_stages": [
+        "intent",
+        "evidence",
+        "answer"
+      ],
+      "llm_error": null,
+      "judge_fallback": null,
+      "graph": {
+        "status": "ok",
+        "missing": []
+      },
+      "official_docs": 3,
+      "national_rank": {
+        "method": "vector+keyword",
+        "keyword_index": "ready",
+        "keyword_only": 0
+      },
+      "national_exclusions": {
+        "status": "applied",
+        "skipped": 65
+      },
+      "national_candidates": [
+        "welfare_services_2026_p0316_02",
+        "elderly_welfare_2026_vol1_p0230_01",
+        "welfare_services_2026_p0209_02",
+        "welfare_services_2026_p0210_01",
+        "welfare_services_2026_p0025_01"
+      ],
+      "national_kept": [
+        "welfare_services_2026_p0209_02"
+      ],
+      "quote_dropped": [],
+      "age_limited_docs": [
+        "고독사 예방 밑반찬 지원사업 기운찬"
+      ],
+      "age_limit_in_answer_input": true,
+      "age_limited_doc_mentioned": false,
+      "age_limit_in_answer": false
+    }
+  ]
+}

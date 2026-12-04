@@ -1,0 +1,42 @@
+{
+  "second_question": {
+    "question": "어디 가서 신청해?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "횡성군"
+    },
+    "use_saved_profile": true,
+    "session_id": "(제거됨)"
+  },
+  "http_status": 200,
+  "second_response": {
+    "session_id": "(제거됨)",
+    "answer_status": "no_evidence",
+    "graph_status": null,
+    "profile_status": "loaded",
+    "profile_used": false,
+    "answer": "이 대화에서 찾던 곳을 다시 확인할게요. 어느 곳 것을 찾아 드릴까요? 다른 곳이면 시나 군 이름을 말씀해 주세요.\n1. 강원특별자치도 횡성군",
+    "sources": []
+  },
+  "history_status": 200,
+  "history_messages": [
+    [
+      "user",
+      "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?"
+    ],
+    [
+      "assistant",
+      "횡성군에 사시는 65세 이상 저소득 어르신께서는 틀니 비용을 지원받을 수"
+    ],
+    [
+      "user",
+      "어디 가서 신청해?"
+    ],
+    [
+      "assistant",
+      "이 대화에서 찾던 곳을 다시 확인할게요. 어느 곳 것을 찾아 드릴까요? "
+    ]
+  ],
+  "at": "2026-12-03T16:04:10"
+}

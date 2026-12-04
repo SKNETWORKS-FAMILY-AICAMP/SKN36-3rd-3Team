@@ -1,0 +1,67 @@
+{
+  "name": "TC05_경기광주_목욕비",
+  "request": {
+    "question": "목욕비 지원 있어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "경기도",
+      "sigungu_name": "광주시"
+    }
+  },
+  "http_status": 200,
+  "seconds": 9.8,
+  "at": "2026-12-03T14:28:55",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "경기도 광주시에 사시는 75세 이상 어르신께서는 목욕비 지원을 받을 수 있습니다.\n\n- **지원 대상:** 광주시에 주민등록이 되어 있고 75세 이상인 어르신이 대상입니다. 단, 시설에 입소 중이거나 무료로 목욕 서비스를 받는 분은 제외됩니다.\n- **지원 내용:** 반기마다 3만원씩, 연 최대 6만원을 지역화폐카드로 지원합니다.\n- **신청 장소:** 주소지 읍면동 행정복지센터에 직접 방문하여 신청하시면 됩니다.\n- **준비 서류:** 신청서, 개인정보 동의서, 신분증이 필요하며 대리 신청 시 위임장도 준비해야 합니다.\n\n먼저 가까운 읍면동 주민센터에 방문하셔서 신청 절차를 문의해 보시면 좋겠습니다. 신청을 도와드릴 사람이 있나요?",
+    "sources": [
+      {
+        "source_type": "policy",
+        "title": "광주시 노인 목욕 및 이·미용권 지원",
+        "parent_id": "local:WLF00006717",
+        "chunk_id": "policy::local:WLF00006717::fixed::0001",
+        "chunk_uuid": "0c1d8d3e-a40a-5db2-8915-6a500ec44d7a",
+        "document_id": null,
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006717&wlfareInfoReldBztpCd=02",
+        "page_start": null,
+        "page_end": null,
+        "region_verified": false
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00003903",
+        "title": "경기도형 긴급복지 지원사업",
+        "registered_sido": "경기도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00006330",
+        "title": "제1형 당뇨병 학생 의료물품 구입비 지원 사업",
+        "registered_sido": "경기도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00006458",
+        "title": "장수축하물품",
+        "registered_sido": "경기도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "경기도",
+      "screen_sigungu": "광주시"
+    }
+  }
+}

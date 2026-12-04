@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step": "처음 조회",
+      "status": 200,
+      "body": {
+        "profile": null
+      }
+    },
+    {
+      "step": "저장(PUT)",
+      "request": {
+        "household": "alone",
+        "household_size": 1,
+        "birth_year": 1955,
+        "income_statuses": [
+          "basic_pension"
+        ]
+      },
+      "status": 201,
+      "body": {
+        "profile": {
+          "id": "(제거됨)",
+          "household": "alone",
+          "household_size": 1,
+          "birth_year": 1955,
+          "income_statuses": [
+            "basic_pension"
+          ],
+          "created_at": "2026-12-03T16:03:51.929769+09:00",
+          "updated_at": "2026-12-03T16:03:51.929769+09:00"
+        }
+      }
+    },
+    {
+      "step": "같은 쿠키로 다시 접속해 조회",
+      "status": 200,
+      "body": {
+        "profile": {
+          "id": "(제거됨)",
+          "household": "alone",
+          "household_size": 1,
+          "birth_year": 1955,
+          "income_statuses": [
+            "basic_pension"
+          ],
+          "created_at": "2026-12-03T16:03:51.929769+09:00",
+          "updated_at": "2026-12-03T16:03:51.929769+09:00"
+        }
+      }
+    }
+  ],
+  "at": "2026-12-03T16:03:51"
+}

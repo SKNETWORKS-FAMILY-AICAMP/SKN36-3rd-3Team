@@ -1,0 +1,80 @@
+{
+  "name": "재시험_TC04b_고성군",
+  "request": {
+    "question": "이가 다 빠져서 틀니를 해야 하는데 돈이 없어. 도와주는 거 있어?",
+    "region": {
+      "kind": "region",
+      "sido_name": "강원특별자치도",
+      "sigungu_name": "고성군"
+    }
+  },
+  "http_status": 200,
+  "seconds": 13.1,
+  "at": "2026-12-03T14:40:41",
+  "code": "ea742a9 + 답변 지시문 수정(fix/answer-guidance-source-conditions)",
+  "response": {
+    "session_id": "(제거됨)",
+    "answer": "고성군 자체 사업은 지금 자료에서 찾지 못했어요. 하지만 나라에서 운영하는 노인 틀니 지원 제도가 있습니다.\n\n- **지원 대상:** 만 65세 이상이고 윗니나 아랫니가 모두 없는 어르신이 완전틀니를 받을 수 있습니다.\n- **지원 내용:** 틀니 시술 비용의 일부만 본인이 부담하며, 의료급여 1종은 5%, 2종은 15%만 내시면 됩니다.\n- **신청 장소:** 치과 병원이나 건강보험공단 지사, 또는 의료급여수급자는 주민센터에서도 신청할 수 있습니다.\n\n먼저 가까운 주민센터나 치과에 가셔서 지원 가능 여부와 신청 방법을 상담받아 보세요. 틀니 지원에 대해 더 궁금한 점 있으신가요?",
+    "sources": [
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0206_03",
+        "chunk_id": "guideline::welfare_services_2026_p0206_03::fixed::0001",
+        "chunk_uuid": "5d5c60c4-efe9-59e2-b802-6fdc657e2db1",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 206,
+        "page_end": 207,
+        "region_verified": false
+      },
+      {
+        "source_type": "guideline",
+        "title": "2026 나에게 힘이 되는 복지서비스",
+        "parent_id": "welfare_services_2026_p0207_01",
+        "chunk_id": "guideline::welfare_services_2026_p0207_01::fixed::0001",
+        "chunk_uuid": "0f899ae0-f518-5915-b083-5012e2015cae",
+        "document_id": "mohw_welfare_services_2026",
+        "source_url": null,
+        "page_start": 207,
+        "page_end": 207,
+        "region_verified": false
+      }
+    ],
+    "safety_status": "normal",
+    "answer_status": "success",
+    "choices": [],
+    "region_unverified": [
+      {
+        "policy_id": "local:WLF00005505",
+        "title": "어르신 병원동행서비스 사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001845",
+        "title": "독립유공자·유족 의료비 지원",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      },
+      {
+        "policy_id": "local:WLF00001874",
+        "title": "차상위긴급복지지원사업",
+        "registered_sido": "강원특별자치도",
+        "scope_status": "unknown"
+      }
+    ],
+    "graph_status": "ok",
+    "region_hint": false,
+    "profile_used": false,
+    "conversation_region_action": "clear",
+    "conversation_region": {
+      "session_id": "(제거됨)",
+      "sido_name": null,
+      "sigungu_name": null,
+      "screen_kind": "region",
+      "screen_sido": "강원특별자치도",
+      "screen_sigungu": "고성군"
+    }
+  }
+}
