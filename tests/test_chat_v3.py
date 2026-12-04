@@ -406,6 +406,22 @@ class QuestionRegionTests(unittest.TestCase):
         self.assertEqual(V.answer_group_label("local"), "local")
         self.assertEqual(V.answer_group_label("reference"), "reference")
 
+    def test_guidance_fixes_from_2026_12_03_rag_test(self):
+        # BUG-RAG-01: 고른 시·군에 자체 사업이 없으면 첫 문장에서 그 시·군 이름으로 알린다.
+        result = {"selection": {"kind": "region", "sido": "강원특별자치도", "sigungu": "고성군"},
+                  "relevance": {"status": "judged", "local_policy_found": False}}
+        self.assertIn("'고성군 자체 사업은 지금 자료에서 찾지 못했어요.'", V.v3_answer_guidance(result))
+        # 지역 정책을 찾았으면 이 첫 문장 지시를 붙이지 않는다.
+        found = {"selection": result["selection"], "relevance": {"status": "judged", "local_policy_found": True}}
+        self.assertNotIn("자체 사업은 지금 자료에서 찾지 못했어요", V.v3_answer_guidance(found))
+        # BUG-RAG-02·03: 문서에 없는 항목·다른 문서의 조건을 옮기지 않는다 (지역 정책을 찾은 경우에도 늘 붙음).
+        guidance = V.v3_answer_guidance(found)
+        self.assertIn("한 문서의 조건을 다른 문서의 사업 조건처럼 옮기지 마세요", guidance)
+        self.assertIn("지원 범위에 포함된다고 말하지 마세요", guidance)
+        # BUG-RAG-04: 개인 정보 질문을 거부하면 다시 묻지 않고 일반 조건·신청처를 안내한다.
+        self.assertIn("같은 정보나 다른 개인 정보를 다시 묻지 마세요", guidance)
+        self.assertIn("신청처·문의처", guidance)
+
     def test_region_said_in_an_earlier_turn_narrows_but_never_asks(self):
         history = [{"role": "user", "content": "횡성인데 보청기 돼?"}, {"role": "assistant", "content": "횡성군에 보청기 지원이 있어요."}]
         out, search = self.run_node({"kind": "region", "sido_name": "강원"}, "어디 가서 신청해?", history)
