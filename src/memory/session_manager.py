@@ -21,17 +21,22 @@ def run_chat_session(
     invoke_graph: Callable[[dict[str, Any]], dict[str, Any]],
     *,
     max_history_messages: int = 8,
+    new_session_id: str | None = None,
 ) -> dict[str, Any]:
     """Create/resume a conversation; return existing FastAPI response contract.
 
     A UUID alone is not authentication. API must authorize the session owner.
+    new_session_id: 새 대화를 시작할 때 쓸 ID (API 가 주인 확인용으로 만든 값). 없으면 무작위로 만든다.
     """
     if not isinstance(question, str) or not question.strip():
         raise ValueError("question은 비어 있을 수 없습니다.")
     question = question.strip()
     if len(question) > 2000:
         raise ValueError("question은 2000자 이하여야 합니다.")
-    sid = validate_session_id(session_id) if session_id else str(uuid4())
+    if session_id:
+        sid = validate_session_id(session_id)
+    else:
+        sid = validate_session_id(new_session_id) if new_session_id else str(uuid4())
     # 긴급 안내는 대화 기록이 필요 없고 저장도 하지 않는다. 대화 기록 DB가 꺼져 있어도 안내가 나가야 하므로
     # DB를 읽기 전에 안전 단계를 먼저 본다 (그래프 안에서도 다시 분류한다).
     if classify_safety(question)[0] == "urgent":

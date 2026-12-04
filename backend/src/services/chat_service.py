@@ -10,6 +10,7 @@ def process_chat(
     region: ChatRegion | None = None,
     conversation_region: dict | None = None,
     profile=None,
+    new_session_id: UUID | None = None,
 ) -> dict:
     return ask_welfare(
         question=question,
@@ -19,4 +20,5 @@ def process_chat(
         profile=profile.model_dump(exclude_none=True) if profile is not None else None,
         mock=False,
         memory_enabled=True,
+        new_session_id=str(new_session_id) if new_session_id else None,
     )

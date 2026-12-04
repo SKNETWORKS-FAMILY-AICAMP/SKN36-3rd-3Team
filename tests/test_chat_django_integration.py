@@ -28,13 +28,13 @@ class ChatDjangoIntegrationTests(unittest.TestCase):
     def test_django_profile_wins(self):
         profile = ChatProfile(household="alone", household_size=1)
         self.fetch.return_value = profile
-        session_id = str(uuid4())
+        session_id = str(uuid4())   # 이 브라우저가 만든 대화가 아니므로 서버는 새 대화 ID 로 바꾼다 (BUG-SEC-01)
         response = self.send({"profile": {"household": "with_family"}, "session_id": session_id})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["profile_status"], "loaded")
         self.fetch.assert_called_once_with(self.key)
         self.assertIs(self.process.call_args.kwargs["profile"], profile)
-        self.assertEqual(str(self.process.call_args.kwargs["session_id"]), session_id)
+        self.assertIsNone(self.process.call_args.kwargs["session_id"])
 
     def test_no_cookie_ignores_body(self):
         self.fetch.return_value = None

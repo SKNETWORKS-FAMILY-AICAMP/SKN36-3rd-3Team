@@ -363,8 +363,11 @@ def _ask_welfare_impl(
     region: dict[str, Any] | None = None,
     conversation_region: Any = None,
     profile: dict[str, Any] | None = None,
+    new_session_id: str | None = None,
 ) -> dict:
     """FastAPI에서 호출하는 노인복지 챗봇 함수.
+
+    new_session_id: session_id 가 없을 때(새 대화) 쓸 대화 ID. API 가 대화 주인 확인용으로 만든다 (BUG-SEC-01).
 
     conversation_region: 화면이 보관했다가 돌려보낸 '대화별 확정 지역' 기록 (src/retrieval/conversation_region.py).
     대화 기억을 켠 경로에서만 쓰고, 응답에 처리(conversation_region_action)와 새 기록을 돌려준다.
@@ -425,6 +428,7 @@ def _ask_welfare_impl(
             question,
             session_id,
             invoke_with_public_fields,
+            new_session_id=new_session_id,
         )
 
     # 일반 실행 및 Mock 실행

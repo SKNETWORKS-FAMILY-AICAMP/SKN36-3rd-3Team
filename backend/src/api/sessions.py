@@ -1,7 +1,7 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 
 from backend.src.schemas.sessions import (
     SessionHistoryResponse,
@@ -11,11 +11,18 @@ from backend.src.services.session_service import (
     get_session_history,
     remove_session,
 )
+from backend.src.services.session_owner import OWNER_COOKIE, owns, read_owner
 
 router = APIRouter(
     prefix="/api/sessions",
     tags=["Sessions"],
 )
+
+
+def _require_owner(http_request: Request, session_id: UUID) -> None:
+    """대화 ID 만 아는 다른 브라우저는 기록을 읽거나 지울 수 없다 (BUG-SEC-01). DB 를 보기 전에 막는다."""
+    if not owns(read_owner(http_request.cookies.get(OWNER_COOKIE)), session_id):
+        raise HTTPException(status_code=403, detail="이 대화에 접근할 수 없습니다.")
 
 
 @router.get(
@@ -24,8 +31,10 @@ router = APIRouter(
 )
 def get_history(
     session_id: UUID,
+    http_request: Request,
     limit: int = Query(default=40, ge=1, le=40),
 ):
+    _require_owner(http_request, session_id)
     try:
         messages = get_session_history(
             session_id=session_id,
@@ -48,7 +57,8 @@ def get_history(
     "/{session_id}",
     response_model=SessionDeleteResponse,
 )
-def delete_chat_session(session_id: UUID):
+def delete_chat_session(session_id: UUID, http_request: Request):
+    _require_owner(http_request, session_id)
     try:
         deleted = remove_session(session_id)
 
